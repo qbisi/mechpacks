@@ -1,0 +1,6 @@
+.DS_Store
+dist/
+*.mpack
+SHA256SUMS
+__pycache__/
+*.pyc

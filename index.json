@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-24T18:50:00Z",
+  "packs": [
+    {
+      "id": "mechabellum",
+      "version": "2.2.0.0.2409",
+      "compat_build": "2.2.0.0.2409",
+      "kind": "pack",
+      "capabilities": [
+        "builtin_v1"
+      ],
+      "fingerprint": "dc8310e4c1bad7947a693c417c21c9a723382a4c2cb7e733074cf106f15f154d",
+      "url": "https://github.com/qbisi/mechpacks/releases/download/mechabellum-v2.2.0.0.2409/mechabellum-2.2.0.0.2409.mpack",
+      "sha256": "ef9552cf96c396c9fd6168d24c1bae5bf842c09ad6dae3d4348decab477a91a7",
+      "size_bytes": 68883
+    }
+  ]
+}

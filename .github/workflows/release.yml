@@ -1,0 +1,103 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "*-v*"
+  workflow_dispatch:
+    inputs:
+      pack_id:
+        description: "Pack directory name under packs/"
+        required: true
+        type: string
+      mechcore_ref:
+        description: "Git ref of qbisi/mechcore to build for validation & bundling"
+        required: false
+        default: "master"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  bundle-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve pack_id and tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            pack_id="${{ inputs.pack_id }}"
+            version=$(python3 -c "import json; print(json.load(open('packs/$pack_id/pack.json'))['version'])")
+            tag="${pack_id}-v${version}"
+            mechcore_ref="${{ inputs.mechcore_ref }}"
+          else
+            tag="${GITHUB_REF_NAME}"
+            pack_id="${tag%%-v*}"
+            version="${tag#*-v}"
+            mechcore_ref="master"
+          fi
+          manifest_version=$(python3 -c "import json; print(json.load(open('packs/$pack_id/pack.json'))['version'])")
+          if [ "$manifest_version" != "$version" ]; then
+            echo "::error::Tag version ($version) does not match packs/$pack_id/pack.json ($manifest_version)"
+            exit 1
+          fi
+          echo "pack_id=$pack_id" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "mechcore_ref=$mechcore_ref" >> "$GITHUB_OUTPUT"
+
+      - name: Check if release already exists
+        id: exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ steps.meta.outputs.tag }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate repository structure
+        if: steps.exists.outputs.exists == 'false'
+        run: python3 scripts/build-index.py check
+
+      - name: Build mechcore for pack inspect & bundle
+        if: steps.exists.outputs.exists == 'false'
+        run: |
+          git clone --depth 1 --branch "${{ steps.meta.outputs.mechcore_ref }}" https://github.com/qbisi/mechcore.git /tmp/mechcore
+          cargo build --release --manifest-path /tmp/mechcore/Cargo.toml -p mechcore --no-default-features
+
+      - name: Inspect and bundle deterministic .mpack
+        if: steps.exists.outputs.exists == 'false'
+        run: |
+          mkdir -p dist
+          pack_id="${{ steps.meta.outputs.pack_id }}"
+          version="${{ steps.meta.outputs.version }}"
+          out="dist/${pack_id}-${version}.mpack"
+          /tmp/mechcore/target/release/mechcore pack inspect "packs/${pack_id}"
+          /tmp/mechcore/target/release/mechcore pack bundle "packs/${pack_id}" -o "$out" > dist/bundle-report.json
+          cat dist/bundle-report.json
+          (cd dist && sha256sum "${pack_id}-${version}.mpack" > SHA256SUMS)
+          cat dist/SHA256SUMS
+
+      - name: Publish GitHub Release
+        if: steps.exists.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pack_id="${{ steps.meta.outputs.pack_id }}"
+          version="${{ steps.meta.outputs.version }}"
+          tag="${{ steps.meta.outputs.tag }}"
+          fp=$(python3 -c "import json; print(json.load(open('dist/bundle-report.json')).get('fingerprint') or '-')")
+          sha=$(python3 -c "import json; print(json.load(open('dist/bundle-report.json'))['sha256'])")
+          gh release create "$tag" \
+            "dist/${pack_id}-${version}.mpack" \
+            "dist/SHA256SUMS" \
+            --title "${pack_id} ${version}" \
+            --notes "Deterministic \`.mpack\` release for \`${pack_id}@${version}\`.
+
+- Rule fingerprint (\`blake3\`): \`${fp}\`
+- Archive \`sha256\`: \`${sha}\`"
