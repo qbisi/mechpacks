@@ -1,0 +1,25 @@
+# M2: a single large ground target, which cannot hit back.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: raiden, index: 0, position: {x: 0, y: -200}, source: joined}
+  - {name: raiden, index: 1, position: {x: 0, y: -150}, source: joined}
+  - {name: raiden, index: 2, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 66}
+    - {index: 1, exp: 66}
+    - {index: 2, exp: 266}
+  red: {core_damage: 1050}
+ticks: 155
+hash: 29:82d6284dbc5651ece5561596742e3f69861a0e201d8e366695e3d8b7a8b51aa6

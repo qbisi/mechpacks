@@ -1,0 +1,32 @@
+# Field Entrenchment on a Sabertooth with red's Defensive Wall in range and
+# red's only unit, an Arclight, far off.
+#
+# The search for enemies in range counts no construction, so only the
+# Sabertooth's blows set its time back: its shots at two blocks of the wall
+# (t2, t56) keep it dug in until 141 updates after the second (t197). The
+# simulator with no blow setting the time back takes the trench away at
+# t142, 141 updates after the start.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sabertooth: [field_entrenchment]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 135, y: -25}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 280, y: -300}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 636}
+  red: {core_damage: 200}
+ticks: 1167
+hash: 29:d9da2cfc918c0dc9a4fe5db2fb855b8615c46bf3e2e6add6acd0ee57b9e75c1f

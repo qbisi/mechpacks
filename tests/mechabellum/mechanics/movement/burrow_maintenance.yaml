@@ -1,0 +1,31 @@
+# Burrow Maintenance on blue's Sandworm: its repair, of
+# `AutoRecoveryStateType.Underground`, runs only from the end of a burrow
+# (`OnEnterMoveEnd`) to the start of the surfacing (`OnExitMoveBegin`).
+# The Rhino hurts it from tick 147 while it is up, and it repairs nothing
+# there; it finishes burrowing on tick 263, and its start clock, which
+# stood still while it was up, reaches its second on tick 283, from which it
+# repairs 2% of its maximum life every second tick until it is whole on
+# tick 315.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sandworm: [burrow_maintenance]
+  units:
+  - {name: sandworm, index: 0, position: {x: 0, y: -140}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red: {core_damage: 350}
+ticks: 415
+hash: 29:4fce4b331f4d6886dbfec1f91608bbc9a1c1156d37468e465f45f5f08698d64d

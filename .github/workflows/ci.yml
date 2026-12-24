@@ -14,5 +14,78 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate packs, JSON shards, media hygiene, and index.json
+      - name: Validate packs, fixtures, media hygiene, and index.json
         run: python3 scripts/build-index.py check
+
+  conformance:
+    needs: validate
+    runs-on: ubuntu-latest
+    env:
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read pinned MECHCORE_REV
+        id: pin
+        run: |
+          rev=$(tr -d '[:space:]' < MECHCORE_REV)
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+          echo "Pinned mechcore revision: $rev"
+
+      - name: Checkout qbisi/mechcore at pinned revision
+        uses: actions/checkout@v4
+        with:
+          repository: qbisi/mechcore
+          ref: ${{ steps.pin.outputs.rev }}
+          path: _mechcore
+
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            _mechcore/target
+          key: mechcore-conformance-${{ runner.os }}-${{ hashFiles('_mechcore/Cargo.lock', '_mechcore/rust-toolchain.toml') }}
+          restore-keys: mechcore-conformance-${{ runner.os }}-
+
+      - name: Build mechcore (release-fast, minimal features)
+        run: cargo build --manifest-path _mechcore/Cargo.toml --profile release-fast -p mechcore --no-default-features
+
+      - name: Inspect packs and verify index.json fingerprint parity
+        run: |
+          bin="_mechcore/target/release-fast/mechcore"
+          for pack_dir in packs/*; do
+            [ -f "$pack_dir/pack.json" ] || continue
+            "$bin" pack inspect "$pack_dir" > /tmp/inspect.json
+            cat /tmp/inspect.json
+            python3 - <<'PY'
+          import json
+          insp = json.load(open('/tmp/inspect.json'))
+          idx = json.load(open('index.json'))
+          matches = [
+              p for p in idx['packs']
+              if p['id'] == insp['id'] and p['version'] == insp['version'] and p.get('kind', 'pack') == insp['kind']
+          ]
+          if matches and matches[0].get('fingerprint') != insp.get('fingerprint'):
+              raise SystemExit(
+                  f"fingerprint mismatch for {insp['id']}@{insp['version']}: "
+                  f"index={matches[0].get('fingerprint')} vs compiled={insp.get('fingerprint')}"
+              )
+          PY
+          done
+
+      - name: Run full conformance fixture suite
+        env:
+          MECHCORE: _mechcore/target/release-fast/mechcore
+          FIXTURE_REPORT_DIR: work/check/fixtures
+        run: scripts/verify-conformance.sh
+
+      - name: Upload conformance failure report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixture-verify-ci
+          path: work/check/fixtures
+          if-no-files-found: ignore

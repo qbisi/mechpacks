@@ -1,0 +1,28 @@
+# Photon Coating on a War Factory, against a Vulcan with Ignite.
+#
+# The same buff 4000 holds from the first tick, the War Factory takes no
+# Ignite, and the Vulcan dies at t173.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    vulcan: [ignite]
+  units:
+  - {name: vulcan, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  techs:
+    war_factory: [photon_coating]
+  units:
+  - {name: war_factory, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 500}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+ticks: 181
+hash: 29:31d716f8b684cf007c44e56c422df362f6257ccd5b8e9424b327cb6378d46167

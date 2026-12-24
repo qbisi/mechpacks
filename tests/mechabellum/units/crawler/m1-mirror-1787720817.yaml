@@ -1,0 +1,24 @@
+# M1: the mirror. One formation each, 200 m apart, outside every reference unit's range.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 16
+    units:
+    - {index: 0, exp: 160}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+ticks: 345
+hash: 29:fa92c55ee2e7bb8c89736b674af593210c0dcd8c244211a7257e67dec00cfb26

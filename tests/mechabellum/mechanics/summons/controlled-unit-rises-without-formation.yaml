@@ -1,0 +1,62 @@
+# A captured Typhoon returns from Field Reassembly on the controlling side.
+# Its deployment identity stays fixed and its current formation stays null.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 846379723
+round: 1
+blue:
+  officers: [advanced_shield_device, advanced_power_system, speed_specialist, fortified_hacker]
+  techs:
+    hacker: [barrier, enhanced_control, electromagnetic_interference, range_enhancement, multi_control]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: hacker, index: 0, position: {x: -275, y: -55}, level: 5, rotated: true, equipments: [laser_sights], source: joined}
+  - {name: vortex, index: 1, position: {x: 20, y: -270}, level: 4, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: -175, y: -160}}
+  battle_skills:
+  - {name: lightning_storm, positions: [{x: -200, y: -265}]}
+red:
+  officers: [advanced_shield_device, advanced_offensive_tactics, aerial_specialist]
+  techs:
+    typhoon: [field_reassembly, field_entrenchment, reactive_armor, maintenance_array, wreckage_detonation, range_enhancement, air_defense_mark]
+  blueprints: [defense_enhancement_ii]
+  units:
+  - {name: typhoon, index: 0, position: {x: -190, y: -30}, level: 3, equipments: [improved_firepower_control_system], source: joined}
+  - {name: raiden, index: 1, position: {x: -210, y: -280}, level: 9, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 85, y: -180}}
+  battle_skills:
+  - {name: electromagnetic_blast, positions: [{x: 60, y: 245}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 2918}
+  red:
+    core_damage: 38
+    units:
+    - {index: 0, exp: 1775}
+    - {index: 1, exp: 4725}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+asserts:
+- sql: |
+    SELECT tick, team_id, formation_id,
+           (SELECT i.formation_id FROM identities_units i WHERE i.unit_id = units.unit_id) AS deployed, rebirth_count FROM units
+    WHERE unit_id = 4 AND tick IN (1008, 1009, 1076, 1176, 1177)
+    ORDER BY tick;
+  rows:
+  - [1008, 1, 3, 3, null]
+  - [1009, 0, null, 3, null]
+  - [1076, 0, null, 3, null]
+  - [1176, 0, null, 3, 1]
+  - [1177, 0, null, 3, 1]
+ticks: 1759
+hash: 29:8bad5704688640fffbcc7442f60e7daf95a0578f39c0877565ca0ebc82907845

@@ -1,0 +1,75 @@
+# Mechanical Division creates five Crawlers as a tower falls on tick 388.
+# The Crawlers get IDs 15, 14, 13, 12 and 16 in creation order. They share
+# parent 6 and have no formation. Tower-loss buffs use the same IDs and
+# order as the creation events.
+# Control: tests/tower/ holds ordinary tower-loss recipient ordering.
+kind: fight
+source: game
+map_id: 1021
+seed: 582459656
+round: 4
+blue:
+  officers: [advanced_shield_device, cost_control_specialist]
+  techs:
+    sabertooth: [range_enhancement]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [enhanced_range]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 265, y: -115}, level: 3, exp: 4630/4630, equipments: [basic_heavy_armor]}
+  - {name: fire_badger, index: 1, position: {x: -15, y: -210}, level: 8, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: -220, y: -160}}
+  battle_skills:
+  - {name: sticky_oil_bomb, positions: [{x: 290, y: 105}, {x: -55, y: 95}]}
+red:
+  officers: [advanced_shield_device, advanced_offensive_tactics, typhoon_specialist, improved_steel_ball]
+  techs:
+    steel_ball: [mechanical_division]
+  blueprints: [attack_enhancement]
+  energy_tower_skills: [high_mobility]
+  units:
+  - {name: steel_ball, index: 0, position: {x: 105, y: -50}, level: 8, equipments: [basic_amplifying_core]}
+  - {name: typhoon, index: 1, position: {x: 260, y: -290}, source: delivered}
+  - {name: fortress, index: 2, position: {x: -20, y: -280}, level: 9, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 0, y: -80}}
+  battle_skills:
+  - {name: lightning_storm, positions: [{x: 0, y: -125}]}
+outcome:
+  blue:
+    core_damage: 751
+    units:
+    - {index: 1, exp: 1532}
+    oils:
+    - {ordinal: 0, grid_rows: {0: [], 1: [], 2: [], 3: []}}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 6230}
+    - {index: 2, exp: 2000}
+asserts:
+- sql: |
+    SELECT target__id FROM events
+    WHERE tick = 388 AND type = 'buff_applied' AND buff_id = 1
+      AND target__kind = 'unit' AND target__id >= 12
+    ORDER BY ordinal
+  rows:
+  - [15]
+  - [14]
+  - [13]
+  - [12]
+  - [16]
+- sql: |
+    SELECT e.object__id, e.source__kind, e.source__id,
+           i.cause, i.parent_unit_id, i.formation_id
+    FROM ev_unit_created e JOIN identities_units i ON i.unit_id = e.object__id
+    WHERE e.tick = 388 AND e.object__id >= 12 ORDER BY e.ordinal
+  rows:
+  - [15, unit, 6, death_split, 6, null]
+  - [14, unit, 6, death_split, 6, null]
+  - [13, unit, 6, death_split, 6, null]
+  - [12, unit, 6, death_split, 6, null]
+  - [16, unit, 6, death_split, 6, null]
+ticks: 738
+hash: 29:e8392a8ab90c2e30814782c8a5a717acc1820671d74379d18e3e344af504a84a

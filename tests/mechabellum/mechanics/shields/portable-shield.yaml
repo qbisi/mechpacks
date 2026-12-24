@@ -1,0 +1,26 @@
+# Portable Shield on blue's Marksman, against the Arclight of
+# `../marksman/vs-arclight.yaml`, which the Arclight
+# wins. The Marksman opens with a shield of 1622, its whole maximum life. Each
+# hit takes energy and no life while energy is left: four hits of 365 leave
+# 162, and the fifth takes those 162 and no more, recorded as a hit of 162,
+# its other 203 lost. The Marksman wins on tick 139.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, equipments: [portable_shield], source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 100}
+ticks: 139
+hash: 29:12b81d4e9ec74236c07c62b5048af93c6689c820e457926a3d254a9aa4b677d5

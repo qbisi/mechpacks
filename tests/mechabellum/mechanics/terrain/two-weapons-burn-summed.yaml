@@ -1,0 +1,42 @@
+# Two extra weapons that burn sum their fires on the unit. A Vulcan with
+# Incendiary Bomb and Sticky Oil Bomb has each write its splash and first
+# fireLifeTime onto the unit as its ground fire (`ExtraSkillProvider.
+# AddEffect`, `MechDataModifer.AddData`), each under its own source: 18
+# metres and 240 ticks each. An Incendiary Bomb's fire burns the unit's sum,
+# 36 metres for 480 ticks, while the Sticky Oil Bomb's oil stands at its own
+# 18.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -250, y: -280}, source: joined}
+red:
+  techs:
+    vulcan: [incendiary_bomb, sticky_oil_bomb]
+  units:
+  - {name: vulcan, index: 0, position: {x: 170, y: -60}, source: joined}
+outcome:
+  blue: {core_damage: 350}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+asserts:
+- sql: |
+    SELECT t.terrain_id, q32(t.radius), t.logic_lifetime__limit, t.terrain_type
+    FROM terrains t
+    WHERE
+      t.terrain_id IN (1, 2)
+      AND t.tick
+      = (SELECT min(tick) FROM terrains u WHERE u.terrain_id = t.terrain_id)
+    ORDER BY
+      t.terrain_id;
+  rows:
+  - [1, 36.0, 480, fire]
+  - [2, 18.0, null, oil]
+ticks: 435
+hash: 29:7723b3d48effd902358063a0c7254501c7d502e1142f253ee3377e0d4e0ad2c8

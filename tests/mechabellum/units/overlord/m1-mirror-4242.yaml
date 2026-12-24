@@ -1,0 +1,21 @@
+# M1: the mirror. One formation each, 200 m apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: overlord, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: overlord, index: 0, position: {x: -5, y: -105}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1000}
+  red: {core_damage: 0}
+ticks: 197
+hash: 29:daaade0c05285d46e842c4a2dc2749fc1aa935df685c8bd976ed0db59e3007b6

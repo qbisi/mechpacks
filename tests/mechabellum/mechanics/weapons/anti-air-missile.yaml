@@ -1,0 +1,34 @@
+# Anti-Air Missile: a Sabertooth's missile at what its main gun cannot reach.
+#
+# A Sabertooth with Anti-Air Missile against Phantom Rays and Wasps, which its
+# ground gun cannot take. Its missile skill reaches as far as the main gun,
+# takes the air alone, and fires one missile every 3 seconds: at t39 and t99,
+# both at a Phantom Ray, the first taking 2000 and the second its last 1412.
+# The control is `anti-air-missile-control.yaml`.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sabertooth: [anti_air_missile]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 5, y: -45}, source: joined}
+red:
+  units:
+  - {name: phantom_ray, index: 0, position: {x: -45, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 45, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 338
+    units:
+    - {index: 0, exp: 134}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    - {index: 1, exp: 100}
+ticks: 157
+hash: 29:c2e8dafd8a89773811d98a6d0cb3dc678f87ba8d096a7f1d8fa4dcab4b451972

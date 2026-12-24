@@ -1,0 +1,35 @@
+# Electromagnetic Barrage's shells disable a Marksman with Assault Mode and a
+# Sledgehammer with Range Enhancement and Armor-Piercing Bullets.
+#
+# On the tick the buff is written (the Marksman at t81) every number its
+# technologies wrote leaves its corrections: Assault Mode's sixfold life, its
+# range, splash, speed and damage. Its maximum life falls from 9732 to 1622
+# and its whole life with it, its range goes back to 140 metres, and its
+# current interval is made again without its stagger. Officers' and
+# equipment's corrections would stay; it carries none.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    melting_point: [electromagnetic_barrage]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -170}, source: joined}
+red:
+  techs:
+    marksman: [assault_mode]
+    sledgehammer: [range_enhancement, armor_piercing_bullets]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -60}, source: joined}
+  - {name: sledgehammer, index: 1, position: {x: 65, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red: {core_damage: 350}
+ticks: 556
+hash: 29:cfe92ac9a171505b841c180ea66e1aa67b33706c98fc27544b769a4d5d17a145

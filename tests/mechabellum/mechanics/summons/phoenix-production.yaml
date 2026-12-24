@@ -1,0 +1,32 @@
+# Phoenix Production on blue's War Factory: a technology's production line of
+# one position, at the War Factory itself, whose make appears in the row's
+# `productTime` (`appearType` 6, through `SupportUnitData.GetProductMoveTime`),
+# a second here, as a transition takes `APPEAR_DURATION`. The line keeps up to
+# a hundred alive, so its make is scattered by up to a metre each way by two
+# draws of blue's stream, x then z. The fight ends before its next batch.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    war_factory: [phoenix_production]
+  units:
+  - {name: war_factory, index: 0, position: {x: 5, y: -145}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 500
+    units:
+    - {index: 1, exp: 200}
+ticks: 341
+hash: 29:ef7303768ae7e96ccec20ae020d0b00915d1f28c7681bd949ddd04339ed25fae

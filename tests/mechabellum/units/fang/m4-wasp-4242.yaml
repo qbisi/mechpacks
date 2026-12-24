@@ -1,0 +1,24 @@
+# M4: a ground unit against air units.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fang, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 85
+    units:
+    - {index: 0, exp: 221}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 210}
+ticks: 251
+hash: 29:46af55f7eea34ecfbd3eef25d31898910f4b6bff8a0d468d158e3234922146f9

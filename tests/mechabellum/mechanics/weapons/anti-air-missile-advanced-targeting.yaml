@@ -1,0 +1,35 @@
+# What an officer's range does to Anti-Air Missile.
+#
+# `anti-air-missile.yaml`, its control, with Advanced Targeting System. The
+# officer writes its +10 metres on the main skill alone, and the missile
+# skill, which uses the main skill's range, reaches the corrected range: it
+# first fires on t30, 122 metres off centre to centre, where without the
+# officer it fires on t39, 111 metres off.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [advanced_targeting_system]
+  techs:
+    sabertooth: [anti_air_missile]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 5, y: -45}, source: joined}
+red:
+  units:
+  - {name: phantom_ray, index: 0, position: {x: -45, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 45, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 321
+    units:
+    - {index: 0, exp: 134}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    - {index: 1, exp: 100}
+ticks: 161
+hash: 29:cc55bc7757f1f65ade07a1b0ac70b4da4099bf4aaef2aedcbc70d05343b751be

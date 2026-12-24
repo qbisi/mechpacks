@@ -1,0 +1,37 @@
+# Units an acid's step kills as they walk through it.
+#
+# Red's Acid Blast lies over blue's Fangs and Fortress. From tick 632 on,
+# seventeen Fangs moving through it die of its buff's step, 2 a time, and
+# each dies where it stands after that tick's move: `FightMech.Update`
+# moves the body in its motion's update, before `BuffManager.Update` steps
+# the buff. Unit 5's death on tick 632 is one step on from where it stood
+# on tick 631.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fang, index: 0, position: {x: 145, y: -300}, source: joined}
+  - {name: fortress, index: 1, position: {x: 0, y: -200}, source: joined}
+red:
+  units:
+  - {name: steel_ball, index: 0, position: {x: 145, y: -20}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -230}, source: joined}
+  battle_skills:
+  - {name: acid_blast, positions: [{x: -135, y: 245}, {x: 40, y: 160}]}
+outcome:
+  blue:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1000}
+    - {index: 1, exp: 192}
+ticks: 696
+hash: 29:0dec61a5f448e81511d36eaf92c5aed52cfa3ae64c5b0c8b67ed9f06904faa63

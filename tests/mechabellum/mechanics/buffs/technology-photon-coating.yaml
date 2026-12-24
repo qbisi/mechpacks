@@ -1,0 +1,31 @@
+# Photon Coating: a Rhino invincible to Ignite for the fight's first 30 s.
+#
+# Photon Coating adds buff 4000 to its Rhino on the fight's first tick: 30
+# seconds of invincibility and 30% less damage taken. A Vulcan with Ignite hits
+# the Rhino throughout and never adds Ignite, a debuff, which in
+# `ignite.yaml` it adds 102 times. The Vulcan dies at t342. The technology's
+# `effectName` is only the client's effect, and the fight does not read it.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    vulcan: [ignite]
+  units:
+  - {name: vulcan, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  techs:
+    rhino: [photon_coating]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+ticks: 342
+hash: 29:27262b0192eabfbf80039cf0e2fd71a34427440614955e8fc0a5e315e2e13b70

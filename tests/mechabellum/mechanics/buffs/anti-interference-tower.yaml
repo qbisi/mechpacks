@@ -1,0 +1,28 @@
+# Anti-Interference Module on the Fang of
+# `../tower/tower-level-0.yaml`. Red's Steel Ball takes blue's tower
+# on tick 231, whose loss writes buff 1 on every unit of blue's side; the
+# item's buff group holds every tower loss's row, so the Fang ignores it and
+# no buff is recorded. The fight ends on tick 859 where it ended on 870.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fang, index: 0, position: {x: 145, y: -300}, equipments: [anti_interference_module], source: joined}
+red:
+  units:
+  - {name: steel_ball, index: 0, position: {x: 145, y: -20}, source: joined}
+outcome:
+  blue:
+    core_damage: 150
+    units:
+    - {index: 0, exp: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 416}
+ticks: 859
+hash: 29:c6b7d1e350c7c8497aa03fb2e360297728417fe6d04a119bbe384bc34d468037

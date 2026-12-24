@@ -1,0 +1,32 @@
+# Wreckage Recycling on an Abyss against a squad of Mustangs, two Marksmen
+# and an Arclight far off.
+#
+# Each Mustang its shells fell heals it by its 343, or by what it lacks of
+# its maximum, 233 (t13) and 288 (t17), and a Mustang that falls while it is
+# at its whole life heals nothing (t17, the second). The Marksmen heal it by
+# 1622 (t124, t181), the Arclight by 4813 (t897).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    abyss: [wreckage_recycling]
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -55}, source: joined}
+red:
+  units:
+  - {name: mustang, index: 0, position: {x: 5, y: -20}, source: joined}
+  - {name: marksman, index: 1, position: {x: -60, y: -40}, source: joined}
+  - {name: marksman, index: 2, position: {x: 60, y: -40}, source: joined}
+  - {name: arclight, index: 3, position: {x: 280, y: -300}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1408}
+  red: {core_damage: 500}
+ticks: 897
+hash: 29:ce6bdada0bd09b6c90a7d5631d7d85352e1dc7d8217b2a20650693d21e24f1cc

@@ -1,0 +1,30 @@
+# Field Entrenchment on a Sabertooth against 24 Crawlers and 12 Mustangs.
+#
+# Enemies stand in its range the whole fight, and it dies in its trench
+# (t720): the trench goes with it, and the fight ends five ticks later.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sabertooth: [field_entrenchment]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 5, y: -35}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -20}, source: joined}
+  - {name: mustang, index: 1, position: {x: 275, y: -290}, source: joined}
+outcome:
+  blue:
+    core_damage: 85
+    units:
+    - {index: 0, exp: 430}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 600}
+ticks: 731
+hash: 29:b7f41e42a2556953cc722a8e2f4706be57f1319ea2f9188892dcee40326499f5

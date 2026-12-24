@@ -1,0 +1,35 @@
+# Ground Targeting switched off.
+#
+# Blue's three Phantom Rays carry Ground Targeting and lock red's Arclight,
+# 133 metres off, on their first search. Red's Electromagnetic Impact lands on
+# them on tick 57: their range falls from 125 metres to 65, their search counts
+# nothing off a ground unit's distance, and they drop the Arclight. The
+# technology stays off until each dies.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    phantom_ray: [ground_targeting]
+  units:
+  - {name: phantom_ray, index: 0, position: {x: 5, y: -150}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 30, y: -30}, source: joined}
+  - {name: phoenix, index: 1, position: {x: -20, y: -90}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -5, y: 130}]}
+outcome:
+  blue:
+    core_damage: 200
+    units:
+    - {index: 0, exp: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 402}
+ticks: 249
+hash: 29:4451f1cd8addb908115793c4acac0120f978fd5536fee105089a46b654c869c2

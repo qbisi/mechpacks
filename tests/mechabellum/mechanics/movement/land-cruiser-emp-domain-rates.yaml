@@ -1,0 +1,53 @@
+# The Wraith is grounded on ticks 543 and 544. The EMP hit on tick 544
+# deals 6815 and applies buff 1026. Maximum life changes from 88924 to
+# 74244 and main-slot damage from 693 to 1089. Flight resumes on tick 564.
+# Control: aerial-specialist-leaves-a-landed-wraith.yaml for initial landing,
+# and emp-removes-air-attack-before-landing.yaml for delayed physical landing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 464345894
+round: 3
+blue:
+  officers: [advanced_shield_device, advanced_defensive_tactics, aerial_specialist, improved_wraith]
+  techs:
+    wraith: [high_explosive_ammo, field_maintenance, armor_enhancement, land_cruiser, range_enhancement, floating_artillery_array, degeneration_beam]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: wraith, index: 0, position: {x: -75, y: -105}, level: 2, exp: 5070/5070, rotated: true, equipments: [heavy_armor]}
+  - {name: centurion, index: 1, position: {x: -65, y: -135}, level: 6, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: -55, y: -190}}
+  battle_skills:
+  - {name: vulcans_descent, positions: [{x: -280, y: -115}]}
+red:
+  officers: [advanced_missile_device, sabertooth_specialist, fortified_farseer]
+  techs:
+    farseer: [burst_mode, electromagnetic_explosion, aerial_specialization, missile_interceptor, range_enhancement, photon_emission, scanning_radar]
+  blueprints: [attack_enhancement]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 275, y: -95}, source: delivered}
+  - {name: farseer, index: 1, position: {x: -205, y: -65}, level: 5, equipments: [haste_module], source: joined}
+  - {name: void_eye, index: 2, position: {x: -190, y: -40}, level: 2, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 145, y: -310}}
+  battle_skills:
+  - {name: orbital_javelin, positions: [{x: -300, y: -285}]}
+outcome:
+  blue:
+    core_damage: 250
+    units:
+    - {index: 1, exp: 600}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 7718}
+    - {index: 2, exp: 1465}
+ticks: 1051
+hash: 29:eb6b65f38462d1c84e1a6e558204c571cd859ffab05586eb06df64d407938ad1

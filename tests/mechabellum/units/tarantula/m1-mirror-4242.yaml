@@ -1,0 +1,21 @@
+# M1: the mirror. One formation each, 200 m apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: tarantula, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: tarantula, index: 0, position: {x: -5, y: -105}, source: joined}
+outcome:
+  blue: {core_damage: 0}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 486
+hash: 29:a471ffe9e3d41c5f35303bc64263dbeb7fef755009d318e204b5c6b508f03ebd

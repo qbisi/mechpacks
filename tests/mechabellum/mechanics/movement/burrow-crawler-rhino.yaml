@@ -1,0 +1,25 @@
+# Subterranean Blitz on blue's Crawlers approaching a Rhino. The technology
+# writes its damage-taken rate directly while the Rhino is far away and
+# withdraws it as each Crawler closes within the surfacing distance.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    crawler: [subterranean_blitz]
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -65}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+ticks: 270
+hash: 29:2e4d351fcf7e3ef037978693b44dbf9de4440524ac1f17bf6969d61ae768fe10

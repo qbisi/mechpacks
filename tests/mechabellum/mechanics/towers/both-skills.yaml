@@ -1,0 +1,31 @@
+# Both fight skills on blue: Enhanced Range and High Mobility. Each side has a
+# Marksman and a Rhino in mirrored places. Blue's Marksman reads 155 of range
+# and 11 of speed, where red's reads 140 and 8. Blue's Rhino reads 11 of speed
+# where red's reads 8, and its melee range is unchanged: the range reaches a
+# ranged unit only, and the speed reaches every unit.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: marksman, index: 0, position: {x: -60, y: -150}, source: joined}
+  - {name: rhino, index: 1, position: {x: 65, y: -145}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -60, y: -150}, source: joined}
+  - {name: rhino, index: 1, position: {x: 65, y: -145}, source: joined}
+outcome:
+  blue:
+    core_damage: 200
+    units:
+    - {index: 1, exp: 600}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 1000}
+ticks: 1293
+hash: 29:05d07f0f507bc0b50258783e9c15b9cb31dfba080f79e4b1bbb6d257c6d4f989

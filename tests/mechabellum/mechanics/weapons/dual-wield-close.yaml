@@ -1,0 +1,32 @@
+# Dual Wield: a Centurion's side arm beside its main gun.
+#
+# A Centurion with Dual Wield against three Marksmen. The side arm fires in
+# turn with the main gun: it begins a blow 0.2 seconds, four ticks, after the
+# main gun begins one, and the main gun waits
+# for it in turn. Its first search finds no other Marksman in its reach
+# within 40 metres of the main gun's lock, so it takes that lock and keeps it
+# while it suits.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    centurion: [dual_wield]
+  units:
+  - {name: centurion, index: 0, position: {x: 5, y: -45}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -130}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -140}, source: joined}
+  - {name: marksman, index: 2, position: {x: 30, y: -130}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red: {core_damage: 250}
+ticks: 174
+hash: 29:2e7794c3027f83856050d6aad4cd61e9fb3d5454f421eb2ebd73fd875fb9b6dd

@@ -1,0 +1,31 @@
+# Energy Diffraction with two Melting Points against a Crawler and a
+# Marksman formation, the standard
+# `../melting_point/m6-formations-4242.yaml` with the technology.
+# A group's beams share the formation out, each searching from the turret it
+# is mounted on: the first Melting Point's first beam on the Crawler it
+# holds, and the other three on three more as it attacks (t95).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    melting_point: [energy_diffraction]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -130}, source: joined}
+  - {name: melting_point, index: 1, position: {x: 0, y: -80}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -70}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -110}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 82}
+    - {index: 1, exp: 310}
+  red: {core_damage: 700}
+ticks: 426
+hash: 29:579a84de8d754e379b0813875b6e1e0a685aa8b47ea5e65480defd50a8bc0435

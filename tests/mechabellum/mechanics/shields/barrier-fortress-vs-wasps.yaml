@@ -1,0 +1,38 @@
+# A Fortress carrying a Barrier against three Wasp formations: a skill that
+# stays in its attack state while its unit's motion leaves the attack and
+# comes back. Wasp unit 4 fires on tick 458, and the game's skill state
+# (the `target_refs` channel) reads SkillAttackState from tick 457 to 490
+# while its motion moves on ticks 473 to 485 and attacks again from 486.
+# Its interval of 29 is up on tick 487, when its target is still outside
+# its attack angle, and the blow comes on tick 488, the first tick the
+# target is inside it: the `skill_attackable_checker` channel reads
+# attackTime 30 against attackInterval 29 there. Coming back into its
+# attack out of angle does not hold a skill already attacking: only the
+# angle does.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, equipments: [barrier], source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: 5, y: -180}, source: joined}
+outcome:
+  blue:
+    core_damage: 612
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 133}
+    - {index: 1, exp: 533}
+    - {index: 2, exp: 133}
+ticks: 811
+hash: 29:06ab7eb3ba1d3220f43ee85f48185860e2f1972375dee3548ddc545354f6c7fa

@@ -1,0 +1,21 @@
+# The control for `officer-range-value.yaml`: the same fight with no officer.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 137
+hash: 29:31c2b63694bc3ba3037dbf2e3768b33014108936a53a6e4b5f9dbeef911d2d90

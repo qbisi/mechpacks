@@ -1,0 +1,29 @@
+# Where does an equipment's life rate land?
+#
+# The pinned `../marksman/vs-arclight.yaml` fight with
+# Heavy Armor on blue's Marksman: the table says +0.75 of life rate and
+# nothing else. An officer's life rate lands in the unit's overlay as
+# `life_rate`; whether an equipment's does, and whether the Marksman then
+# carries 1622 × 1.75 = 2838, is the reading.
+#
+# Heavy Armor alone: +0.75 of life in the unit channel, 2838.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, equipments: [heavy_armor], source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 100}
+ticks: 139
+hash: 29:372e3df24281021c06ef6cffa6a9cbfd82cab5e08d462f965d5e7b672a84b9dc

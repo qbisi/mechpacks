@@ -1,0 +1,29 @@
+# Suppression Shots: a Void Eye's hit cuts the range of what it strikes.
+#
+# Each hit on the Fortress adds buff 10301 for 70 ticks, as written by the
+# Void Eye that first added it: at t301, t307 and t370. While it runs the
+# Fortress's range is 100 times 0.7, 70 metres, until the buff is cleared
+# at t389.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    void_eye: [suppression_shots]
+  units:
+  - {name: void_eye, index: 0, position: {x: 0, y: -170}, source: joined}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -150}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -170}, source: joined}
+outcome:
+  blue: {core_damage: 450}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 198}
+ticks: 389
+hash: 29:f1fab982d246d5b8264a93baa7034037b3528a29bb549f9ccaaff50f509de66d

@@ -1,0 +1,28 @@
+# Energy Diffraction against a Crawler formation, the standard
+# `../melting_point/m3-crawler-4242.yaml` with the technology. The
+# main beam starts in its own update: it prepares on the Crawler it locks
+# (t282), the first beam fells that Crawler before the motion updates, and
+# the prepare's check fails and leaves the main beam idle (t283) before it
+# takes the next.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    melting_point: [energy_diffraction]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red: {core_damage: 350}
+ticks: 317
+hash: 29:570247800a5d76f01abc0bf05ca347a1b84735d452a23100480990d4969b5479

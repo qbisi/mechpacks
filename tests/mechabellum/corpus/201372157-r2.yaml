@@ -1,0 +1,69 @@
+# Replay 2324_20260925--201372157, round 2, map 1011. A Stormcaller's blow
+# that loses its target inside the minimum range gives its interval back: at
+# tick 512 red's Stormcaller 141, two ticks into its wind-up on unit 6, lost it
+# to the 70 m minimum range and wound up again on unit 123 at 558, 49 ticks
+# after the wind-up it lost rather than the interval's 132.
+
+kind: fight
+source: game
+map_id: 1011
+seed: 473683013
+round: 2
+blue:
+  officers: [rhino_specialist, improved_phoenix]
+  units:
+  - {name: marksman, index: 0, position: {x: 100, y: -170}, exp: 193/650}
+  - {name: marksman, index: 1, position: {x: -100, y: -170}, exp: 165/650}
+  - {name: marksman, index: 2, position: {x: 0, y: -170}, exp: 165/650}
+  - {name: fire_badger, index: 3, position: {x: -140, y: -135}, exp: 127/1400, rotated: true}
+  - {name: fire_badger, index: 4, position: {x: 140, y: -135}, exp: 168/1400, rotated: true}
+  - {name: crawler, index: 5, position: {x: 125, y: -190}, exp: 76/450}
+  - {name: crawler, index: 6, position: {x: -125, y: -190}, exp: 59/450}
+  - {name: crawler, index: 7, position: {x: 290, y: -285}, rotated: true, source: joined}
+  - {name: crawler, index: 8, position: {x: -290, y: -285}, rotated: true, source: joined}
+  - {name: crawler, index: 9, position: {x: 5, y: -230}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+red:
+  officers: [giant_specialist]
+  units:
+  - {name: marksman, index: 0, position: {x: -60, y: -190}, exp: 341/650}
+  - {name: marksman, index: 1, position: {x: 60, y: -190}, exp: 352/650}
+  - {name: marksman, index: 2, position: {x: 0, y: -190}, exp: 390/650}
+  - {name: sledgehammer, index: 3, position: {x: 65, y: -130}, exp: 256/1300}
+  - {name: sledgehammer, index: 4, position: {x: -65, y: -130}, exp: 198/1300}
+  - {name: crawler, index: 5, position: {x: 140, y: -205}, exp: 198/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: -140, y: -205}, exp: 62/450, rotated: true}
+  - {name: stormcaller, index: 7, position: {x: 135, y: -150}, source: joined}
+  - {name: stormcaller, index: 8, position: {x: -135, y: -150}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: 140, y: -100}}
+outcome:
+  blue:
+    core_damage: 680
+    units:
+    - {index: 0, exp: 357}
+    - {index: 1, exp: 343}
+    - {index: 2, exp: 504}
+    - {index: 3, exp: 307}
+    - {index: 4, exp: 235}
+    - {index: 5, exp: 139}
+    - {index: 6, exp: 82}
+    - {index: 7, exp: 160}
+    - {index: 8, exp: 45}
+    - {index: 9, exp: 20}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 554}
+    - {index: 1, exp: 639}
+    - {index: 2, exp: 423}
+    - {index: 3, exp: 578}
+    - {index: 4, exp: 476}
+    - {index: 5, exp: 233}
+    - {index: 6, exp: 175}
+    - {index: 7, exp: 477}
+    - {index: 8, exp: 651}
+ticks: 780
+hash: 29:80f5331aa881972db482359713a9128140ea5a0a90a4edc4d5a101408d5876ae

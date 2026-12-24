@@ -1,0 +1,43 @@
+# Blue's Sticky Oil Bomb across red's units, and its Incendiary Bomb down
+# the right of it, both landing every four ticks from tick 63, the oil first
+# in each tick.
+#
+# On tick 79 the fifth oil lands at (20, -40), then the fifth fire at
+# (60, -80) reaches it: the oil goes and a fire of the oil's stands in its
+# place, 30 metres, two rounds and 700 ticks, which reaches the oils beside
+# it, and they burn in turn down the line. That oil is never seen as one, and
+# each oil that burns goes `unknown`. On ticks 83 and 87 an oil lands in a
+# fire already burning and turns to one at once, before the tick's fire
+# lands. Every fire goes as the fight ends.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -150}, source: joined}
+  - {name: marksman, index: 1, position: {x: 20, y: -150}, source: joined}
+  battle_skills:
+  - {name: sticky_oil_bomb, positions: [{x: -60, y: -40}, {x: 60, y: -40}]}
+  - {name: incendiary_bomb, positions: [{x: 60, y: -160}, {x: 60, y: -40}]}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: 5, y: -60}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -110}, source: joined}
+outcome:
+  blue:
+    core_damage: 120
+    units:
+    - {index: 0, exp: 204}
+    - {index: 1, exp: 148}
+    oils:
+    - {ordinal: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    - {index: 1, exp: 100}
+ticks: 242
+hash: 29:85687b2d3b615a6bb91827ac59c48f6ffb44942adeb5f3418310f89cca0797b6

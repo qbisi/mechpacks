@@ -1,0 +1,30 @@
+# The Arclight of `arrives.yaml` with both Energy Tower fight skills on
+# each side: they reach a travelling unit from the first tick.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: arclight, index: 1, position: {x: -310, y: 20}, travelling: true, source: joined}
+red:
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: marksman, index: 1, position: {x: -60, y: -150}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 600}
+ticks: 1107
+hash: 29:10ac65dec4adb19a09985714c172f24b284935683b059f39f270fee752dac905

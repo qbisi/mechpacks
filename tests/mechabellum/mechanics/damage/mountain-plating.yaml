@@ -1,0 +1,28 @@
+# Mountain Plating: a hit the reduction would leave below 1 deals 1.
+#
+# A Mountain with Mountain Plating, 700 off every hit at level 1, against
+# two Arclights whose hits deal 365. Each of the four hits that reach the
+# Mountain before it kills them takes 1 of its life.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    mountain: [mountain_plating]
+  units:
+  - {name: mountain, index: 0, position: {x: 5, y: -45}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: -40, y: -60}, source: joined}
+  - {name: arclight, index: 1, position: {x: 40, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 500}
+ticks: 50
+hash: 29:ebae8f8621f74bb52877563e6230d7d825688f9b815fa433a9e72fec4186b9ed

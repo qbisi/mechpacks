@@ -1,0 +1,36 @@
+# Naval Gun against two Rhinos and a Crawler squad.
+#
+# An Overlord with Naval Gun. Its two guns are one skill, slot 1 after the
+# main skill's, as the row's `weaponCountPerSkill` makes them, and each blow
+# fires one shell from the first gun (t2, t61, t121, t178), every three
+# seconds give or take 0.3. Each gun turns on its own transform towards the
+# skill's lock, and the skill searches from where the first gun points: at
+# t274 it takes Crawler 26, where a search from the unit's rotation takes
+# Crawler 10.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    overlord: [overlord_artillery]
+  units:
+  - {name: overlord, index: 0, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: rhino, index: 1, position: {x: 65, y: -95}, source: joined}
+  - {name: crawler, index: 2, position: {x: -55, y: -130}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 992}
+  red:
+    core_damage: 400
+    units:
+    - {index: 2, exp: 200}
+ticks: 608
+hash: 29:a4281eec1a0faa8b827de5df8e0b390a6c6d234fe572945aa9cc772d48b0db6f

@@ -1,0 +1,36 @@
+# Lightning Storm on level 3 Sledgehammers, which outlive its strikes.
+#
+# A unit struck again while its slow runs takes the buff again: 38 writes land
+# on 15 units, three of them taking it four or five times, and each unit
+# carries one slow, of which one runs its 400 ticks out. The strikes kill one
+# unit.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: -60, y: -160}, source: joined}
+  - {name: fortress, index: 1, position: {x: 60, y: -160}, source: joined}
+  battle_skills:
+  - {name: lightning_storm, positions: [{x: 0, y: 40}]}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: -45, y: -60}, level: 3, source: joined}
+  - {name: sledgehammer, index: 1, position: {x: 5, y: -60}, level: 3, source: joined}
+  - {name: sledgehammer, index: 2, position: {x: 55, y: -60}, level: 3, source: joined}
+  - {name: fortress, index: 3, position: {x: 0, y: -110}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1600}
+    - {index: 1, exp: 1600}
+  red:
+    core_damage: 350
+    units:
+    - {index: 3, exp: 800}
+ticks: 747
+hash: 29:5aeb6069ff5feefbf49eedf4db6975ef97acfd461b5c628f61f28007c14b9281

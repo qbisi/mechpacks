@@ -1,0 +1,31 @@
+# A Mobile Beacon under two Marksmen walking sideways while an Arclight comes
+# into range away from their path: they fire at it as they walk, walk on when
+# it dies, and walk on while their skills cool, their turrets turning back to
+# their bodies.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -100, y: -150}}
+  - {name: marksman, index: 1, position: {x: -80, y: -170}}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: -90, y: -160}, {x: -250, y: -160}, {x: -250, y: -60}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 100, y: -50}}
+  - {name: arclight, index: 1, position: {x: -100, y: -250}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 650}
+  red:
+    core_damage: 100
+    units:
+    - {index: 1, exp: 400}
+ticks: 2115
+hash: 29:48a5cc0de579b4d931014649b72d22e49fea24fc0c69aa8ad3e4a931c94c2f4a

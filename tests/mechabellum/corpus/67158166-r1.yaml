@@ -1,0 +1,60 @@
+# Replay 2324_20260925--67158166, round 1, map 1031. At tick 78 a blue
+# Vortex fells a block in front of its live lock with one blow and reads
+# attacking on it for the tick. Four blocks of red's wall fall by tick 157 and
+# leave red's target tree, so a Crawler moving into their node on tick 237
+# does not split it, and a Fire Badger's splash landing that tick strikes
+# Crawler 60 before Crawler 64. At tick 355 a red Steel Ball's beam fells blue's
+# block 6 before another kills blue's unit 5, and the two are recorded in
+# that order.
+
+kind: fight
+source: game
+map_id: 1031
+seed: 1171883115
+round: 1
+blue:
+  officers: [supply_specialist]
+  units:
+  - {name: vortex, index: 0, position: {x: -140, y: -70}, source: joined}
+  - {name: vortex, index: 1, position: {x: -90, y: -70}, source: joined}
+  - {name: vortex, index: 2, position: {x: -20, y: -70}, source: joined}
+  - {name: fire_badger, index: 3, position: {x: -175, y: -70}, source: joined}
+  - {name: fire_badger, index: 4, position: {x: -55, y: -70}, source: joined}
+  - {name: crawler, index: 5, position: {x: -140, y: -105}, rotated: true, source: joined}
+  - {name: crawler, index: 6, position: {x: -20, y: -105}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+red:
+  officers: [cost_control_specialist]
+  units:
+  - {name: crawler, index: 0, position: {x: -100, y: -205}, rotated: true, source: joined}
+  - {name: crawler, index: 1, position: {x: -290, y: -265}, rotated: true, source: joined}
+  - {name: crawler, index: 2, position: {x: 290, y: -265}, rotated: true, source: joined}
+  - {name: steel_ball, index: 3, position: {x: -175, y: -230}, source: joined}
+  - {name: steel_ball, index: 4, position: {x: -65, y: -240}, source: joined}
+  - {name: marksman, index: 5, position: {x: -120, y: -170}, source: joined}
+  - {name: marksman, index: 6, position: {x: 120, y: -170}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 195}
+    - {index: 1, exp: 340}
+    - {index: 2, exp: 357}
+    - {index: 3, exp: 209}
+    - {index: 4, exp: 334}
+    - {index: 5, exp: 334}
+    - {index: 6, exp: 450}
+  red:
+    core_damage: 846
+    units:
+    - {index: 0, exp: 18}
+    - {index: 1, exp: 362}
+    - {index: 3, exp: 99}
+    - {index: 4, exp: 34}
+    - {index: 5, exp: 5}
+    - {index: 6, exp: 24}
+ticks: 1469
+hash: 29:0704c72e5280a02caab07a46e4b4f15c66b833d8e86cb543086627800d44239b

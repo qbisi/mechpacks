@@ -1,0 +1,36 @@
+# Incendiary Bomb: an extra skill whose shell deals nothing and leaves a fire.
+#
+# A Hound with Incendiary Bomb against two Marksmen. Each member throws one
+# bomb a few updates in; where each lands, a fire of the bomb's splash burns
+# for its row's life time under the Hound's side, at the height the bomb
+# landed at. The Marksman standing in the fires burns until it falls. That
+# Marksman was what the main skills held: the bombs' skills,
+# holding the other, take the motion for an update, and the Hounds, which have
+# no body, turn their roots to it.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    hound: [incendiary_bomb]
+  units:
+  - {name: hound, index: 0, position: {x: 0, y: -40}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -60}, source: joined}
+  - {name: marksman, index: 1, position: {x: 30, y: -70}, source: joined}
+outcome:
+  blue:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 80}
+    - {index: 1, exp: 120}
+ticks: 212
+hash: 29:a7cd70bde086f1ed37ae59c372379cc47ecabdcf97877ea16511e59202957392

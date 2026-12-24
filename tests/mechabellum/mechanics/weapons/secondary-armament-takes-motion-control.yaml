@@ -1,0 +1,29 @@
+# The control of secondary-armament-takes-motion.yaml: the same Sabertooth
+# without its extra guns, whose motion goes idle once the main gun holds no
+# lock.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: sabertooth, index: 0, position: {x: 5, y: -45}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -50, y: -40}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -40}, source: joined}
+  - {name: rhino, index: 2, position: {x: 5, y: -75}, source: joined}
+outcome:
+  blue:
+    core_damage: 300
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 100}
+    - {index: 2, exp: 300}
+ticks: 170
+hash: 29:09cb84c25a26b4d69f22334d666cec0e1ed4330d4d33c93816297e3ff5f46235

@@ -1,0 +1,53 @@
+# Mustang 7 is idle on tick 1794 with both lock and attack target on 4.
+# Mustang 4, turned on tick 1776, dies on tick 1795. Both references
+# clear that tick. Projectiles 1593 and 1594 leave on ticks 1796 and 1797.
+# Control: ../hacker/multi-control-slots-leave-at-the-end.yaml ends cooling.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 593964213
+round: 4
+blue:
+  officers: [advanced_targeting_system, typhoon_specialist, improved_void_eye]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [enhanced_range]
+  tower_strengthen_levels: [4, 1]
+  units:
+  - {name: typhoon, index: 0, position: {x: 100, y: -260}, source: delivered}
+  - {name: void_eye, index: 1, position: {x: 80, y: -110}, level: 5, rotated: true, equipments: [basic_heavy_armor], source: joined}
+  - {name: mustang, index: 2, position: {x: 5, y: -140}, level: 6, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: -255, y: -275}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 300, y: 140}, {x: -210, y: -150}]}
+red:
+  officers: [advanced_shield_device, advanced_offensive_tactics, cost_control_specialist, improved_void_eye]
+  blueprints: [attack_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: void_eye, index: 0, position: {x: -20, y: -70}, level: 3, exp: 1157/2315, equipments: [portable_shield]}
+  - {name: hacker, index: 1, position: {x: 285, y: -215}, level: 5, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 65, y: -190}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 260, y: 70}, {x: 215, y: 260}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1343}
+    - {index: 1, exp: 1305}
+    - {index: 2, exp: 3475}
+  red:
+    core_damage: 434
+    units:
+    - {index: 0, exp: 1905}
+    - {index: 1, exp: 2070}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+ticks: 1797
+hash: 29:1d0b19cb4410bb100917b626fc04f7248f6c6d43c6218cb270f4b21fbf77163b

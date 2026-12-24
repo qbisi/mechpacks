@@ -1,0 +1,28 @@
+# Shooting Squad on blue's Marksman: a technology's production line that
+# makes four Fangs at the Marksman's level at the first four of its five
+# positions, at t1, and no more: its next batch is 10^6 seconds away. A
+# line of several positions draws no scatter.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    marksman: [shooting_squad]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -100}, source: joined}
+outcome:
+  blue: {core_damage: 300}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 239}
+    - {index: 1, exp: 9}
+ticks: 272
+hash: 29:4b964f7ea37649512a1d0bd187412226c3d61486deb4eb37e60f5aa8448cf802

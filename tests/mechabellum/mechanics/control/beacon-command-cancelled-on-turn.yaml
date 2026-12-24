@@ -1,0 +1,54 @@
+# A Hacker captures Stormcallers following a legal Mobile Beacon. Unit 3
+# changes from red to blue at 235; the callback cancels its old command.
+# Its velocity remains zero at 240, when keeping the old command would
+# publish movement towards the old side's route. A distant Fortress keeps
+# the fight active after the Stormcallers change sides.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 342478779
+round: 4
+blue:
+  units:
+  - {name: hacker, index: 0, position: {x: 5, y: -105}, level: 6}
+red:
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -70}}
+  - {name: fortress, index: 1, position: {x: 250, y: -270}}
+  battle_skills:
+  - {name: mobile_beacon_card, positions: [{x: 5, y: -70}, {x: 0, y: 80}, {x: 150, y: 80}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1200}
+  red: {core_damage: 335}
+asserts:
+- sql: |
+    SELECT
+      tick,
+      unit_id,
+      team_id,
+      motion_state,
+      position__x,
+      position__z,
+      body_rotation,
+      velocity__x,
+      velocity__z
+    FROM units
+    WHERE
+      unit_id = 3
+      AND tick IN (234, 235, 236, 239, 240, 241, 245)
+    ORDER BY
+      tick;
+  rows:
+  - [234, 3, 1, attacking, -103535674753, 254411985225, 977547912842, 0, 0]
+  - [235, 3, 0, attacking, -103535674753, 254411985225, 977547912842, 0, 0]
+  - [236, 3, 0, attacking, -103535674753, 254411985225, 977547912842, 0, 0]
+  - [239, 3, 0, attacking, -103535674753, 254411985225, 977547912842, 0, 0]
+  - [240, 3, 0, attacking, -103535674753, 254411985225, 977547912842, 0, 0]
+  - [241, 3, 0, attacking, -103535674753, 254411985225, 977547912842, 0, 0]
+  - [245, 3, 0, attacking, -103535674753, 254411985225, 977547912842, 0, 0]
+ticks: 777
+hash: 29:23323cc9fae9c0d0a17a3143c070b65022b12eb7e5b0844a9c35f6bb6f1bc5ad

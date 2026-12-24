@@ -1,0 +1,33 @@
+# Field Reassembly on blue's two Typhoons, beside two Rhinos, against a
+# Fortress. Both Typhoons die (ticks 47 and 121), rise where they fell (146
+# and 221) and stand at the end: each scores its row's 125 times
+# `rebirth_unit_score_rate`, 31, and blue's score is a Rhino's 200 and those
+# two, 262.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    typhoon: [field_reassembly]
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -40}, source: joined}
+  - {name: rhino, index: 1, position: {x: -55, y: -95}, source: joined}
+  - {name: rhino, index: 2, position: {x: 65, y: -95}, source: joined}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 2, exp: 600}
+  red:
+    core_damage: 262
+    units:
+    - {index: 0, exp: 1000}
+ticks: 268
+hash: 29:93b7f58b39b45e0611a090ba1a391acd8aee82966be7d4e38bfbdab3f048f728

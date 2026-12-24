@@ -1,0 +1,37 @@
+# Blue's Incendiary Bomb along y = 70 beside red's shield contraption of 70
+# metres at (0, 120).
+#
+# A shield of either side cuts a terrain it reaches: the two outer fires
+# stand cut by red's shield, the middle ones fall inside it and leave
+# nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -150}, source: joined}
+  - {name: marksman, index: 1, position: {x: 20, y: -150}, source: joined}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: -60, y: 70}, {x: 60, y: 70}]}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: 5, y: -60}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -110}, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 0, y: -120}}
+outcome:
+  blue:
+    core_damage: 200
+    units:
+    - {index: 0, exp: 96}
+    - {index: 1, exp: 96}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 100}
+    - {index: 1, exp: 300}
+ticks: 312
+hash: 29:240b309d5f2c6c2aebe3564617f5698479673efa1861fe1dfdd298e68d7665ab

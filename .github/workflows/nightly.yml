@@ -1,0 +1,96 @@
+name: mechcore-nightly
+
+# Daily conformance check against floating qbisi/mechcore@master, plus on-demand
+# workflow_dispatch and upstream repository_dispatch (`mechcore-conformance`)
+# so changes in mechcore can be verified against all pinned pack fixtures
+# without keeping commercial fixtures in the mechcore core repository.
+on:
+  schedule:
+    # Daily at 20:00 UTC (04:00 CST)
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+    inputs:
+      mechcore_ref:
+        description: "Branch, tag, or commit SHA of qbisi/mechcore to test"
+        required: false
+        default: "master"
+        type: string
+  repository_dispatch:
+    types: [mechcore-conformance]
+
+concurrency:
+  group: mechcore-nightly-${{ github.event.inputs.mechcore_ref || github.event.client_payload.mechcore_ref || 'master' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    env:
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve target mechcore ref
+        id: target
+        run: |
+          ref="${{ github.event.inputs.mechcore_ref || github.event.client_payload.mechcore_ref || 'master' }}"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "Target mechcore ref: $ref"
+
+      - name: Checkout qbisi/mechcore
+        uses: actions/checkout@v4
+        with:
+          repository: qbisi/mechcore
+          ref: ${{ steps.target.outputs.ref }}
+          path: _mechcore
+
+      - name: Record resolved mechcore SHA
+        run: |
+          sha=$(git -C _mechcore rev-parse HEAD)
+          echo "Resolved qbisi/mechcore SHA: $sha"
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            printf '### Target Engine\n\n- Repository: `qbisi/mechcore`\n- Requested ref: `%s`\n- Resolved SHA: `%s`\n\n' \
+              "${{ steps.target.outputs.ref }}" "$sha" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            _mechcore/target
+          key: mechcore-nightly-${{ runner.os }}-${{ hashFiles('_mechcore/Cargo.lock', '_mechcore/rust-toolchain.toml') }}
+          restore-keys: |
+            mechcore-nightly-${{ runner.os }}-
+            mechcore-conformance-${{ runner.os }}-
+
+      - name: Build mechcore (release-fast, minimal features)
+        run: cargo build --manifest-path _mechcore/Cargo.toml --profile release-fast -p mechcore --no-default-features
+
+      - name: Validate packs and inspect compiled fingerprints
+        run: |
+          python3 scripts/build-index.py check
+          bin="_mechcore/target/release-fast/mechcore"
+          for pack_dir in packs/*; do
+            [ -f "$pack_dir/pack.json" ] || continue
+            "$bin" pack inspect "$pack_dir"
+          done
+
+      - name: Run full conformance fixture suite against floating mechcore
+        env:
+          MECHCORE: _mechcore/target/release-fast/mechcore
+          FIXTURE_REPORT_DIR: work/check/fixtures
+        run: scripts/verify-conformance.sh
+
+      - name: Upload conformance reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixture-verify-nightly
+          path: work/check/fixtures
+          if-no-files-found: ignore

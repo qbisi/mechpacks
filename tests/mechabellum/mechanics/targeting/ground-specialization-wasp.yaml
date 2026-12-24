@@ -1,0 +1,33 @@
+# Ground Specialization: a Wasp squad deals a ground unit three times its
+# damage.
+#
+# The technology writes 2 into the Wasps' damage_chagne_rate_ground. Each
+# hit on the Arclight deals 606 of their 202, each on the Phoenix 202, and
+# a killing hit what life was left. The damage the recording reads stays
+# 202.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    wasp: [ground_specialization]
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 30, y: -80}, source: joined}
+  - {name: phoenix, index: 1, position: {x: -20, y: -90}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 136
+    units:
+    - {index: 1, exp: 136}
+ticks: 215
+hash: 29:586c4ebcff0adba442463152610ab150e989637731d2eb95a75fe36024f6003f

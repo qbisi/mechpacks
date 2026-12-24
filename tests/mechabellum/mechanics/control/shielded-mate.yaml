@@ -1,0 +1,29 @@
+# Dominion Core on blue's front Marksman, a Marksman wearing Portable Shield
+# far behind it, against three Arclights. The core's Marksman dies on tick 52,
+# and the other dies after it with its shield full: the shield takes nothing
+# of a unit's destroying itself. Red wins on tick 52.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, equipments: [dominion_core], source: joined}
+  - {name: marksman, index: 1, position: {x: 40, y: -250}, equipments: [portable_shield], source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+  - {name: arclight, index: 1, position: {x: 30, y: -50}, source: joined}
+  - {name: arclight, index: 2, position: {x: -30, y: -50}, source: joined}
+outcome:
+  blue: {core_damage: 300}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 133}
+    - {index: 1, exp: 33}
+    - {index: 2, exp: 33}
+ticks: 52
+hash: 29:2275115d42800dfe19cbd9fa491a93a41d32ee8a17e3895b110412520c2eb271

@@ -1,0 +1,46 @@
+# Grid Integration on five Vortexes, two of them disabled by an
+# Electromagnetic Impact (t57) while two Rhinos charge and a Melting Point
+# comes up behind.
+#
+# Disabled, the two leave the group and deal 1633, and the three left keep
+# 2776, 1633 with 70% more. As the three fall a pair deals 2204 (t366). The
+# Impact's 25 seconds over, the two disabled Vortexes have their
+# technologies back and link again as a pair at 2204 (t556), until one
+# falls (t570).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    vortex: [grid_integration]
+  units:
+  - {name: vortex, index: 0, position: {x: -60, y: -100}, source: joined}
+  - {name: vortex, index: 1, position: {x: -30, y: -100}, source: joined}
+  - {name: vortex, index: 2, position: {x: 0, y: -100}, source: joined}
+  - {name: vortex, index: 3, position: {x: 30, y: -100}, source: joined}
+  - {name: vortex, index: 4, position: {x: 60, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -45, y: -105}, source: joined}
+  - {name: rhino, index: 1, position: {x: 5, y: -105}, source: joined}
+  - {name: melting_point, index: 2, position: {x: 0, y: -200}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: 75, y: 62}]}
+outcome:
+  blue:
+    core_damage: 350
+    units:
+    - {index: 0, exp: 40}
+    - {index: 1, exp: 90}
+    - {index: 2, exp: 290}
+    - {index: 3, exp: 290}
+    - {index: 4, exp: 90}
+  red:
+    core_damage: 0
+    units:
+    - {index: 2, exp: 1000}
+ticks: 639
+hash: 29:f9b8ac0123214fd9fb5fb84e4c3eb94107051e17c97abafbd88c803051091739

@@ -1,0 +1,31 @@
+# Subterranean Blitz on the Crawlers blue's Steel Ball summons as it dies
+# (Mechanical Division). The manager holds each as it joins, after the
+# existing units, and withdraws the numeric rate at fight end.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    steel_ball: [mechanical_division]
+    crawler: [subterranean_blitz]
+  units:
+  - {name: steel_ball, index: 0, position: {x: 5, y: -140}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 104
+    units:
+    - {index: 0, exp: 140}
+    - {index: 1, exp: 108}
+ticks: 364
+hash: 29:7783ade9e3efb3fc127cdfd791d61523552f217435faf453c5e98adf12419e8e

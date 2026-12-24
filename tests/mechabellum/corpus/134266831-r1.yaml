@@ -1,0 +1,58 @@
+# Replay 2324_20260925--134266831, round 1, map 1011. A construction whose
+# side has no unit left still has its buff cleared as the fight ends. Tower 9
+# falls on tick 1152, and its loss's buff reaches units 56, 118 and 125 and
+# construction 11. A shot kills all three units on tick 1165, ending the fight:
+# each death clears its unit's buff, and the end clears building 11's last.
+
+kind: fight
+source: game
+map_id: 1011
+seed: 746343185
+round: 1
+blue:
+  officers: [quick_supply_specialist]
+  units:
+  - {name: arclight, index: 0, position: {x: 50, y: -70}, source: joined}
+  - {name: arclight, index: 1, position: {x: 140, y: -70}, source: joined}
+  - {name: arclight, index: 2, position: {x: 230, y: -70}, source: joined}
+  - {name: sabertooth, index: 3, position: {x: 185, y: -65}, source: joined}
+  - {name: sabertooth, index: 4, position: {x: 95, y: -65}, source: joined}
+  - {name: crawler, index: 5, position: {x: 90, y: -125}, rotated: true, source: joined}
+  - {name: crawler, index: 6, position: {x: 190, y: -125}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: 140, y: -100}}
+red:
+  officers: [fortified_specialist]
+  units:
+  - {name: crawler, index: 0, position: {x: 290, y: -265}, rotated: true, source: joined}
+  - {name: crawler, index: 1, position: {x: -290, y: -255}, rotated: true, source: joined}
+  - {name: crawler, index: 2, position: {x: -135, y: -190}, source: joined}
+  - {name: sabertooth, index: 3, position: {x: 5, y: -105}, source: joined}
+  - {name: sabertooth, index: 4, position: {x: -75, y: -105}, source: joined}
+  - {name: crawler, index: 5, position: {x: 145, y: -190}, source: joined}
+  - {name: crawler, index: 6, position: {x: 0, y: -255}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: 140, y: -100}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 560}
+    - {index: 2, exp: 307}
+    - {index: 3, exp: 377}
+    - {index: 5, exp: 285}
+    - {index: 6, exp: 450}
+  red:
+    core_damage: 408
+    units:
+    - {index: 0, exp: 238}
+    - {index: 1, exp: 9}
+    - {index: 2, exp: 34}
+    - {index: 3, exp: 366}
+    - {index: 4, exp: 438}
+    - {index: 5, exp: 374}
+    - {index: 6, exp: 73}
+ticks: 1165
+hash: 29:c7e3fa93d04ab90ae82b0b11b6156da5e06fa9af536632823978de5f3ee88faf

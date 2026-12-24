@@ -1,0 +1,27 @@
+# Anti-Aircraft Ammunition: an Arclight attacks aircraft.
+#
+# The technology adds 1 to the Arclight's air_attack_value, which its row's
+# air flag of 0 raises to attacking aircraft: its chain takes three Wasps
+# at a time, 311 each.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    arclight: [anti_aircraft_ammunition]
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 15, y: -90}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 408}
+  red: {core_damage: 100}
+ticks: 180
+hash: 29:c19fcf3e5538e2707b4782e18e1c8e971ecf157d228e26465fbd0f8590504c72

@@ -1,0 +1,36 @@
+# Lightning Storm on red's Sledgehammers and Crawlers as they set off.
+#
+# A random circle as Orbital Bombardment is, of thirty sub-effects 0.4
+# seconds apart: they land on tick 62, then 69, then every eight ticks. Each
+# deals 2000 to every unit whose edge its 30 metres reach and then writes buff
+# 20002, a slow of 0.65 for 400 ticks, on those of them still alive: 80 hits
+# on 16 ticks kill 64 units and slow 16.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: -60, y: -160}, source: joined}
+  - {name: fortress, index: 1, position: {x: 60, y: -160}, source: joined}
+  battle_skills:
+  - {name: lightning_storm, positions: [{x: 0, y: -20}]}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: -45, y: -60}, source: joined}
+  - {name: sledgehammer, index: 1, position: {x: 5, y: -60}, source: joined}
+  - {name: sledgehammer, index: 2, position: {x: 55, y: -60}, source: joined}
+  - {name: crawler, index: 3, position: {x: 5, y: -110}, source: joined}
+  - {name: crawler, index: 4, position: {x: -55, y: -110}, source: joined}
+  - {name: crawler, index: 5, position: {x: 65, y: -110}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 940}
+    - {index: 1, exp: 836}
+  red: {core_damage: 700}
+ticks: 440
+hash: 29:a4a601cdad133663d80f0609a89394f851ae9dd82c293349e50175abe195c21e

@@ -1,0 +1,33 @@
+# Field Entrenchment on a Sabertooth travelling in from blue's left flank in
+# round 2, one red Arclight close by and one far off.
+#
+# It digs in as it arrives (t161), at 14135 of 14142 life, to 21203 of
+# 21213, and with no enemy in its range leaves 141 updates later (t302),
+# moving on at t308.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  techs:
+    sabertooth: [field_entrenchment]
+  units:
+  - {name: sabertooth, index: 0, position: {x: -325, y: 25}, travelling: true, source: joined}
+  - {name: arclight, index: 1, position: {x: 0, y: -300}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -20}, source: joined}
+  - {name: arclight, index: 1, position: {x: 280, y: -300}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+  red:
+    core_damage: 200
+    units:
+    - {index: 0, exp: 600}
+ticks: 1815
+hash: 29:ab24ee3d0cf754947ea7ad79055fe9a841533f1d8008b8510c80bd2e6d4a95f9

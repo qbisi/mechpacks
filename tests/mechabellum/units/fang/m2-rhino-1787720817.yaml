@@ -1,0 +1,21 @@
+# M2: a single large ground target that closes in.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: fang, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 216}
+ticks: 352
+hash: 29:f6ff7d6a7f09dfb45915fe500ca5e35650e56a52b4997eac85eb0bd9a6c6044d

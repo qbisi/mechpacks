@@ -1,0 +1,35 @@
+# Summons that join on one tick search for each other at once.
+#
+# Both sides release Underground Threat on one point, and each creator makes
+# four Crawlers every five ticks from tick 28. The first eight join on tick
+# 48, and each locks an enemy Crawler that joined with it, not the Marksman
+# the searches prepared at the tick's start would answer: a summon that joins
+# after `FightCoreSystem.PreCalculate` searches with `Select`, where everything
+# stands then. All 72 summons search that way on the tick they join.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -100, y: -150}, source: joined}
+  battle_skills:
+  - {name: underground_threat, positions: [{x: 0, y: -60}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -100, y: -150}, source: joined}
+  battle_skills:
+  - {name: underground_threat, positions: [{x: 0, y: 60}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 32}
+  red:
+    core_damage: 104
+    units:
+    - {index: 0, exp: 48}
+ticks: 551
+hash: 29:48f469f4d2a9bb50009eca7deee8ab6de018f2450dd27b3b219b88b2ef251acd

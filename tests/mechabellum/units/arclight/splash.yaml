@@ -1,0 +1,29 @@
+# One Arclight and one Crawler formation a side: the Arclight's splash across
+# Crawlers, and approach, targeting and death around it. Map 1021, seed
+# 1787837829.
+kind: fight
+source: game
+map_id: 1021
+seed: 1787837829
+round: 1
+blue:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -100}, source: joined}
+  - {name: crawler, index: 1, position: {x: 0, y: -135}, rotated: true, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -100}, source: joined}
+  - {name: crawler, index: 1, position: {x: 0, y: -135}, rotated: true, source: joined}
+outcome:
+  blue:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 150}
+    - {index: 1, exp: 42}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 356}
+    - {index: 1, exp: 36}
+ticks: 497
+hash: 29:a9fd622c0e9637b6a1f0fd3d6d1da52ea09fda0938a555365de32eee4c13fcea

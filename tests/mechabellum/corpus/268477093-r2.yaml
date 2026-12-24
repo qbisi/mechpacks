@@ -1,0 +1,70 @@
+# Replay 2324_20260925--268477093, round 2, map 1021. Red's Anti-Armor
+# Turret searches at tick 122 after blue's units have moved: a Hound whose
+# edge stood 125.33 metres from the turret's at the tick's start, out of its
+# 125 of reach, has walked to 124.84, and the turret locks it rather than the
+# nearer Sledgehammer its weapon faces 15 degrees away from.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 2020722719
+round: 2
+blue:
+  officers: [fortified_specialist]
+  units:
+  - {name: hound, index: 0, position: {x: 160, y: -110}, exp: 179/750, rotated: true}
+  - {name: hound, index: 1, position: {x: 250, y: -100}, exp: 251/750, rotated: true}
+  - {name: hound, index: 2, position: {x: 60, y: -120}, exp: 16/750, rotated: true}
+  - {name: sledgehammer, index: 3, position: {x: 210, y: -125}, exp: 499/1300, rotated: true}
+  - {name: sledgehammer, index: 4, position: {x: 100, y: -125}, exp: 256/1300, rotated: true, equipments: [haste_module]}
+  - {name: crawler, index: 5, position: {x: 60, y: -165}, exp: 16/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: 160, y: -155}, exp: 31/450, rotated: true}
+  - {name: fang, index: 7, position: {x: -140, y: -205}, rotated: true, source: joined}
+  - {name: fang, index: 8, position: {x: 140, y: -205}, rotated: true, source: joined}
+  - {name: crawler, index: 9, position: {x: 270, y: -285}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+red:
+  officers: [missile_specialist]
+  units:
+  - {name: void_eye, index: 0, position: {x: 170, y: -170}, exp: 257/650}
+  - {name: void_eye, index: 1, position: {x: -170, y: -170}, exp: 164/650}
+  - {name: void_eye, index: 2, position: {x: 0, y: -180}, level: 2}
+  - {name: fire_badger, index: 3, position: {x: -75, y: -180}, exp: 337/1400}
+  - {name: fire_badger, index: 4, position: {x: 75, y: -180}, exp: 405/1400}
+  - {name: fang, index: 5, position: {x: -140, y: -205}, exp: 110/600, rotated: true}
+  - {name: fang, index: 6, position: {x: 140, y: -205}, exp: 111/600, rotated: true}
+  - {name: fire_badger, index: 7, position: {x: -225, y: -170}, source: joined}
+  - {name: fang, index: 8, position: {x: -140, y: -135}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: -140, y: -100}}
+  battle_skills:
+  - {name: wasp_swarm, positions: [{x: 0, y: 259}]}
+outcome:
+  blue:
+    core_damage: 727
+    units:
+    - {index: 0, exp: 236}
+    - {index: 1, exp: 273}
+    - {index: 2, exp: 200}
+    - {index: 3, exp: 988}
+    - {index: 4, exp: 558}
+    - {index: 5, exp: 34}
+    - {index: 6, exp: 70}
+    - {index: 7, exp: 102}
+    - {index: 8, exp: 306}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 486}
+    - {index: 1, exp: 547}
+    - {index: 2, exp: 243}
+    - {index: 3, exp: 659}
+    - {index: 4, exp: 1008}
+    - {index: 5, exp: 313}
+    - {index: 6, exp: 124}
+    - {index: 7, exp: 380}
+    - {index: 8, exp: 158}
+ticks: 853
+hash: 29:28de08befa0a50d981dc39624c64a4347aaa32033de6ed513d7b7c4d41c9aedb

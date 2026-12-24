@@ -1,0 +1,43 @@
+# Final Blitz kills the armored Rhino after its attacker dies.
+# Both cores take zero damage; both dead formations keep their earned experience.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    rhino: [final_blitz]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+red:
+  techs:
+    rhino: [armor_enhancement]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+asserts:
+- sql: |
+    SELECT team_id, score, core_damage FROM settlement_teams ORDER BY team_id;
+  rows:
+  - [0, 0, 0]
+  - [1, 0, 0]
+- sql: |
+    SELECT formation_id, experience >> 32 AS exp, max_experience >> 32 AS max_exp
+    FROM settlement_formations
+    ORDER BY
+      formation_id;
+  rows:
+  - [1, 200, 1150]
+  - [2, 400, 1150]
+ticks: 160
+hash: 29:8fab61e343ca7c4f27e20863ed578172527e04c3cb88adba0cbef737c49eb46e

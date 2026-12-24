@@ -1,0 +1,77 @@
+# The Vulcan's splash hits Fire Badgers 3 then 5 at tick 27, and 5 then 3
+# at tick 29. Creating the Rhino at tick 28 splits the target tree. The
+# Rhino first appears in the live units at tick 48.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1052062219
+round: 4
+blue:
+  officers: [quick_teleport, advanced_defensive_tactics, typhoon_specialist, strike_hound]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [enhanced_range]
+  tower_strengthen_levels: [2, 3]
+  units:
+  - {name: typhoon, index: 0, position: {x: -30, y: -230}, source: delivered}
+  - {name: hound, index: 1, position: {x: 340, y: 150}, level: 6, rotated: true, equipments: [amplifying_core], travelling: true, source: joined}
+  - {name: fire_badger, index: 2, position: {x: -95, y: -20}, level: 5, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: -140, y: -100}}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 35, y: -235}}
+  battle_skills:
+  - {name: rhino_assault, positions: [{x: -245, y: -245}]}
+red:
+  officers: [advanced_power_system, typhoon_specialist, fortified_mustang]
+  techs:
+    mustang: [armor_piercing_bullets]
+  blueprints: [attack_enhancement]
+  energy_tower_skills: [high_mobility]
+  units:
+  - {name: mustang, index: 0, position: {x: -10, y: -185}, exp: 600/1200, rotated: true, equipments: [explosive_ammo]}
+  - {name: typhoon, index: 1, position: {x: 150, y: -60}, source: delivered}
+  - {name: vulcan, index: 2, position: {x: 0, y: -50}, level: 9, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: 140, y: -100}}
+  contraptions:
+  - {name: missile, index: 0, position: {x: -155, y: -90}}
+  battle_skills:
+  - {name: wasp_swarm, positions: [{x: -265, y: -75}]}
+outcome:
+  blue:
+    core_damage: 398
+    units:
+    - {index: 0, exp: 255}
+    - {index: 1, exp: 251}
+    - {index: 2, exp: 634}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1121}
+    - {index: 2, exp: 4856}
+    missiles:
+    - {index: 0, retained: false}
+asserts:
+- sql: |
+    SELECT tick, ordinal, object__id, target__id, amount
+    FROM ev_damage
+    WHERE tick IN (27, 29) AND source__kind = 'unit' AND source__id = 11
+    ORDER BY tick, ordinal;
+  rows:
+  - [27, 2, 55, 3, 755]
+  - [27, 3, 55, 5, 755]
+  - [29, 0, 61, 5, 755]
+  - [29, 1, 61, 3, 755]
+- sql: |
+    SELECT e.tick, e.object__id, e.unit_type_id,
+           (SELECT min(u.tick) FROM units u WHERE u.unit_id = e.object__id) AS joined,
+           e.source__kind, e.source__id, i.origin, i.skill_id, i.formation_id
+    FROM ev_unit_created e JOIN identities_units i ON i.unit_id = e.object__id
+    WHERE e.tick = 28 AND e.object__id = 26;
+  rows:
+  - [28, 26, 5, 48, battle_skill, 1, summon, 1, null]
+ticks: 969
+hash: 29:0388bc0f001aa1f831509ac5ffd5f51b77463e5e503d8ac6a7df98d18e6d7bad

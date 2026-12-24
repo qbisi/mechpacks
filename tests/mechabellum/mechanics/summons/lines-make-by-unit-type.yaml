@@ -1,0 +1,44 @@
+# Two or more production lines due on one tick make in the order of the
+# unit type each makes, the highest first: `TeamSupportUnitManager.
+# OnFightStart` sorts a side's lines by `SupportUnitData.GetUnitID`, then by
+# the technology or item that hands each, then by where its owner stands, and
+# `UpdateCreators` walks them from the end. The order the layout lists the
+# technologies in changes nothing.
+#
+# Blue's War Factory researches Phoenix, Steel Ball and Sledgehammer
+# Production. On tick 1 it makes its Phoenix (unit type 16) first, scattered
+# by the first draw of blue's stream, then its Sledgehammers (13), then its
+# Steel Balls (8), where the technologies' own order would put Steel Balls
+# before Sledgehammers.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    war_factory: [phoenix_production, steel_ball_production, sledgehammer_production]
+  units:
+  - {name: war_factory, index: 0, position: {x: 5, y: -205}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue: {core_damage: 0}
+  red:
+    core_damage: 557
+    units:
+    - {index: 0, exp: 100}
+asserts:
+- sql: |
+    SELECT e.unit_type_id, e.object__id, e.source__kind, e.source__id,
+           i.cause, i.parent_unit_id, i.formation_id
+    FROM ev_unit_created e JOIN identities_units i ON i.unit_id = e.object__id
+    WHERE e.tick = 1 ORDER BY e.ordinal;
+  rows:
+  - [16, 3, unit, 1, production, 1, null]
+  - [13, 4, unit, 1, production, 1, null]
+  - [8, 5, unit, 1, production, 1, null]
+ticks: 257
+hash: 29:2565e23120bbfa6a00bb2c2ccac03651a69e4fe910d2355ded8428105e8b89e0

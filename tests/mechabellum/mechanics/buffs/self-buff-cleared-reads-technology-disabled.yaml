@@ -1,0 +1,35 @@
+# A buff a unit added itself that the disabling of its technologies clears
+# is recorded `technology_disabled`. Blue's Farseer runs Scanning Radar's
+# self buff (5026); red's Stormcaller's Electromagnetic Explosion switches
+# its technologies off on tick 171, and
+# `BuffManager.ClearSelfResourceBuffByDisableTech` removes the buff, which
+# the recording reads as technology_disabled (reason 3), not removed (1).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    farseer: [scanning_radar]
+  units:
+  - {name: farseer, index: 0, position: {x: 5, y: -195}, source: joined}
+red:
+  techs:
+    stormcaller: [electromagnetic_explosion]
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 250}
+asserts:
+- sql: |
+    SELECT tick, reason FROM events WHERE type = 'buff_removed' AND buff_id = 5026;
+  rows:
+  - [171, 3]
+ticks: 305
+hash: 29:a6679eb9b02c663310cf0494774d7b681ebf7fa69c4dc716927912f5f87858ca

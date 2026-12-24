@@ -1,0 +1,29 @@
+# Shockwave: an Arclight's shell deals 75 to every Crawler within 30 metres
+# of where it lands that the shell itself did not strike.
+#
+# The first shell fells six Crawlers (t98) and deals the eighteen others
+# around them 75 each, after its own damage; the next fells five of those
+# for the 175 each has left (t114). The Arclight reaches 90 metres, its 95
+# less 5.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    arclight: [shockwave]
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red: {core_damage: 100}
+ticks: 157
+hash: 29:881220948637459dcac4c8191864364633ebe5ffe31945e01dce29afafbfc8d2

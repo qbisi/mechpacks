@@ -1,0 +1,31 @@
+# Phoenixes with Electromagnetic Shot shooting a Rhino with Armor
+# Enhancement.
+#
+# The first hit adds buff 1016 and lands as 2754, the armour on (t83); from
+# the next on the armour is off and each lands whole, 2814. The buff is
+# written by the squad's first Phoenix whichever of its two shot.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    phoenix: [electromagnetic_shot]
+  units:
+  - {name: phoenix, index: 0, position: {x: 0, y: -150}, source: joined}
+red:
+  techs:
+    rhino: [armor_enhancement]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -100}, source: joined}
+outcome:
+  blue: {core_damage: 300}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 400}
+ticks: 232
+hash: 29:d2a92a1ecb10f48d9dd8b285866b24e7b1a6139982767510357075b984d68d04

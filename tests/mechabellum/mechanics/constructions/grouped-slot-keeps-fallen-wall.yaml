@@ -1,0 +1,72 @@
+# A non-fusillade core searches a living wall while an Energy Diffraction
+# sibling still names another wall that just fell. The sibling ends its
+# attack on its own check; the core must not refresh away the fallen wall.
+# independent-weapons-follow-wall.yaml controls independent wall searches,
+# and tests/raiden/ controls the fusillade's shared wall-target writes.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 238405713
+round: 2
+blue:
+  officers: [advanced_shield_device, advanced_offensive_tactics, marksman_specialist, berserk_rhino]
+  techs:
+    rhino: [power_armor]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  tower_strengthen_levels: [2, 3]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -255}, level: 5, exp: 2996/5992, rotated: true, equipments: [photon_coating]}
+  - {name: marksman, index: 1, position: {x: 150, y: -200}, level: 3, source: delivered}
+  - {name: stormcaller, index: 2, position: {x: 185, y: -210}, level: 6, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: -140, y: -100}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 140, y: -95}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: -130, y: 155}, {x: 45, y: 215}]}
+red:
+  officers: [advanced_targeting_system, speed_specialist, improved_melting_point]
+  techs:
+    melting_point: [energy_absorption, electromagnetic_barrage, energy_diffraction, crawler_production, armor_enhancement, range_enhancement]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [3, 3]
+  units:
+  - {name: melting_point, index: 0, position: {x: -30, y: -220}, level: 4, equipments: [tank_production_line], source: joined}
+  - {name: wraith, index: 1, position: {x: 115, y: -115}, level: 8, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: -125, y: -280}}
+  battle_skills:
+  - {name: nuke, positions: [{x: -215, y: -180}]}
+outcome:
+  blue:
+    core_damage: 618
+    units:
+    - {index: 0, exp: 3049}
+    - {index: 1, exp: 85}
+    - {index: 2, exp: 245}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 6286}
+    - {index: 1, exp: 320}
+asserts:
+- sql: |
+    SELECT tick,skill_slot,enabled__state,enabled__lock_target__id,enabled__attack_target__id
+    FROM units__skills
+    WHERE unit_id=8 AND skill_slot IN (0,3) AND tick BETWEEN 601 AND 603
+    ORDER BY tick,skill_slot;
+  rows:
+  - [601, 0, prepare, 5, 7]
+  - [601, 3, attack, 4, 8]
+  - [602, 0, prepare, 5, 7]
+  - [602, 3, idle, null, null]
+  - [603, 0, attack, 5, 7]
+  - [603, 3, prepare, 4, 4]
+ticks: 723
+hash: 29:f05d93fd235a748c291dbd1f06e1bfc89056db72656ac6168cf725bc0fe94d21

@@ -1,0 +1,39 @@
+# A grouped unit's weapons against a shield.
+#
+# Blue's Raiden and Vortex fight red's Marksmen inside red's shield, and blue's
+# Nuke breaks the shield on tick 302. Each of the Raiden's weapons fires at the
+# shield when the unit it locks is covered, asking with its own range, and
+# names no target while it does, cooling included. A weapon keeps the shield it
+# last found until it searches again itself: after the Nuke, the Raiden's
+# third weapon names nothing until it locks anew on tick 359.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: vortex, index: 0, position: {x: -40, y: -150}, source: joined}
+  - {name: raiden, index: 1, position: {x: 40, y: -150}, source: joined}
+  battle_skills:
+  - {name: nuke, positions: [{x: -60, y: 130}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -80}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -130}, source: joined}
+  contraptions:
+  - {name: shield, index: 2, position: {x: 1, y: -81}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 400}
+  red:
+    core_damage: 350
+    units:
+    - {index: 1, exp: 200}
+    shields:
+    - {source: contraption, index: 2, retained: false}
+ticks: 472
+hash: 29:b762543ace876c1013e3e7d2a59d93325a3168244c3a30f8809d3c22c326bd9a

@@ -12,6 +12,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKS_DIR = ROOT / "packs"
+TESTS_DIR = ROOT / "tests"
 INDEX_PATH = ROOT / "index.json"
 
 REQUIRED_SHARDS = (
@@ -130,6 +131,28 @@ def validate_packs() -> list[str]:
     return errors
 
 
+def validate_tests() -> list[str]:
+    errors: list[str] = []
+    if not TESTS_DIR.is_dir():
+        return errors
+    for child in sorted(TESTS_DIR.iterdir()):
+        if not child.is_dir():
+            continue
+        pack_dir = PACKS_DIR / child.name
+        if not (pack_dir / "pack.json").is_file():
+            errors.append(
+                f"{child.relative_to(ROOT)}: no matching packs/{child.name}/pack.json"
+            )
+        for path in child.rglob("*"):
+            if path.is_symlink():
+                errors.append(f"{path.relative_to(ROOT)}: symlinks are forbidden")
+            elif path.is_file() and path.suffix.lower() in FORBIDDEN_MEDIA_EXTS:
+                errors.append(
+                    f"{path.relative_to(ROOT)}: forbidden binary/media file under tests/"
+                )
+    return errors
+
+
 def validate_index() -> list[str]:
     errors: list[str] = []
     if not INDEX_PATH.is_file():
@@ -241,7 +264,7 @@ def main() -> int:
     if args.cmd == "upsert":
         upsert_bundle_report(args.report, args.url)
 
-    errors = validate_packs() + validate_index()
+    errors = validate_packs() + validate_tests() + validate_index()
     if errors:
         for err in errors:
             print(f"error: {err}", file=sys.stderr)

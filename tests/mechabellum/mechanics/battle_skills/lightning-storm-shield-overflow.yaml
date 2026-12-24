@@ -1,0 +1,64 @@
+# Lightning Storm reaches a carried shield rather than a covered Steel Ball.
+# Its fast falling sub-effect produces an outer point whose squared distance
+# wraps negative. Native SqrtFastest yields NaN, not zero; that point is not
+# inside the shield. On tick 132 shield 1 takes 2000 damage, covered unit 11
+# takes none, and uncovered unit 12 takes 2000. Core damage settles at 0/417;
+# treating the negative square as zero yielded 0/484.
+# Ordinary storms are controlled by lightning-storm.yaml and
+# lightning-storm-repeated.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 161793412
+round: 4
+blue:
+  officers: [advanced_offensive_tactics, rhino_specialist, extended_range_fortress]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: fortress, index: 0, position: {x: -320, y: 50}, level: 5, exp: 4168/8337, rotated: true, equipments: [basic_amplifying_core]}
+  - {name: rhino, index: 1, position: {x: -45, y: -105}, level: 2, source: delivered}
+  - {name: fire_badger, index: 2, position: {x: 265, y: -260}, level: 9, source: joined}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 25, y: -110}, {x: 250, y: -15}]}
+red:
+  officers: [advanced_missile_device, rhino_specialist, extended_range_fortress]
+  techs:
+    fortress: [barrier]
+  blueprints: [attack_enhancement_ii]
+  energy_tower_skills: [enhanced_range]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: fortress, index: 0, position: {x: -170, y: -200}, exp: 800/1600, rotated: true, equipments: [steel_ball_production_line]}
+  - {name: rhino, index: 1, position: {x: 135, y: -25}, level: 2, source: delivered}
+  - {name: void_eye, index: 2, position: {x: -70, y: -80}, level: 6, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: -240, y: -265}}
+  battle_skills:
+  - {name: lightning_storm, positions: [{x: -255, y: -110}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 5903}
+    - {index: 1, exp: 1233}
+    - {index: 2, exp: 1959}
+  red:
+    core_damage: 417
+    units:
+    - {index: 0, exp: 1600}
+    - {index: 2, exp: 1200}
+asserts:
+- sql: |
+    SELECT tick, type, target__kind, target__id, amount,
+           object__id, source__kind, source__id, sub_index, interrupted_by__kind, interrupted_by__id
+    FROM events WHERE tick = 132 ORDER BY ordinal;
+  rows:
+  - [132, battle_skill_resolved, null, null, null, 2, null, null, 9, shield, 1]
+  - [132, damage, shield, 1, 2000, null, battle_skill, 2, null, null, null]
+  - [132, damage, unit, 12, 2000, null, battle_skill, 2, null, null, null]
+  - [132, buff_applied, unit, 12, null, null, battle_skill, 2, null, null, null]
+ticks: 820
+hash: 29:35aa6009227a95d05a528bdac6524e5963910df8f3f46e87be3e42e606131806

@@ -1,0 +1,40 @@
+# Interceptors take each other's missiles out of the air.
+#
+# Each side places an interceptor, a missile and a Stormcaller. Each missile
+# fires on tick 1 at the Stormcaller across from it;
+# the other side's interceptor locks it three ticks at a time, and the sixth
+# hit, on tick 18, takes the last of its 327900 life, the attack having fallen
+# 1512 with each hit. Then the Stormcallers fight.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -40}, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 5, y: -85}}
+  - {name: missile, index: 1, position: {x: 1, y: -11}}
+red:
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -40}, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 5, y: -85}}
+  - {name: missile, index: 1, position: {x: 1, y: -11}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    missiles:
+    - {index: 1, retained: false}
+  red:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 200}
+    missiles:
+    - {index: 1, retained: false}
+ticks: 195
+hash: 29:d697aebf0115f6604ca374cbabc78cd7288d9a516a81f79146b01de0ed9f0381

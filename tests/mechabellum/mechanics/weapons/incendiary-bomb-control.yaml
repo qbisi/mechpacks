@@ -1,0 +1,23 @@
+# The control of incendiary-bomb.yaml: the same Hound without its bombs.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: hound, index: 0, position: {x: 0, y: -40}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -60}, source: joined}
+  - {name: marksman, index: 1, position: {x: 30, y: -70}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 120}
+    - {index: 1, exp: 80}
+ticks: 144
+hash: 29:70e1a78a69a08f68cfdf5e6446056edd334e07188f0791564a0671c652a5fd9b

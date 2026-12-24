@@ -1,0 +1,29 @@
+# Fire Extinguisher on blue's five Hounds, which walk through red's
+# Incendiary Bomb. Every second tick each Hound clears the fire within 44
+# metres of it, its radius of 4 and the technology's 40: the first fire,
+# landed on tick 63, becomes a grid of sixteen cells by sixteen on tick 64,
+# and the fires lose cells under the Hounds as they pass.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    hound: [fire_extinguisher]
+  units:
+  - {name: hound, index: 0, position: {x: 0, y: -60}, source: joined}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -150}, source: joined}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: -60, y: -40}, {x: 60, y: -40}]}
+outcome:
+  blue: {core_damage: 350}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 284
+hash: 29:23f7186b6a31e6cce399d071b9cb6abace9cbcb7db91780c1488f3f27017b69a

@@ -1,0 +1,46 @@
+# The Centurion spends 20 rounds with each gun. The main gun finishes
+# on tick 490 and the side arm on tick 495. The Centurion stops through
+# tick 524 and its maximum life rises from 49500 to 198000 on tick 525.
+# The first melee hit lands on tick 544.
+# Control: ../technology_disable/active-melee-mode.yaml uses one magazine.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    centurion: [melee_mode, dual_wield]
+  units:
+  - {name: centurion, index: 0, position: {x: 5, y: -165}, level: 3, source: joined}
+  - {name: fortress, index: 1, position: {x: 0, y: -120}, level: 3, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: -45, y: -60}, source: joined}
+  - {name: crawler, index: 1, position: {x: 45, y: -60}, source: joined}
+  - {name: crawler, index: 2, position: {x: -95, y: -60}, source: joined}
+  - {name: crawler, index: 3, position: {x: 95, y: -60}, source: joined}
+  - {name: crawler, index: 4, position: {x: -45, y: -100}, source: joined}
+  - {name: crawler, index: 5, position: {x: 45, y: -100}, source: joined}
+  - {name: marksman, index: 6, position: {x: 0, y: -40}, level: 3, source: joined}
+  - {name: marksman, index: 7, position: {x: 60, y: -40}, level: 3, source: joined}
+outcome:
+  blue:
+    core_damage: 200
+    units:
+    - {index: 0, exp: 796}
+    - {index: 1, exp: 356}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 250}
+    - {index: 1, exp: 250}
+    - {index: 2, exp: 450}
+    - {index: 3, exp: 450}
+    - {index: 4, exp: 250}
+    - {index: 5, exp: 250}
+    - {index: 6, exp: 2315}
+    - {index: 7, exp: 2315}
+ticks: 851
+hash: 29:2f228d96ee903816c49f3b2123034a5ca18b9e88edb24225ebadfd897990cf1e

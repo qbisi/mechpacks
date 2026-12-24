@@ -1,0 +1,28 @@
+# `tests/phantom_ray/m1-mirror-1787720817.yaml` on Desert, map 1001,
+# which names map_1V1Desert_default: 235 ticks, where the Training Ground's
+# is 164. Nothing but the map differs, so what parts the two is the map's
+# crystals of collider priority 3, immovable agents on the RVO tree that
+# stand only on blue's half.
+
+kind: fight
+source: game
+map_id: 1001
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: phantom_ray, index: 0, position: {x: -5, y: -100}, source: joined}
+red:
+  units:
+  - {name: phantom_ray, index: 0, position: {x: -5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 134}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 402}
+ticks: 164
+hash: 29:9598570db7289d7c997c0faeee021724625401429a48bca9f17e2b655e894d13

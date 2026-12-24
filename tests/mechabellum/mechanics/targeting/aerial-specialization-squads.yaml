@@ -1,0 +1,40 @@
+# Aerial Specialization on a Wasp, a Mustang and a Farseer squad.
+#
+# Each squad's hit on the Overlord or a Phoenix deals 1.9 times what it deals
+# the Rhino: a Wasp 383 of 202, a Mustang 68 of 36, the Farseer 2561 of
+# 1348. A killing hit deals what life was left.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    wasp: [aerial_specialization]
+    mustang: [aerial_specialization]
+    farseer: [aerial_specialization]
+  units:
+  - {name: wasp, index: 0, position: {x: -65, y: -100}, source: joined}
+  - {name: mustang, index: 1, position: {x: 5, y: -100}, source: joined}
+  - {name: farseer, index: 2, position: {x: 65, y: -105}, source: joined}
+red:
+  units:
+  - {name: overlord, index: 0, position: {x: -35, y: -75}, source: joined}
+  - {name: phoenix, index: 1, position: {x: 20, y: -90}, source: joined}
+  - {name: rhino, index: 2, position: {x: 35, y: -165}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 666}
+    - {index: 1, exp: 316}
+    - {index: 2, exp: 816}
+  red:
+    core_damage: 522
+    units:
+    - {index: 0, exp: 136}
+    - {index: 1, exp: 102}
+    - {index: 2, exp: 34}
+ticks: 273
+hash: 29:cf7c8d93dc1991149d7bf7e5dce7833969964b783ec35ff82b7d6ef6d588eec3

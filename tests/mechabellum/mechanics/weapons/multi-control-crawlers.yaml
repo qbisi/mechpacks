@@ -1,0 +1,37 @@
+# Multi Control against a Crawler swarm and a Marksman.
+#
+# Two Hackers with Multi Control turn Crawlers by the handful. The six
+# conversions at t216 name units 9, 7, 10, 4, 14 and 5 in event order.
+# Each loses its live formation and keeps its original deployment in the
+# identity table. At t320
+# the idle beams that search after Crawler 21 turned pass over it, though
+# the trees prepared as the tick opened still held it on red's side.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    hacker: [multi_control]
+  units:
+  - {name: hacker, index: 0, position: {x: 5, y: -205}, source: joined}
+  - {name: hacker, index: 1, position: {x: -35, y: -205}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 92}
+    - {index: 1, exp: 96}
+  red:
+    core_damage: 406
+    units:
+    - {index: 0, exp: 100}
+    - {index: 1, exp: 36}
+ticks: 568
+hash: 29:1011a23af651b10b37ae4966276329c419ac7d3e2e6a86ed3714c96776779b50

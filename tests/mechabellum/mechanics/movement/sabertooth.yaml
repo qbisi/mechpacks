@@ -1,0 +1,32 @@
+# Field Entrenchment on a Sabertooth, one Arclight close by and one far off.
+#
+# Dug in from the first tick: 21213 life, its 14142 with 50% more, and a
+# 115-metre range, 20 more. Its first shot fells the near Arclight (t6), and
+# with no enemy unit in 115 metres the time counts from that tick's update:
+# after 141 updates it is past 7 seconds and the trench goes (t147), the
+# range back to 95 and the life its share of the new maximum, 20848 of 21213
+# to 13898 of 14142. The motion stands stopped through the 0.3-second delay
+# and moves on at t153.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sabertooth: [field_entrenchment]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 5, y: -35}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -20}, source: joined}
+  - {name: arclight, index: 1, position: {x: 280, y: -300}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red: {core_damage: 200}
+ticks: 568
+hash: 29:d10858cbd068715132cd4e71caab7b0d957d71cc15e2cb1d858c6724b7e3a98e

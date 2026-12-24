@@ -1,0 +1,48 @@
+# Quantum Reassembly on blue's seven pairs of Phoenixes, six near three
+# Fortresses with Anti-Air Barrage and one far. Up to seven pilots follow one
+# Phoenix, the sixth and seventh on the second row of its points, and their
+# Phoenixes rise behind it. A Phoenix that rises updates after every unit of
+# its side: the one that rose on tick 266 fires before the one that rose on
+# 271 at tick 354, though it was deployed after it.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    phoenix: [quantum_reassembly]
+  units:
+  - {name: phoenix, index: 0, position: {x: -100, y: -40}, source: joined}
+  - {name: phoenix, index: 1, position: {x: -60, y: -40}, source: joined}
+  - {name: phoenix, index: 2, position: {x: -20, y: -40}, source: joined}
+  - {name: phoenix, index: 3, position: {x: 20, y: -40}, source: joined}
+  - {name: phoenix, index: 4, position: {x: 60, y: -40}, source: joined}
+  - {name: phoenix, index: 5, position: {x: 100, y: -40}, source: joined}
+  - {name: phoenix, index: 6, position: {x: 120, y: -260}, source: joined}
+red:
+  techs:
+    fortress: [anti_air_barrage]
+  units:
+  - {name: fortress, index: 0, position: {x: -60, y: -40}, source: joined}
+  - {name: fortress, index: 1, position: {x: 60, y: -40}, source: joined}
+  - {name: fortress, index: 2, position: {x: 0, y: -80}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 466}
+    - {index: 1, exp: 66}
+    - {index: 3, exp: 466}
+    - {index: 4, exp: 66}
+    - {index: 5, exp: 266}
+    - {index: 6, exp: 666}
+  red:
+    core_damage: 550
+    units:
+    - {index: 0, exp: 500}
+    - {index: 1, exp: 950}
+    - {index: 2, exp: 550}
+ticks: 383
+hash: 29:53e649122aeb7670098b4045c965c7e480edb5f69d496180bb7e4eea87391680

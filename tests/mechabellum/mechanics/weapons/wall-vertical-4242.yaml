@@ -1,0 +1,31 @@
+# The Abyss with Vertical Sweep at a Marksman standing before red's wall:
+# the strip runs along the line, past the Marksman and over a block.
+# Another Marksman on the far flank keeps the fight going.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    abyss: [vertical_sweep]
+  units:
+  - {name: abyss, index: 0, position: {x: -135, y: -105}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 140, y: -40}, source: joined}
+  - {name: marksman, index: 1, position: {x: -140, y: -140}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 636}
+  red:
+    core_damage: 500
+    units:
+    - {index: 1, exp: 200}
+ticks: 926
+hash: 29:17620ebcd86aeaa844029336b63aeeffc555f9692809ae59247062de2f6edabb

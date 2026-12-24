@@ -1,0 +1,35 @@
+# The control for `targeting-ranged.yaml`: the same six formations with no
+# officer. Four ranged units across three attack paths (Marksman and Arclight
+# projectile, Fang projectile, Steel Ball laser) and two melee ones (Crawler,
+# Rhino), in one column so that every formation's identities sort by world z
+# in the order they are declared.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -210}, source: joined}
+  - {name: arclight, index: 1, position: {x: 0, y: -180}, source: joined}
+  - {name: fang, index: 2, position: {x: 5, y: -150}, source: joined}
+  - {name: steel_ball, index: 3, position: {x: 5, y: -120}, source: joined}
+  - {name: crawler, index: 4, position: {x: 5, y: -90}, source: joined}
+  - {name: rhino, index: 5, position: {x: 5, y: -55}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 3, exp: 66}
+    - {index: 4, exp: 66}
+    - {index: 5, exp: 266}
+  red:
+    core_damage: 768
+    units:
+    - {index: 0, exp: 72}
+ticks: 144
+hash: 29:bf48775b466c59a83b57277a1f00b3692d5ec8c2e941b6a1134613e289d9c88c

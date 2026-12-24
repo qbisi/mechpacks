@@ -1,0 +1,100 @@
+# Replay 2324_20260925--201373545, round 4, map 1021. Red's Sledgehammer, unit
+# 132, sets off on tick 504 as its lock walks out of reach, its turret still.
+# Red's Sandworm, unit 265, burrows as its attack begins, surfaces on unit 33,
+# and begins its next attack only once fifty updates have passed, the
+# transitions not counted. Blue's Sandworm, unit 98, fells block 12 on tick 820 and turns
+# to its lock, and, below when the fight is decided on tick 1027, takes red's
+# tower on 1028 and walks on to it until the fight ends.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 953550766
+round: 4
+blue:
+  officers: [quick_supply_specialist]
+  techs:
+    arclight: [shockwave]
+  blueprints: [attack_enhancement]
+  units:
+  - {name: fang, index: 0, position: {x: -140, y: -135}, exp: 205/600, rotated: true}
+  - {name: fang, index: 1, position: {x: 50, y: -135}, exp: 581/600, rotated: true}
+  - {name: fang, index: 2, position: {x: 140, y: -135}, exp: 28/600, rotated: true}
+  - {name: steel_ball, index: 3, position: {x: -215, y: -230}, exp: 142/1000}
+  - {name: steel_ball, index: 4, position: {x: 215, y: -230}, exp: 1000/1000}
+  - {name: marksman, index: 5, position: {x: -100, y: -170}, level: 2}
+  - {name: marksman, index: 6, position: {x: 100, y: -170}, level: 2}
+  - {name: marksman, index: 7, position: {x: 180, y: -170}, level: 2}
+  - {name: arclight, index: 8, position: {x: 100, y: -150}, exp: 334/750}
+  - {name: arclight, index: 9, position: {x: -160, y: -170}, level: 2, exp: 581/1690}
+  - {name: marksman, index: 10, position: {x: -180, y: -170}, exp: 301/650}
+  - {name: arclight, index: 11, position: {x: -210, y: -160}, exp: 381/750}
+  - {name: arclight, index: 12, position: {x: -120, y: -170}, exp: 182/750}
+  - {name: arclight, index: 13, position: {x: 180, y: -140}, exp: 145/750}
+  - {name: sandworm, index: 14, position: {x: 0, y: -110}, source: joined}
+  - {name: arclight, index: 15, position: {x: 30, y: -150}, source: joined}
+  - {name: arclight, index: 16, position: {x: -70, y: -160}, source: joined}
+  - {name: crawler, index: 17, position: {x: 140, y: -205}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+red:
+  officers: [speed_specialist]
+  techs:
+    arclight: [range_enhancement]
+  blueprints: [attack_enhancement]
+  units:
+  - {name: arclight, index: 0, position: {x: 210, y: -150}, exp: 550/750}
+  - {name: arclight, index: 1, position: {x: 140, y: -150}, exp: 636/750}
+  - {name: arclight, index: 2, position: {x: 70, y: -150}, exp: 585/750}
+  - {name: sledgehammer, index: 3, position: {x: 185, y: -130}, exp: 883/1300}
+  - {name: sledgehammer, index: 4, position: {x: 95, y: -130}, exp: 830/1300}
+  - {name: crawler, index: 5, position: {x: 140, y: -205}, exp: 253/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: 290, y: -285}, exp: 450/450, rotated: true}
+  - {name: fang, index: 7, position: {x: -180, y: -185}, exp: 141/600, rotated: true}
+  - {name: fang, index: 8, position: {x: 70, y: -235}, exp: 38/600, rotated: true}
+  - {name: crawler, index: 9, position: {x: 70, y: -285}, exp: 84/450, rotated: true}
+  - {name: arclight, index: 10, position: {x: -140, y: -150}, exp: 16/750}
+  - {name: phoenix, index: 11, position: {x: -110, y: -210}, exp: 177/1300}
+  - {name: crawler, index: 12, position: {x: -140, y: -205}, rotated: true}
+  - {name: sandworm, index: 13, position: {x: 260, y: -270}, source: joined}
+  - {name: crawler, index: 14, position: {x: 255, y: -220}, source: joined}
+  - {name: crawler, index: 15, position: {x: -310, y: 285}, travelling: true, source: joined}
+  - {name: crawler, index: 16, position: {x: -290, y: -285}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 269}
+    - {index: 1, exp: 600}
+    - {index: 2, exp: 40}
+    - {index: 3, exp: 242}
+    - {index: 5, exp: 766}
+    - {index: 6, exp: 269}
+    - {index: 7, exp: 167}
+    - {index: 8, exp: 420}
+    - {index: 9, exp: 717}
+    - {index: 10, exp: 650}
+    - {index: 11, exp: 658}
+    - {index: 12, exp: 330}
+    - {index: 13, exp: 398}
+    - {index: 14, exp: 765}
+    - {index: 15, exp: 210}
+    - {index: 16, exp: 318}
+    - {index: 17, exp: 175}
+  red:
+    core_damage: 916
+    units:
+    - {index: 0, exp: 750}
+    - {index: 1, exp: 750}
+    - {index: 3, exp: 1039}
+    - {index: 7, exp: 275}
+    - {index: 10, exp: 528}
+    - {index: 11, exp: 973}
+    - {index: 13, exp: 1237}
+    - {index: 14, exp: 10}
+    - {index: 15, exp: 8}
+    - {index: 16, exp: 42}
+ticks: 816
+hash: 29:aab79b8e6c7327188553c74d802436267dc64214b5d9de4f33bf6de03ec2d70a

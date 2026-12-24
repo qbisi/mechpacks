@@ -1,0 +1,48 @@
+# Field Reassembly returns a Typhoon without its cancelled Mobile Beacon
+# command. Unit 3 dies at 158, returns at 257 and stands while attacking at
+# 264. The legal route retains that witness.
+# The separate ending-order witness is ../endgame/beacon-completes-during-drain.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1843713603
+round: 1
+blue:
+  officers: [advanced_offensive_tactics, advanced_targeting_system, cost_control_specialist]
+  techs:
+    typhoon: [field_reassembly]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  tower_strengthen_levels: [2, 1]
+  units:
+  - {name: typhoon, index: 0, position: {x: 130, y: -30}, level: 2, rotated: true, equipments: [portable_shield], source: joined}
+  - {name: overlord, index: 1, position: {x: 275, y: -275}, level: 5, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 205, y: -155}}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: 105, y: -35}, {x: -64, y: -140}, {x: -5, y: -225}]}
+red:
+  officers: [advanced_power_system]
+  techs:
+    stormcaller: [high_explosive_ammo, incendiary_bomb, electromagnetic_explosion, range_enhancement, launcher_overload, heavy_missile]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [enhanced_range]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: stormcaller, index: 0, position: {x: -5, y: -110}, level: 2, equipments: [anti_interference_module], source: joined}
+  - {name: vulcan, index: 1, position: {x: -100, y: -50}, level: 6, source: joined}
+  battle_skills:
+  - {name: photon_emission, positions: [{x: 0, y: -50}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 2800}
+    - {index: 1, exp: 7200}
+  red:
+    core_damage: 525
+    units:
+    - {index: 0, exp: 675}
+    - {index: 1, exp: 1125}
+ticks: 769
+hash: 29:7074dec09cb13510f983caaad4754635dde7d1440b1df7a8482efb3e81ba54a6

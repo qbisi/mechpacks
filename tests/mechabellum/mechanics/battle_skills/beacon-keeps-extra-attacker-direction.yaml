@@ -1,0 +1,64 @@
+# Fortress 5 follows a placement-limited Mobile Beacon while its main skill
+# cools. Rocket Punch temporarily owns the motion; the turret reverses its
+# turn at 177 towards that extra attacker rather than following velocity.
+# Control: beacon-turns-past-fallen-wall.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 998461863
+round: 4
+blue:
+  officers: [advanced_offensive_tactics, advanced_power_system, typhoon_specialist, extended_range_marksman]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [enhanced_range]
+  units:
+  - {name: marksman, index: 0, position: {x: -180, y: -260}, level: 4, exp: 1459/2919, rotated: true, equipments: [basic_heavy_armor]}
+  - {name: typhoon, index: 1, position: {x: -30, y: -250}, source: delivered}
+  - {name: war_factory, index: 2, position: {x: -25, y: -155}, level: 6, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: -140, y: -100}}
+  battle_skills:
+  - {name: shield_airdrop, positions: [{x: 275, y: -310}]}
+red:
+  officers: [advanced_missile_device, advanced_power_system, fortified_specialist, extended_range_fortress]
+  techs:
+    fortress: [doubleshot, barrier, anti_air_barrage, fang_production, armor_enhancement, range_enhancement, launcher_overload, solid_shot, elite_marksman, rocket_punch]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: fortress, index: 0, position: {x: -280, y: -150}, level: 6, exp: 4639/9278, rotated: true, equipments: [explosive_ammo]}
+  - {name: fortress, index: 1, position: {x: -70, y: -40}, level: 2, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: -205, y: -195}}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: -60, y: -40}, {x: -242, y: -121}, {x: -260, y: -125}]}
+outcome:
+  blue:
+    core_damage: 707
+    units:
+    - {index: 0, exp: 1471}
+    - {index: 2, exp: 96}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 9278}
+    - {index: 1, exp: 3605}
+asserts:
+- sql: |
+    SELECT tick, turret_rotation
+    FROM units
+    WHERE
+      unit_id = 5
+      AND tick BETWEEN 175 AND 179
+    ORDER BY
+      tick;
+  rows:
+  - [175, 941789844996]
+  - [176, 931052426796]
+  - [177, 941789844996]
+  - [178, 931052426796]
+  - [179, 920315008596]
+ticks: 521
+hash: 29:e2e3aa29d669e3aa138ca8cb2c216ebe878b071f9d72a4f1dc5bc9331dac33b5

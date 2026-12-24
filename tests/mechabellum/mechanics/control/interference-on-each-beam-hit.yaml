@@ -1,0 +1,27 @@
+# A Hacker with Electromagnetic Interference turns a Centurion. The
+# technology's buff source listens for hits, and each hit of the control
+# beam performs it (`BuffCycleController.PerformHitEffect`): the Centurion
+# takes buff 1014 on tick 12 and again each 6 ticks, until it is turned. A
+# fight drawn by hand, recorded with the game.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1
+round: 1
+blue:
+  units:
+  - {name: centurion, index: 0, position: {x: -85, y: -25}, source: joined}
+red:
+  techs:
+    hacker: [electromagnetic_interference]
+  units:
+  - {name: hacker, index: 0, position: {x: 75, y: -55}, rotated: true, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 250}
+ticks: 29
+hash: 29:b84c3b6f9588e85a71e80f4710e6df21f6389eed5ac7d407b1705e2f032ab74e

@@ -1,0 +1,28 @@
+# Reactive Armor on blue's Typhoon against three Wasps. The technology's
+# rate of -0.8 is on the Typhoon's damage taken from the fight's start: the
+# Wasps' first five hits, from tick 194 to 207, take 40 of their 202 each.
+# The fifth takes the rate away, and every later hit takes 202.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    typhoon: [reactive_armor]
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: -55, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1224}
+  red: {core_damage: 250}
+ticks: 340
+hash: 29:b4e01faeb386c089efb5d01d945c7144e3ce88cbc60ea0da1307a4651b81f41a

@@ -1,0 +1,37 @@
+# Smoke Bomb across red's Sledgehammers and Crawlers.
+#
+# Its seven sub-effects fall along the line every four ticks from tick 63,
+# each leaving a fog of 50 metres. A ground unit whose edge a fog reaches
+# enters it, one fog at a time, and a Sledgehammer in fog shoots at 0.65 of its
+# 95 metres, an `attack_range_rate` of 0.35 on its skill; a Crawler,
+# whose attack is a melee one, enters and is left alone. Each fog goes as the
+# fight ends, and takes its rate back on that tick.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -150}, source: joined}
+  - {name: marksman, index: 1, position: {x: 20, y: -150}, source: joined}
+  battle_skills:
+  - {name: smoke_bomb, positions: [{x: -60, y: -40}, {x: 60, y: -40}]}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: 5, y: -60}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -110}, source: joined}
+outcome:
+  blue:
+    core_damage: 200
+    units:
+    - {index: 0, exp: 96}
+    - {index: 1, exp: 96}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 150}
+    - {index: 1, exp: 250}
+ticks: 312
+hash: 29:1401cb98d4dfc6635651cc3c9fa85e4dfe17b8cd8cc9a68154ce5982460571f5

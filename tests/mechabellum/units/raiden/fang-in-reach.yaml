@@ -1,0 +1,27 @@
+# Three Raidens in a column and a Fang formation already within their reach:
+# every Raiden fires its first fusillade on the tick after the fight starts,
+# at nine Fangs one blow each kills, in the order the Raidens update.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: raiden, index: 0, position: {x: 0, y: -110}, source: joined}
+  - {name: raiden, index: 1, position: {x: 0, y: -70}, source: joined}
+  - {name: raiden, index: 2, position: {x: 0, y: -30}, source: joined}
+red:
+  units:
+  - {name: fang, index: 0, position: {x: 5, y: -20}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 54}
+    - {index: 1, exp: 54}
+    - {index: 2, exp: 108}
+  red: {core_damage: 1050}
+ticks: 99
+hash: 29:6b71a72d6492f5d34daa9ebfca333d01f43a0b615d692b20b16536d04b0b01ed

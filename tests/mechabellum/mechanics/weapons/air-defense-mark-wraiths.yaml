@@ -1,0 +1,36 @@
+# Air Defense Mark: the Typhoon's marking shot at aircraft.
+#
+# A Typhoon formation with Air Defense Mark against two Wraiths. Each
+# member's marker, a standalone weapon turning freely on a transform of its
+# own, fires every ten seconds at an aircraft within 160 metres; its hit
+# deals nothing and writes buff 11022 on every aircraft within 100 metres
+# (t139, both Wraiths, from each member's shot). The mark makes a Wraith
+# take 0.3 more damage and takes 20 metres off its main skill's range, 60 to
+# 40 (`BuffManager.GetAttackRangeReduceValue`, -20); it lasts ten seconds,
+# is written again while it runs (t325), and goes as its Wraith dies.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    typhoon: [air_defense_mark]
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: wraith, index: 0, position: {x: 5, y: -175}, source: joined}
+  - {name: wraith, index: 1, position: {x: -55, y: -175}, source: joined}
+outcome:
+  blue:
+    core_damage: 250
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 600}
+ticks: 606
+hash: 29:bed3ffaeb9c424e8b01a722ee4571fab00a0bad87e162077a8f25442ee3958e5

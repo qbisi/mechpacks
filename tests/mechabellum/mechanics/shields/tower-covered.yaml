@@ -1,0 +1,29 @@
+# A shield over a tower.
+#
+# Red's Shield Airdrop stands over red's tower at (-140, 170). Blue's
+# Marksman locks that tower from the first tick and fires at the shield in
+# its place: its weapon names no target, and every shot it fires lands on
+# the shield, which never breaks. Red's Marksman walks to blue's other
+# tower, fells it on tick 501, and kills blue's Marksman on tick 848.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -140, y: -40}}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -140, y: -150}}
+  battle_skills:
+  - {name: shield_airdrop, standing: {position: {x: 140, y: -150}}}
+outcome:
+  blue: {core_damage: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 848
+hash: 29:1775c4084897532c79f0908e6db7826133849e6dccbc98b742755303d3d03264

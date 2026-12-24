@@ -1,0 +1,23 @@
+# Anti-Air Missile's control: `anti-air-missile.yaml` without the technology.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: sabertooth, index: 0, position: {x: 5, y: -45}, source: joined}
+red:
+  units:
+  - {name: phantom_ray, index: 0, position: {x: -45, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 45, y: -100}, source: joined}
+outcome:
+  blue: {core_damage: 405}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 100}
+    - {index: 1, exp: 300}
+ticks: 156
+hash: 29:a5c5f78ade72a1482db9f70183d2bac09b108e539878a13dc3ccbfa354baccc7

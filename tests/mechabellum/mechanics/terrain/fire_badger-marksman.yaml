@@ -1,0 +1,30 @@
+# Napalm on blue's Fire Badger against a Marksman: each of its hits from
+# tick 209 leaves a fire of 12 metres, burning 8 seconds, where it lands,
+# and the Marksman standing in them takes the fire's 54 every few ticks
+# from tick 210 until it falls. The technology's -0.3 of life is a plain
+# correction.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    fire_badger: [napalm]
+  units:
+  - {name: fire_badger, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 134
+    units:
+    - {index: 0, exp: 134}
+ticks: 252
+hash: 29:ea8318977812d2b97a52046111eefb3509d91f66a66babba0800df467b512b4a

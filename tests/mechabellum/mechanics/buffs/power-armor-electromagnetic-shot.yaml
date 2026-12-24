@@ -1,0 +1,30 @@
+# Power Armor switched off: an Electromagnetic Shot slows a Rhino from its
+# first hit.
+#
+# The shot's buff 1002 disables the Rhino's technologies as it is added, before
+# its speed rate is written, so at t85 the Rhino falls from 16 to 9.6 and Power
+# Armor's quarter of life leaves it.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    marksman: [electromagnetic_shot]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -170}, source: joined}
+red:
+  techs:
+    rhino: [power_armor]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 328
+hash: 29:b67256cc58b4a182ea78938d439a97f6d2a7b7b1c18b9ec516472af41bea427c

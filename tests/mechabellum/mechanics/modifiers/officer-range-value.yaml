@@ -1,0 +1,32 @@
+# Extended Range Arclight on blue: `attack_range_value` of `+20` and a
+# `damage_rate` of `-0.2`, which is an impairment rather than an enhancement.
+# Both measured clauses and the unmeasured one meet in one recording, and the
+# unknown is the value: whether it is added to the description in the number's
+# own units, which is what `AdditiveDataFloat` doing nothing but summing would
+# mean.
+#
+# An Arclight reaches 95 m; with the officer it should reach 115 and open fire
+# about 20 m earlier, which moves every tick of the fight after it. The whole
+# recording is the reading here rather than one number: nothing but the range
+# could have shifted the first shot.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [extended_range_arclight]
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 137
+hash: 29:064baa3a537c706a08d1ca4b141cdb528a14b5323fe6678e0a069017cd80a1a0

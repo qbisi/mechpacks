@@ -1,0 +1,21 @@
+# M2: a single large ground target that closes in.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 315
+hash: 29:7cbb0bbab99d43b73ac18e1958c967f650d18c6ae4b7b30708f64f7f87a05612

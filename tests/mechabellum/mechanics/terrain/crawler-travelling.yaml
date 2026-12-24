@@ -1,0 +1,33 @@
+# Acidic Explosion on blue's Crawlers travelling in from the left flank in
+# round 2, beside red's Marksmen. The Crawlers killed on their way, on ticks
+# 17, 70 and 125, leave no acid; one killed on tick 183, after they land on
+# 161, leaves one.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  techs:
+    crawler: [acidic_explosion]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: crawler, index: 1, position: {x: -330, y: 45}, travelling: true, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 280, y: -100}}
+  - {name: marksman, index: 1, position: {x: -280, y: -100}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 50}
+    - {index: 1, exp: 450}
+  red:
+    core_damage: 48
+    units:
+    - {index: 0, exp: 40}
+    - {index: 1, exp: 456}
+ticks: 1274
+hash: 29:9d465d46164398524948bb78b27d0adfaa48d434eece7588c8da7b6c4e344b58

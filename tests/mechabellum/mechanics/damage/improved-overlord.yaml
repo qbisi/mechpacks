@@ -1,0 +1,27 @@
+# Improved Overlord, an officer writing 5 metres of splash value onto the
+# Overlord, on one blue Overlord against a Crawler formation. Its splash
+# widens by the officer's 5: shots strike up to three Crawlers at once.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [improved_overlord]
+  units:
+  - {name: overlord, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red:
+    core_damage: 400
+    units:
+    - {index: 0, exp: 400}
+ticks: 821
+hash: 29:ffb630fdbe55b5cc93cc0a1802c6be64373a5b7769ec0cd656c078d1b0357833

@@ -1,0 +1,24 @@
+# M1: the mirror. One formation each, 200 m apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: phantom_ray, index: 0, position: {x: -5, y: -100}, source: joined}
+red:
+  units:
+  - {name: phantom_ray, index: 0, position: {x: -5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 201}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 402}
+ticks: 284
+hash: 29:d8da45a19d06eda687a52c76ddf3fe52eb9a3bd468a722e601a4646aa567d294

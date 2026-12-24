@@ -1,0 +1,28 @@
+# M4: a ground unit that cannot hit air, against wasps: what it does when
+# it can target nothing.
+# A standard layout ends before any tower falls: a tower's loss is a
+# mechanism of its own. The side that cannot hit the other walks to the
+# towers, so the side that can fields three formations.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: hacker, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: 5, y: -180}, source: joined}
+outcome:
+  blue: {core_damage: 612}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    - {index: 1, exp: 100}
+ticks: 175
+hash: 29:25c8df914aebffd55dc837e0ce48c94efbd1f6948f344d6bf054829d3f631f2b

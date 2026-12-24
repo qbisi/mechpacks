@@ -1,0 +1,33 @@
+# Missile Interception on the Sabertooth: one interceptor that stands where the
+# Sabertooth stands and leaves its main skill be.
+#
+# It takes the first rocket at t22 and one every 3 ticks while rockets are in
+# reach, 11 in all, the last at t178, and the Sabertooth's main skill never
+# locks.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sabertooth: [missile_interceptor]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 5, y: -105}, source: joined}
+red:
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -40}, source: joined}
+  - {name: stormcaller, index: 1, position: {x: -55, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 300
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    - {index: 1, exp: 100}
+ticks: 205
+hash: 29:86f700971fa6f73f08cc0393ab448c6b1f59cc9a91b9370b22b82b30f29b3fa1

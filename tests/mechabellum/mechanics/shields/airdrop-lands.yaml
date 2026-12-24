@@ -1,0 +1,34 @@
+# Where and when a released Shield Airdrop stands.
+#
+# Blue drops a Shield Airdrop on its own Marksman while red's Fortress and
+# Marksman close in. The shield stands on tick 23, on the ground at the
+# release point, full, after `shield_created`; from then on it takes red's
+# shots until the one on tick 505 breaks it.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+  battle_skills:
+  - {name: shield_airdrop, positions: [{x: 0, y: -100}]}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: -60, y: -150}, source: joined}
+  - {name: marksman, index: 1, position: {x: 40, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 350
+    units:
+    - {index: 0, exp: 200}
+    shields:
+    - {source: battle_skill, ordinal: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 548
+hash: 29:da6c828b68e6f8474f1ef12ce63ae4f3504c8bf1532f0690309bc11649125afb

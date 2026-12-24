@@ -1,0 +1,89 @@
+# Replay 2324_20260925--134265566, round 4, map 1031. Red's Centurions with
+# Homing Missile walk on as their missile skill holds the motion, the chassis
+# turning to where they move (t309). One whose main skill has just lost its
+# lock turns its turret to the missile skill's lock from t515, a tick before
+# the main skill locks it.
+
+kind: fight
+source: game
+map_id: 1031
+seed: 505043195
+round: 4
+blue:
+  officers: [mass_produced_fire_control_system, giant_specialist]
+  techs:
+    void_eye: [range_enhancement]
+  units:
+  - {name: void_eye, index: 0, position: {x: -190, y: -150}, level: 2, exp: 253/1465}
+  - {name: void_eye, index: 1, position: {x: -20, y: -150}, exp: 81/650}
+  - {name: void_eye, index: 2, position: {x: -100, y: -150}, level: 2, exp: 135/1465}
+  - {name: crawler, index: 5, position: {x: -190, y: -185}, exp: 389/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: -100, y: -185}, exp: 344/450, rotated: true}
+  - {name: mustang, index: 7, position: {x: 145, y: -300}, exp: 337/1200, equipments: [basic_fire_control_system]}
+  - {name: mustang, index: 8, position: {x: -135, y: -300}, exp: 374/1200, equipments: [basic_fire_control_system]}
+  - {name: vulcan, index: 9, position: {x: 140, y: -140}, exp: 1759/2200, equipments: [basic_fire_control_system]}
+  - {name: void_eye, index: 10, position: {x: 100, y: -150}, exp: 21/650}
+  - {name: crawler, index: 11, position: {x: 135, y: -190}, exp: 16/450}
+  - {name: fire_badger, index: 12, position: {x: -350, y: 285}, level: 3, travelling: true, source: joined}
+  - {name: vulcan, index: 13, position: {x: -140, y: -140}, source: joined}
+  - {name: fang, index: 14, position: {x: -140, y: -95}, rotated: true, source: joined}
+  - {name: crawler, index: 15, position: {x: -310, y: 255}, travelling: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+red:
+  officers: [mass_produced_fire_control_system, cost_control_specialist]
+  techs:
+    arclight: [range_enhancement]
+    centurion: [homing_missile]
+  blueprints: [attack_enhancement, defense_enhancement]
+  units:
+  - {name: crawler, index: 0, position: {x: 135, y: -190}, exp: 54/450}
+  - {name: crawler, index: 1, position: {x: -140, y: -135}, exp: 328/450, rotated: true}
+  - {name: crawler, index: 2, position: {x: 140, y: -135}, exp: 35/450, rotated: true}
+  - {name: arclight, index: 5, position: {x: 140, y: -100}, level: 2}
+  - {name: arclight, index: 6, position: {x: -140, y: -100}, level: 2}
+  - {name: crawler, index: 7, position: {x: 140, y: -285}, exp: 87/450, rotated: true}
+  - {name: mustang, index: 8, position: {x: 195, y: -300}, exp: 1044/1200}
+  - {name: mustang, index: 9, position: {x: -195, y: -300}, exp: 599/1200}
+  - {name: arclight, index: 10, position: {x: 70, y: -100}, level: 2}
+  - {name: arclight, index: 11, position: {x: 210, y: -100}, level: 2}
+  - {name: arclight, index: 12, position: {x: -210, y: -100}, exp: 245/750}
+  - {name: centurion, index: 14, position: {x: -115, y: -145}, equipments: [basic_fire_control_system], source: joined}
+  - {name: centurion, index: 15, position: {x: 115, y: -145}, equipments: [basic_fire_control_system], source: joined}
+  - {name: arclight, index: 16, position: {x: -70, y: -100}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1465}
+    - {index: 1, exp: 350}
+    - {index: 2, exp: 1465}
+    - {index: 5, exp: 409}
+    - {index: 6, exp: 364}
+    - {index: 9, exp: 1999}
+    - {index: 10, exp: 285}
+    - {index: 11, exp: 30}
+    - {index: 12, exp: 895}
+    - {index: 13, exp: 482}
+    - {index: 14, exp: 27}
+    - {index: 15, exp: 25}
+  red:
+    core_damage: 366
+    units:
+    - {index: 0, exp: 99}
+    - {index: 2, exp: 37}
+    - {index: 5, exp: 204}
+    - {index: 6, exp: 235}
+    - {index: 7, exp: 96}
+    - {index: 8, exp: 1200}
+    - {index: 9, exp: 1064}
+    - {index: 10, exp: 418}
+    - {index: 11, exp: 254}
+    - {index: 12, exp: 750}
+    - {index: 14, exp: 1011}
+    - {index: 15, exp: 94}
+    - {index: 16, exp: 232}
+ticks: 1187
+hash: 29:edca0d0f7dfd660e9141030345f58d05249db9a14c4b31f6fe570f4e880eab8d

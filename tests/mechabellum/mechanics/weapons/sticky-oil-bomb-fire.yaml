@@ -1,0 +1,35 @@
+# Sticky Oil Bomb on a fire: the oil burns at once.
+#
+# `sticky-oil-bomb.yaml` with a Hound with Incendiary Bomb beside the
+# Phantom Rays. The Hound's fires land first; the three bombs that land on
+# them at t48 to t54 leave fires 40 metres wide, the oil's, that burn the
+# row's 7 seconds, and the later bombs, landing on no fire, leave oils.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    phantom_ray: [sticky_oil_bomb]
+    hound: [incendiary_bomb]
+  units:
+  - {name: phantom_ray, index: 0, position: {x: 5, y: -50}, source: joined}
+  - {name: hound, index: 1, position: {x: 70, y: -50}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -45, y: -95}, source: joined}
+  - {name: rhino, index: 1, position: {x: 45, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+  red:
+    core_damage: 201
+    units:
+    - {index: 0, exp: 130}
+    - {index: 1, exp: 70}
+ticks: 435
+hash: 29:0c36f85bf7438993bc931fa438e747c9daf0d204e70fbef405bb877398191aaf

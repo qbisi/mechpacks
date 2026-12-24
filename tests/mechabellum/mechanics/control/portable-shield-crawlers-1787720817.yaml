@@ -1,0 +1,32 @@
+# A Portable Shield on red's Crawlers, against the Hacker of
+# `../hacker/m3-crawler-4242.yaml`. A Crawler is turned once its
+# progress reaches its life, 250, whatever its shield holds: the first is
+# turned with its whole shield of 250, others with what their enemies left
+# of it.
+#
+# On tick 166 a Crawler is turned as the turned Crawler beside it dies, and
+# the Crawlers that were after the dead one search where everything stands
+# now: they take the one just turned.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: hacker, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, equipments: [portable_shield], source: joined}
+outcome:
+  blue:
+    core_damage: 64
+    units:
+    - {index: 0, exp: 64}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 450}
+ticks: 381
+hash: 29:b621193ef0892b58eeaa4f0cdfda0d4f06f0b0674c8f055f324dd5c2ee6fdc50

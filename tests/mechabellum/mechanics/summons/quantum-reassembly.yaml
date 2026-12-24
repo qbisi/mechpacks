@@ -1,0 +1,36 @@
+# Quantum Reassembly on blue's two pairs of Phoenixes, one pair near a
+# Fortress with Anti-Air Barrage and one far. The near pair falls (ticks 23
+# and 37): the first pilot flies at 2 metres a tick toward the nearest point
+# behind its partner, its swing's offset drawn none, and as the partner falls
+# both pilots turn to the far pair, wait 15 ticks and land behind it on
+# points drawn from blue's stream, then follow by a 0.04 lerp, the offset
+# drawn again as the swing comes round. Each rises 240 ticks after it fell
+# (262, 277) where its pilot is, facing as the Phoenix it follows, its
+# interval drawn again. A far Phoenix that falls on 244 and the last on 419
+# send pilots that fail as no Phoenix is left (434, 435), and the fight ends
+# on 445 with neither back.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    phoenix: [quantum_reassembly]
+  units:
+  - {name: phoenix, index: 0, position: {x: -60, y: -40}, source: joined}
+  - {name: phoenix, index: 1, position: {x: 120, y: -260}, source: joined}
+red:
+  techs:
+    fortress: [anti_air_barrage]
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -40}, source: joined}
+outcome:
+  blue: {core_damage: 350}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1200}
+ticks: 445
+hash: 29:d73971a560a8847e82ef69882dd13ce2bc9d5e0e480188da97c2c7fb02bdd929

@@ -1,0 +1,34 @@
+# Blows at a covered unit, until the shield breaks.
+#
+# Blue's Vortex and Raiden fight red's Marksman inside red's shield. Their
+# blows land on the shield, and their weapons name no target while they do.
+# The blow on tick 514 takes its last 735 and destroys it; the Vortex still
+# attacks that tick and loses its lock on the next.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: vortex, index: 0, position: {x: -40, y: -150}, source: joined}
+  - {name: raiden, index: 1, position: {x: 40, y: -150}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -80}, source: joined}
+  contraptions:
+  - {name: shield, index: 1, position: {x: 1, y: -81}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 650}
+    shields:
+    - {source: contraption, index: 1, retained: false}
+ticks: 590
+hash: 29:618c969b72f805a9e9cfe6a95525e8273ce46a9ed7c63b35fe4c6e54938e06b9

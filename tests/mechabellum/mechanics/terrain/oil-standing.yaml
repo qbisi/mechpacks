@@ -1,0 +1,36 @@
+# A Sticky Oil Bomb's oil blue's round one left, across red's units in round
+# two.
+#
+# The seven oils stand from the first tick, one round old, named in point
+# order and recorded as made by no event; each has one round left. They slow
+# the units in them as any oil does, and as the fight ends they have stood
+# their two rounds and go.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -150}}
+  - {name: marksman, index: 1, position: {x: 20, y: -150}}
+  battle_skills:
+  - {name: sticky_oil_bomb, standing: {control_points: [{x: -60, y: -40}, {x: 60, y: -40}]}}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: 5, y: -60}}
+  - {name: crawler, index: 1, position: {x: 5, y: -110}}
+outcome:
+  blue:
+    core_damage: 196
+    units:
+    - {index: 0, exp: 98}
+    - {index: 1, exp: 94}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    - {index: 1, exp: 100}
+ticks: 366
+hash: 29:82d7e65c23cbf7a84b308dd1a1c1d088850cc8b286d9c01757d5f0d5f31382b4

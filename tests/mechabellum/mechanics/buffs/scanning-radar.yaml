@@ -1,0 +1,38 @@
+# Scanning Radar: a Farseer adds range to its side's ranged units around it.
+#
+# The source runs a range cycle that keeps buff 5026 (10 m more attack range)
+# on its side's units within 100 m, the Farseer included. Its distance type
+# is remote, so it passes only a unit whose main skill is not melee. From
+# t9, the buff goes 320 times each on the Farseer and the Marksman 55 m away,
+# and never on the Rhino beside it, whose attack is melee, or on the Marksman
+# 195 m away. Red wins at t751.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    farseer: [scanning_radar]
+  units:
+  - {name: farseer, index: 0, position: {x: 5, y: -145}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -150}, source: joined}
+  - {name: rhino, index: 2, position: {x: -45, y: -145}, source: joined}
+  - {name: marksman, index: 3, position: {x: 200, y: -150}, source: joined}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, source: joined}
+  - {name: marksman, index: 1, position: {x: 100, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 450
+    units:
+    - {index: 3, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1100}
+    - {index: 1, exp: 300}
+ticks: 751
+hash: 29:08bba5e2f9ddc75bf335edd77fd4f54158127342ab0fe9169398d4858ea8a08b

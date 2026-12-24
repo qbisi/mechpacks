@@ -1,0 +1,31 @@
+# Do two items on one formation compose as an item and an officer do?
+#
+# Equipment Expansion gives each formation a second slot. The Marksman wears
+# Heavy Armor and Improved Firepower Control System, which write different
+# channels: +0.75 of life in the unit channel and +0.65 of damage in the
+# skill channel. If both land, life reads `heavy-armor.yaml`'s and a shot
+# reads `firepower.yaml`'s 3842.
+#
+# Two items under Equipment Expansion: Heavy Armor's life and the Firepower
+# Control System's damage both land, 2838 of life and shots of 3842.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  officers: [equipment_expansion]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, equipments: [heavy_armor, improved_firepower_control_system], source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 100}
+ticks: 83
+hash: 29:f1667c2521363cb3e592bdb2fe6be7f6c613ec2f65757382f85210cea8c00404

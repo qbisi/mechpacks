@@ -1,0 +1,37 @@
+# Fortified Target Lock: a Steel Ball searches for the enemy of the most
+# life within its reach.
+#
+# The first searches find nothing in reach and score every enemy as the plain
+# selector does. At t118, after the Crawlers each ball locked died, balls 1 and
+# 3 lock the Rhino, 27 metres from their edge with 19297 life, over Crawlers
+# of 250 standing nearer; without the technology the simulator has them lock
+# Crawlers 10 and 5.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    steel_ball: [fortified_target_lock]
+  units:
+  - {name: steel_ball, index: 0, position: {x: 5, y: -130}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 35, y: -65}, source: joined}
+  - {name: marksman, index: 1, position: {x: -40, y: -70}, source: joined}
+  - {name: crawler, index: 2, position: {x: -5, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 380
+    units:
+    - {index: 0, exp: 32}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 183}
+    - {index: 1, exp: 83}
+    - {index: 2, exp: 133}
+ticks: 192
+hash: 29:73d2e15819c31d4d7f2d11f91b1c5677141b9c7365ef80b6fbb4e6d9e3e20b30

@@ -1,0 +1,74 @@
+# Sabertooth 30 follows a legal two-segment Mobile Beacon. It is attacking
+# and moving at 259, publishes zero velocity at 260 and stays fixed at 261
+# when the native line/circle attack-movement check stops it.
+# The cross-square overflow from the former 522 m segment is a numeric
+# software boundary, covered in fight/math.rs rather than an illegal layout.
+# Control: beacon-marksman.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1996372872
+round: 3
+blue:
+  officers: [advanced_shield_device, advanced_offensive_tactics, fire_badger_specialist]
+  techs:
+    crawler: [subterranean_blitz, acidic_explosion, loose_formation, mechanical_rage, impact_drill, replicate]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  tower_strengthen_levels: [2, 1]
+  units:
+  - {name: crawler, index: 0, position: {x: 340, y: 195}, exp: 450/450, equipments: [explosive_ammo]}
+  - {name: fire_badger, index: 1, position: {x: 145, y: -230}, source: delivered}
+  - {name: hacker, index: 2, position: {x: 275, y: -35}, level: 3, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: -140, y: -100}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 115, y: -230}}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -250, y: 100}]}
+red:
+  officers: [advanced_defensive_tactics, advanced_defensive_tactics, extended_range_sabertooth]
+  units:
+  - {name: sabertooth, index: 0, position: {x: -95, y: -295}, level: 3, exp: 2315/4630, rotated: true, equipments: [heavy_armor]}
+  - {name: centurion, index: 1, position: {x: 285, y: -205}, level: 8, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 135, y: -265}}
+  battle_skills:
+  - {name: mobile_beacon_card, positions: [{x: -70, y: -290}, {x: 31, y: -117}, {x: 189, y: 4}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 1400}
+    - {index: 2, exp: 1995}
+  red:
+    core_damage: 500
+    units:
+    - {index: 0, exp: 2371}
+    - {index: 1, exp: 104}
+    interceptors:
+    - {index: 0, retained: false}
+asserts:
+- sql: |
+    SELECT
+      tick,
+      unit_id,
+      motion_state,
+      position__x,
+      position__z,
+      velocity__x,
+      velocity__z
+    FROM units
+    WHERE
+      unit_id = 30
+      AND tick BETWEEN 259 AND 261
+    ORDER BY
+      tick;
+  rows:
+  - [259, 30, attacking, 251088250340, 1005199237775, -3464846241, -5934835640]
+  - [260, 30, attacking, 250915009156, 1004902497926, 0, 0]
+  - [261, 30, attacking, 250915009156, 1004902497926, 0, 0]
+ticks: 817
+hash: 29:2d69bd6c45cc6017364374d631c663bb7191be95c6f7cd34d70c64fb51c3d5f7

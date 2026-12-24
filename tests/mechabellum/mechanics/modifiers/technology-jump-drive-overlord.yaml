@@ -1,0 +1,26 @@
+# High-Speed Engine on blue's Overlord, against a Rhino and a Marksman: the
+# technology's 5 lands in the unit's move speed, which reads 15 where it
+# reads 10, as a plain technology's speed value does.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    overlord: [jump_drive]
+  units:
+  - {name: overlord, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red: {core_damage: 400}
+ticks: 361
+hash: 29:f8d7df778e7bed6e64d6402bd6de3e0f03a3676248f85805eeab4662bf6e0653

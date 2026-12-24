@@ -1,0 +1,30 @@
+# Wreckage Detonation on blue's level-6 Typhoons against red's Crawlers, and
+# red's Electromagnetic Impact landing on the Typhoons on tick 57 and lasting
+# past the fight's end on tick 136. The Crawlers their rockets kill on ticks
+# 50 and 51 explode; from tick 57 on, those they kill do not, a Crawler 4.73
+# metres from one killed on tick 65 keeping its life.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    typhoon: [wreckage_detonation]
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -100}, level: 6, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -60}, source: joined}
+  - {name: crawler, index: 1, position: {x: -55, y: -60}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: 0, y: 100}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 384}
+  red: {core_damage: 250}
+ticks: 136
+hash: 29:46bf7df4d2d08f7e3fb5a9a363c80f41ce0e754ec982feaffb646c06486a589a

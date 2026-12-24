@@ -1,0 +1,27 @@
+# Cost Control Specialist, `-0.11` of `damage_rate` and `life_rate` on every
+# unit, and Mass-Produced Rhino, `-0.2` of both on the Rhino;
+# `officer-impair-once.yaml` says where a negative rate lands. This separates
+# the rule from the obvious alternative: two impairments compound into one
+# stored reduction, 1 - 0.89 x 0.8 = 0.288, where summing as enhancements do
+# would store 0.31. On the Rhino's 3560 damage that is 2534 against 2456.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  officers: [cost_control_specialist, mass_produced_rhino]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 120
+hash: 29:2e80adc77767d4349dcf43c68323a18e88138aac4ab8d29b8a7fac4307b6df88

@@ -1,0 +1,33 @@
+# Tank Production Line on blue's Fortress, against five Wasps. The line
+# makes its two batches of two Tanks on ticks 1 and 261; the Fortress falls on
+# tick 297, before its third would come, and its Tanks fight on without it
+# until red wins on tick 361. What a line does after its wearer falls is not
+# measured: the simulator refuses a make after it.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, equipments: [tank_production_line], source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: 5, y: -180}, source: joined}
+  - {name: wasp, index: 3, position: {x: -55, y: -100}, source: joined}
+  - {name: wasp, index: 4, position: {x: 65, y: -100}, source: joined}
+outcome:
+  blue: {core_damage: 1020}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 158}
+    - {index: 1, exp: 558}
+    - {index: 2, exp: 148}
+    - {index: 3, exp: 98}
+    - {index: 4, exp: 158}
+ticks: 361
+hash: 29:5f324ffb9ea8079b74f68fbdb0c4c6cca9382a4a40a9522970b5598913db3be0

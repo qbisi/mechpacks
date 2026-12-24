@@ -1,0 +1,27 @@
+# Doubleshot on a Marksman: a multi-attack technology (`MultiAttackTech`)
+# adds one to its skill's `ProjectileCountValue`, so each attack fires two
+# projectiles, 0.2 seconds apart as its row's own interval puts them (ticks
+# 54 and 58, 128 and 132, 193 and 197), and 0.15 to its attack interval
+# rate.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    marksman: [doubleshot]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 213
+hash: 29:8ea8747fe641a7e7976f7318d8c1a3cc9837b54784f42368ee7f1e16814e952f

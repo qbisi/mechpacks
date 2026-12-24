@@ -1,0 +1,21 @@
+# M1: the mirror. One formation each, 200 m apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue: {core_damage: 0}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+ticks: 519
+hash: 29:dc20170f9fde8d3dd3d4d1ce3f069c7dc00631dc0d4eda712c3cb23545ee161e

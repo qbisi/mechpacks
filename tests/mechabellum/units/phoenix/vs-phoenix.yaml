@@ -1,0 +1,24 @@
+# A Phoenix formation against another: approach, targeting, blows and death of
+# aircraft in a mirror. Map 1021, seed 1788397284.
+kind: fight
+source: game
+map_id: 1021
+seed: 1788397284
+round: 1
+blue:
+  units:
+  - {name: phoenix, index: 0, position: {x: 10, y: -100}, source: joined}
+red:
+  units:
+  - {name: phoenix, index: 0, position: {x: 10, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 200}
+ticks: 146
+hash: 29:409de51a0f4ec209242d3ef86a8c7da26ce36676dc19bebeb12fec81fa8a1586

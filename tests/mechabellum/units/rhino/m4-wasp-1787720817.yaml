@@ -1,0 +1,26 @@
+# M4: a ground unit that cannot hit air, against wasps: what it does when
+# it can target nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: 5, y: -180}, source: joined}
+outcome:
+  blue: {core_damage: 612}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 66}
+    - {index: 1, exp: 66}
+    - {index: 2, exp: 266}
+ticks: 258
+hash: 29:807fb6f13489a2945ce70a714090f2385585075283439eccd53b1844d8bcd542

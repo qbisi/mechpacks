@@ -1,0 +1,25 @@
+# A Fang formation against another: approach, targeting, blows and death in a
+# mirror, one of the unit pairings combat.md's ordinary-fight claims rest on.
+# Map 1021, seed 1787819220.
+kind: fight
+source: game
+map_id: 1021
+seed: 1787819220
+round: 1
+blue:
+  units:
+  - {name: fang, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: fang, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 30
+    units:
+    - {index: 0, exp: 156}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 204}
+ticks: 329
+hash: 29:66a2e33b81480101bf777151e418e141754d2338a4a363813448ec3a234e92e9

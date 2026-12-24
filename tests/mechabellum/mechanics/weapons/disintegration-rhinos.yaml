@@ -1,0 +1,37 @@
+# Disintegration against two Rhinos and a Crawler squad.
+#
+# An Abyss with Disintegration. Its wave starts on t2 and lands as its attack
+# point ends (t62), from where the Abyss stands, and reaches 30 metres further
+# every half second from t72: the Rhino whose edge stands 85 metres off takes
+# it at t92, the other Rhino and six Crawlers at t112, the rest at t122. Each
+# loses the whole part of its life times −0.2, a damage of no unit recorded
+# before the buff: the Rhino three sweeps left at 7720 loses 1544, the other
+# 3860 of 19297, a Crawler 50 of 250. The next waves land at t362 and t662,
+# and take 40 of a Crawler's 200.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    abyss: [disintegration]
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: rhino, index: 1, position: {x: 65, y: -95}, source: joined}
+  - {name: crawler, index: 2, position: {x: -55, y: -130}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 992}
+  red:
+    core_damage: 500
+    units:
+    - {index: 2, exp: 200}
+ticks: 700
+hash: 29:40d29356a90d256469c8ee4b7c7fd89cd8d215c227229af7b30465f8ad16e237

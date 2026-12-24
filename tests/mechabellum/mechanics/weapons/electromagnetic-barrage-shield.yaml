@@ -1,0 +1,35 @@
+# Electromagnetic Barrage against Crawlers under red's shield.
+#
+# The Melting Point's beam takes red's Abyss, and its barrage, which strikes
+# the ground alone, the Crawlers under the shield. The shield takes the
+# shells that fall into it, each for the row's 6000 in place of the nothing
+# a shell deals (`energyShieldDamage`), the seventh for the 4000 it has left,
+# which breaks it (t38). The shells after it reach the Crawlers and write
+# their buff (t58).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    melting_point: [electromagnetic_barrage]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -45}, source: joined}
+  - {name: crawler, index: 1, position: {x: 125, y: -90}, source: joined}
+  contraptions:
+  - {name: shield, index: 2, position: {x: 125, y: -85}}
+outcome:
+  blue: {core_damage: 596}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+    shields:
+    - {source: contraption, index: 2, retained: false}
+ticks: 107
+hash: 29:d28284e110d4af5c436d29440019a0f316b26fa717fd6382796a0945331c1bcd

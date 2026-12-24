@@ -1,0 +1,33 @@
+# Incendiary Bomb on blue's Stormcaller behind a blue Rhino, against Crawlers
+# and a Rhino. Up to 32 fires of 5.5 metres burn at once, past the fire
+# controller's twentieth, and the red Rhino standing in them takes the fire's
+# 54 thirty times.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    stormcaller: [incendiary_bomb]
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -150}, source: joined}
+  - {name: rhino, index: 1, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: rhino, index: 1, position: {x: 45, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 220
+    units:
+    - {index: 0, exp: 54}
+    - {index: 1, exp: 98}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+    - {index: 1, exp: 400}
+ticks: 451
+hash: 29:1ecabb14f65ff5ac28035d2c505d94d1c5d907978c82be2de10bda69e58c143e

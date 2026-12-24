@@ -1,0 +1,37 @@
+# Final Blitz: a Rhino's death strikes everything within 48 metres of its
+# edge with its maximum life, its own side too.
+#
+# The Rhino (unit 25, 19297 life) dies at t225 and on the same tick strikes
+# its own 23 Crawlers, the Marksman, 12 Fangs and 4 Sledgehammers, each for
+# the life it had left, and all 40 die.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    rhino: [final_blitz]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -125}, source: joined}
+  - {name: crawler, index: 1, position: {x: 45, y: -150}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -60}, source: joined}
+  - {name: fang, index: 1, position: {x: 45, y: -60}, source: joined}
+  - {name: sledgehammer, index: 2, position: {x: -45, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 36
+    units:
+    - {index: 0, exp: 217}
+    - {index: 1, exp: 177}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 305}
+    - {index: 1, exp: 73}
+    - {index: 2, exp: 121}
+ticks: 228
+hash: 29:cda61a0fc691e35dcd16ac0fb8997ca5e32289fcc8bffeab0f27f02d22933b67

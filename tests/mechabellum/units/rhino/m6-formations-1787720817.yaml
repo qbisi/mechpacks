@@ -1,0 +1,28 @@
+# M6: two formations against a Crawler swarm and a Marksman:
+# target distribution and avoidance between allies.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -135}, source: joined}
+  - {name: rhino, index: 1, position: {x: 5, y: -75}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -70}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -110}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 268}
+    - {index: 1, exp: 124}
+  red:
+    core_damage: 200
+    units:
+    - {index: 1, exp: 400}
+ticks: 386
+hash: 29:ed65e337721edef3ae35f6de716d36775008752d1aae3f4a8e782548b02db68b

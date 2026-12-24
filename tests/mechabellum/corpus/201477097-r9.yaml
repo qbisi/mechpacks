@@ -1,0 +1,215 @@
+# Replay 2328_20261007--201477097, round 9, map 1011. A blue Phoenix's shot
+# disables the technologies of red's Fortress 635, whose one technology,
+# Anti-Air Barrage, writes no number: its main skill's interval is made
+# again without its stagger all the same (`Technology.RemoveData`,
+# `FightSkill.RefreshDatas`), 36 ticks for the 33 it drew, from tick 174.
+
+# On tick 7 two Hounds each have three stacks of Chamber Compression.
+# Projectile 47 takes 574 life and clears the stacks of unit 324.
+# Projectile 46 deals no damage. Unit 323 keeps its three stacks.
+
+kind: fight
+source: game
+map_id: 1011
+seed: 314316270
+round: 9
+blue:
+  officers: [super_supply_enhancement, additional_deployment_slot, advanced_power_system, rhino_specialist]
+  techs:
+    rhino: [whirlwind]
+    mustang: [culling_rounds, range_enhancement]
+    phoenix: [electromagnetic_shot, range_enhancement]
+    wraith: [degeneration_beam]
+    hound: [range_enhancement, chamber_compression]
+  blueprints: [defense_enhancement, attack_enhancement_ii]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  tower_strengthen_levels: [0, 1]
+  units:
+  - {name: hound, index: 0, position: {x: 130, y: -190}, level: 3, exp: 1665/2671}
+  - {name: hound, index: 1, position: {x: -130, y: -190}, level: 3, exp: 1753/2671}
+  - {name: hound, index: 2, position: {x: 0, y: -190}, level: 3, exp: 784/2671}
+  - {name: sledgehammer, index: 4, position: {x: 90, y: -115}, level: 2, exp: 622/2929, rotated: true}
+  - {name: crawler, index: 5, position: {x: 130, y: -225}, exp: 416/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: -130, y: -225}, exp: 450/450, rotated: true}
+  - {name: phoenix, index: 7, position: {x: -200, y: -80}, level: 4}
+  - {name: crawler, index: 8, position: {x: 0, y: -285}, exp: 418/450, rotated: true}
+  - {name: crawler, index: 9, position: {x: -245, y: -20}, exp: 78/450}
+  - {name: hound, index: 10, position: {x: -200, y: -60}, level: 3}
+  - {name: crawler, index: 11, position: {x: -200, y: -115}, exp: 239/450, rotated: true}
+  - {name: mustang, index: 12, position: {x: -215, y: -150}, level: 3}
+  - {name: fang, index: 13, position: {x: 170, y: -225}, exp: 600/600, rotated: true}
+  - {name: crawler, index: 15, position: {x: -290, y: -155}, exp: 450/450, rotated: true}
+  - {name: crawler, index: 16, position: {x: 290, y: -285}, exp: 227/450, rotated: true}
+  - {name: crawler, index: 17, position: {x: -140, y: -35}, exp: 29/450, rotated: true}
+  - {name: hound, index: 18, position: {x: -260, y: -60}, level: 2}
+  - {name: crawler, index: 19, position: {x: -290, y: -75}, exp: 174/450, rotated: true}
+  - {name: hound, index: 20, position: {x: 260, y: -190}, level: 2, exp: 56/1690}
+  - {name: phoenix, index: 21, position: {x: 100, y: -240}, level: 2}
+  - {name: rhino, index: 22, position: {x: -285, y: -245}, exp: 1148/1150}
+  - {name: hound, index: 23, position: {x: -140, y: -70}, exp: 725/750}
+  - {name: phoenix, index: 25, position: {x: -110, y: -170}, level: 2}
+  - {name: phoenix, index: 26, position: {x: 210, y: -240}, level: 2}
+  - {name: mustang, index: 27, position: {x: 205, y: -220}, level: 2}
+  - {name: mustang, index: 28, position: {x: 95, y: -220}, exp: 1069/1200}
+  - {name: phoenix, index: 29, position: {x: -260, y: -80}, level: 2}
+  - {name: hound, index: 30, position: {x: -90, y: -70}, exp: 187/750}
+  - {name: crawler, index: 31, position: {x: -130, y: -105}, exp: 27/450, rotated: true}
+  - {name: phoenix, index: 32, position: {x: -40, y: -70}}
+  - {name: wraith, index: 33, position: {x: -225, y: -105}, level: 3, source: joined}
+  - {name: crawler, index: 34, position: {x: -40, y: -35}, rotated: true, source: joined}
+  - {name: mustang, index: 35, position: {x: -85, y: -100}, source: joined}
+  - {name: mustang, index: 36, position: {x: -165, y: -100}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  contraptions:
+  - {name: missile, index: 4, position: {x: 19, y: -22}}
+  - {name: missile, index: 5, position: {x: 269, y: -11}}
+  - {name: missile, index: 6, position: {x: 144, y: -159}}
+  - {name: shield, index: 7, position: {x: -186, y: -92}}
+  - {name: missile, index: 8, position: {x: -211, y: -17}}
+red:
+  officers: [super_supply_enhancement, additional_deployment_slot, fire_badger_specialist]
+  techs:
+    fortress: [anti_air_barrage]
+    mustang: [culling_rounds, range_enhancement]
+    arclight: [range_enhancement, charged_shot]
+    phoenix: [range_enhancement]
+    sabertooth: [field_maintenance]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: arclight, index: 0, position: {x: -140, y: -80}, level: 3, exp: 1339/2671}
+  - {name: arclight, index: 1, position: {x: -230, y: -80}, level: 3, exp: 2415/2671}
+  - {name: arclight, index: 2, position: {x: -50, y: -80}, level: 3, exp: 2541/2671}
+  - {name: crawler, index: 5, position: {x: -50, y: -115}, exp: 355/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: -230, y: -115}, exp: 450/450, rotated: true}
+  - {name: phoenix, index: 7, position: {x: -230, y: -170}, level: 2, exp: 2228/2929}
+  - {name: arclight, index: 8, position: {x: 50, y: -120}, level: 3}
+  - {name: arclight, index: 9, position: {x: 160, y: -150}, level: 2, exp: 827/1690}
+  - {name: fang, index: 10, position: {x: 160, y: -185}, exp: 222/600, rotated: true}
+  - {name: fang, index: 12, position: {x: 110, y: -95}, exp: 371/600, rotated: true}
+  - {name: fang, index: 13, position: {x: -140, y: -205}, exp: 600/600, rotated: true}
+  - {name: arclight, index: 14, position: {x: 250, y: -150}, level: 3, exp: 621/2671}
+  - {name: crawler, index: 15, position: {x: 250, y: -115}, exp: 281/450, rotated: true}
+  - {name: crawler, index: 16, position: {x: 50, y: -155}, exp: 98/450, rotated: true}
+  - {name: arclight, index: 17, position: {x: 110, y: -130}, level: 3}
+  - {name: sledgehammer, index: 19, position: {x: 350, y: 285}, exp: 177/1300}
+  - {name: crawler, index: 20, position: {x: 310, y: 245}, exp: 18/450}
+  - {name: phoenix, index: 21, position: {x: 250, y: -190}, level: 2, exp: 828/2929}
+  - {name: arclight, index: 22, position: {x: 210, y: -150}, level: 2, exp: 1360/1690}
+  - {name: arclight, index: 23, position: {x: -270, y: -150}, exp: 389/750}
+  - {name: crawler, index: 24, position: {x: -140, y: -115}, exp: 184/450, rotated: true}
+  - {name: mustang, index: 25, position: {x: 195, y: -280}, level: 2, exp: 115/2704}
+  - {name: mustang, index: 26, position: {x: -225, y: -270}, level: 2, exp: 336/2704}
+  - {name: mustang, index: 28, position: {x: -275, y: -90}, level: 2}
+  - {name: phoenix, index: 29, position: {x: -60, y: -180}, level: 2, exp: 864/2929}
+  - {name: crawler, index: 30, position: {x: -140, y: -35}, exp: 113/450, rotated: true}
+  - {name: mustang, index: 31, position: {x: -5, y: -160}, exp: 801/1200}
+  - {name: crawler, index: 32, position: {x: 200, y: -35}, exp: 262/450, rotated: true}
+  - {name: mustang, index: 33, position: {x: 180, y: -135}, exp: 364/1200, rotated: true}
+  - {name: phoenix, index: 34, position: {x: 130, y: -190}, exp: 267/1300}
+  - {name: phoenix, index: 35, position: {x: 20, y: -180}, exp: 870/1300}
+  - {name: fortress, index: 36, position: {x: -20, y: -130}, source: joined}
+  - {name: fortress, index: 37, position: {x: 110, y: -160}, source: joined}
+  - {name: fortress, index: 38, position: {x: 280, y: -150}, source: joined}
+  - {name: fortress, index: 39, position: {x: 210, y: -180}, source: joined}
+  contraptions:
+  - {name: missile, index: 6, position: {x: 295, y: -243}}
+  - {name: missile, index: 10, position: {x: -3, y: -14}}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: -284, y: -101}, {x: -161, y: -123}, {x: -68, y: -122}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 2445}
+    - {index: 1, exp: 2671}
+    - {index: 2, exp: 2671}
+    - {index: 4, exp: 1301}
+    - {index: 5, exp: 450}
+    - {index: 7, exp: 2295}
+    - {index: 8, exp: 450}
+    - {index: 9, exp: 234}
+    - {index: 10, exp: 336}
+    - {index: 11, exp: 297}
+    - {index: 12, exp: 904}
+    - {index: 16, exp: 270}
+    - {index: 17, exp: 119}
+    - {index: 18, exp: 149}
+    - {index: 19, exp: 250}
+    - {index: 20, exp: 121}
+    - {index: 21, exp: 1993}
+    - {index: 22, exp: 1150}
+    - {index: 23, exp: 750}
+    - {index: 25, exp: 1577}
+    - {index: 26, exp: 943}
+    - {index: 27, exp: 2169}
+    - {index: 28, exp: 1200}
+    - {index: 29, exp: 2929}
+    - {index: 30, exp: 400}
+    - {index: 31, exp: 87}
+    - {index: 32, exp: 55}
+    - {index: 33, exp: 230}
+    - {index: 35, exp: 681}
+    - {index: 36, exp: 779}
+    shields:
+    - {source: contraption, index: 7, retained: false}
+    missiles:
+    - {index: 4, retained: false}
+    - {index: 5, retained: false}
+    - {index: 8, retained: false}
+  red:
+    core_damage: 1591
+    units:
+    - {index: 0, exp: 1779}
+    - {index: 1, exp: 2671}
+    - {index: 2, exp: 2671}
+    - {index: 5, exp: 359}
+    - {index: 7, exp: 2421}
+    - {index: 8, exp: 384}
+    - {index: 9, exp: 1437}
+    - {index: 10, exp: 440}
+    - {index: 12, exp: 379}
+    - {index: 14, exp: 2105}
+    - {index: 15, exp: 327}
+    - {index: 16, exp: 110}
+    - {index: 17, exp: 1140}
+    - {index: 19, exp: 181}
+    - {index: 20, exp: 22}
+    - {index: 21, exp: 2724}
+    - {index: 22, exp: 1690}
+    - {index: 23, exp: 643}
+    - {index: 24, exp: 200}
+    - {index: 25, exp: 923}
+    - {index: 26, exp: 668}
+    - {index: 28, exp: 116}
+    - {index: 29, exp: 1737}
+    - {index: 30, exp: 120}
+    - {index: 31, exp: 1200}
+    - {index: 32, exp: 284}
+    - {index: 33, exp: 1200}
+    - {index: 34, exp: 889}
+    - {index: 35, exp: 1300}
+    - {index: 36, exp: 275}
+    - {index: 37, exp: 272}
+    - {index: 38, exp: 54}
+    - {index: 39, exp: 240}
+    missiles:
+    - {index: 10, retained: false}
+asserts:
+- sql: |-
+    SELECT e.tick, e.object__id, e.source__id, coalesce(sum(d.amount), 0) AS dealt,
+           prev.stacks AS before_hit, b.stacks AS after_hit
+    FROM events e
+    JOIN units__buffs b ON b.tick = e.tick AND b.unit_id = e.source__id AND b.data__id = 8028
+    JOIN units__buffs prev ON prev.tick = e.tick - 1 AND prev.unit_id = b.unit_id AND prev.data__id = b.data__id
+    LEFT JOIN events d ON d.tick = e.tick AND d.type = 'damage'
+      AND d.object__kind = 'projectile' AND d.object__id = e.object__id
+    WHERE e.tick = 7 AND e.type = 'projectile_removed' AND e.object__id IN (46, 47)
+    GROUP BY e.tick, e.ordinal, e.object__id, e.source__id, prev.stacks, b.stacks
+    ORDER BY e.ordinal
+  rows:
+  - [7, 47, 324, 574, 3, 0]
+  - [7, 46, 323, 0, 3, 3]
+ticks: 691
+hash: 29:6c94a0269a5a17c153845f54202a4028341dae4c04ad48312865d998e1331c44

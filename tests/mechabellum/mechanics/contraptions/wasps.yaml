@@ -1,0 +1,29 @@
+# A unit in the air sets a missile off as one on the ground does.
+#
+# Red's Wasps are in blue's missile's trigger range as the fight opens; it
+# fires on tick 1 at the nearest, flies at the Wasps' height, and its splash
+# kills all 12 on tick 14.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 1, y: -11}}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 408}
+    missiles:
+    - {index: 0, retained: false}
+  red: {core_damage: 100}
+ticks: 14
+hash: 29:5851523cb9226f974f358e0baf999461d029c0c4334969078203d98beba2c7bc

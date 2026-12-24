@@ -1,0 +1,31 @@
+# Ignite: a Vulcan's hits burn a Rhino and stop its repair.
+#
+# The Vulcan's first hit lands at t86 and adds Ignite (buff 3000), which takes
+# 3% of the Rhino's maximum life (578 of 19297) every half second for two
+# seconds. Every later hit starts it over. While it burns, Field Maintenance
+# repairs nothing, and the Rhino dies at t286. The same layout without Ignite
+# repairs the Rhino from t106, and the Rhino wins at t342.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    vulcan: [ignite]
+  units:
+  - {name: vulcan, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  techs:
+    rhino: [field_maintenance]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 350}
+ticks: 286
+hash: 29:380e626a6d3badfb2c7f4f566041e6c95fbe29208796708cc38ea0a6b4d55b47

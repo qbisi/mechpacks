@@ -1,0 +1,28 @@
+# Sticky Oil Bomb on a Vulcan: the same technology on another unit.
+#
+# A Vulcan with Sticky Oil Bomb against two Rhinos. Its bombs, which do not
+# lock their target, leave ten oils, none of which a Rhino enters.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    vulcan: [sticky_oil_bomb]
+  units:
+  - {name: vulcan, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -45, y: -95}, source: joined}
+  - {name: rhino, index: 1, position: {x: 45, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 400}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 600}
+ticks: 236
+hash: 29:6c702e28a3cdb6c0003e83ab9745a7c07ae3554373c857c6997eb6e513592353

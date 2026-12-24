@@ -1,0 +1,82 @@
+# A travelling Vortex retains its preparation-time Cloud hit controller;
+# arrival registers another after its other hit providers. Its first hit
+# applies buff 1031 twice, followed by its Twin's application once.
+# Sandworms 3 and 9 begin burrowing at t971 while attacking: Deactive enters
+# Idle, clearing their attack targets and the old state's wait. Sandworms 7
+# and 8 were already idle and retain their actor attack targets instead.
+# Keeping the old wait changed the later search and blue core damage.
+# Full generated layout; core damage is 498/0.
+# Controls: electromagnetic-cloud.yaml for ordinary Cloud, and
+# ../move_ability/sandstorm-steel_ball.yaml for burrow transitions. Rows are native.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 2053820027
+round: 2
+blue:
+  officers: [advanced_missile_device, quick_teleport, speed_specialist]
+  techs:
+    vortex: [grid_integration, field_maintenance, electromagnetic_cloud, machine_learning, range_enhancement, electromagnetic_twin, mobile_power_station, accumulator_shield, emergency_armor]
+  blueprints: [attack_enhancement_ii]
+  energy_tower_skills: [enhanced_range]
+  units:
+  - {name: vortex, index: 0, position: {x: 350, y: 210}, level: 9, rotated: true, equipments: [heavy_armor], travelling: true, source: joined}
+  - {name: tarantula, index: 1, position: {x: 5, y: -225}, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: -65, y: -290}}
+  battle_skills:
+  - {name: mobile_beacon_card, positions: [{x: -75, y: -140}, {x: -159, y: 41}, {x: -120, y: 210}]}
+red:
+  officers: [advanced_defensive_tactics, advanced_targeting_system, marksman_specialist, mass_produced_sandworm]
+  techs:
+    sandworm: [burrow_maintenance, armor_enhancement, anti_aerial, replicate, sandstorm, strike, mechanical_rage, mechanical_division]
+  blueprints: [attack_enhancement]
+  tower_strengthen_levels: [3, 4]
+  units:
+  - {name: marksman, index: 0, position: {x: 130, y: -60}, level: 3, source: delivered}
+  - {name: sandworm, index: 1, position: {x: 160, y: -40}, level: 8, equipments: [barrier], source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: -115, y: -130}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 250, y: 230}, {x: -35, y: 260}]}
+outcome:
+  blue:
+    core_damage: 410
+    units:
+    - {index: 0, exp: 2496}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 150}
+    - {index: 1, exp: 2450}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+asserts:
+- sql: |-
+    SELECT tick,ordinal,type,source__id,target__kind,target__id,amount,buff_id,duration,skill_slot FROM events WHERE tick=(SELECT MIN(tick) FROM events WHERE type='buff_applied' AND buff_id=1031 AND source__id=2) AND (source__id IN (2,5)) AND (type='damage' OR buff_id=1031) ORDER BY ordinal
+  rows:
+  - [926, 0, damage, 2, unit, 3, 19507, null, null, 0]
+  - [926, 1, buff_applied, 2, unit, 3, null, 1031, 40, null]
+  - [926, 2, buff_applied, 2, unit, 3, null, 1031, 40, null]
+  - [926, 3, damage, 5, unit, 3, 666, null, null, 0]
+  - [926, 4, buff_applied, 5, unit, 3, null, 1031, 40, null]
+- sql: |-
+    SELECT tick,unit_id,enabled__lock_target__id,enabled__attack_target__id,enabled__state,enabled__attack_time FROM units__skills WHERE tick IN (970,971,992) AND unit_id IN (3,7,8,9) ORDER BY tick,unit_id
+  rows:
+  - [970, 3, 2, 2, attack, 39]
+  - [970, 7, null, 2, idle, 643]
+  - [970, 8, 2, 2, idle, 354]
+  - [970, 9, 2, 2, attack, 35]
+  - [971, 3, 2, 2, attack, 40]
+  - [971, 7, null, 2, idle, 643]
+  - [971, 8, 2, 2, idle, 355]
+  - [971, 9, 2, 2, attack, 36]
+  - [992, 3, 2, 2, attack, 10]
+  - [992, 7, 2, 2, attack, 3]
+  - [992, 8, 2, 2, idle, 376]
+  - [992, 9, 2, 2, attack, 16]
+ticks: 1141
+hash: 29:a83042b29753556fe38838446b89dec188fc51f91ccbc6c07ee6b6dd944b6734

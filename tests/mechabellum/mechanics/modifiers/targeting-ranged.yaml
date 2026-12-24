@@ -1,0 +1,41 @@
+# Which units does a Ranged row reach? Advanced Targeting System is
+# `mech_type` 4 and `attack_range_value` +10. `UnitUtility.IsEffectTarget`
+# answers Ranged from the unit's main `SkillData.isMeleeAttack`, so the four
+# ranged formations should reach 10 m further whatever their attack path, and
+# the Crawler and the Rhino should carry nothing. `targeting-ranged-none.yaml`
+# is the same fight without the officer.
+#
+# The four ranged formations carry the `+10` and the Crawler and the Rhino
+# nothing, which only the content hash can tell from a row that reached every
+# unit.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [advanced_targeting_system]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -210}, source: joined}
+  - {name: arclight, index: 1, position: {x: 0, y: -180}, source: joined}
+  - {name: fang, index: 2, position: {x: 5, y: -150}, source: joined}
+  - {name: steel_ball, index: 3, position: {x: 5, y: -120}, source: joined}
+  - {name: crawler, index: 4, position: {x: 5, y: -90}, source: joined}
+  - {name: rhino, index: 5, position: {x: 5, y: -55}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 3, exp: 266}
+    - {index: 4, exp: 66}
+    - {index: 5, exp: 66}
+  red:
+    core_damage: 776
+    units:
+    - {index: 0, exp: 56}
+ticks: 138
+hash: 29:2873db44902efb3c987be5f7b438baeabcfd34175bbaac1a05524e3444bbd59b

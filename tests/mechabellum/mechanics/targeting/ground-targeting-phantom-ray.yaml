@@ -1,0 +1,33 @@
+# Ground Targeting: a Phantom Ray reaches a ground unit 60 metres further,
+# and its search counts 60 off a ground unit's distance.
+#
+# At its first search the Phantom Ray's range is 125, its 65 and the 60 of
+# its AttackGroundRangeAddValue, and it scores the Arclight 145.2 metres off
+# at 85.2 and the Phoenixes at their distance, 175.9 and 178.8: it takes the
+# Arclight.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    phantom_ray: [ground_targeting]
+  units:
+  - {name: phantom_ray, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 30, y: -60}, source: joined}
+  - {name: phoenix, index: 1, position: {x: -20, y: -90}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 67
+    units:
+    - {index: 1, exp: 268}
+ticks: 240
+hash: 29:3e0438920d0f6711774184e85501edb3a242af87172273d26025e6d8fbc08eb4

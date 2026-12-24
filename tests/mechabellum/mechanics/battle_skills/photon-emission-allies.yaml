@@ -1,0 +1,32 @@
+# Photon Emission between the two sides: its 110 metres reach red's Marksman
+# and Crawlers as well as blue's Marksmen, and its buff is written on blue's
+# two units alone. The buff is not harmful, so the skill's landing writes it
+# on its own side's units, as `PerformPositiveEffect` asks.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -100}, source: joined}
+  - {name: marksman, index: 1, position: {x: 20, y: -100}, source: joined}
+  battle_skills:
+  - {name: photon_emission, positions: [{x: 0, y: -10}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -60}, source: joined}
+  - {name: crawler, index: 1, position: {x: 25, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 80
+    units:
+    - {index: 0, exp: 32}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 200}
+ticks: 216
+hash: 29:8a46bc9eb6a3fa6ee5a3a9e7c26cea9c8cb639775a97e513b3ab56d04afb7a87

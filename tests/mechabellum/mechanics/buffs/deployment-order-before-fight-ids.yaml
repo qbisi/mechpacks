@@ -1,0 +1,48 @@
+# A legacy level-4 Typhoon registers Maintenance Array before a delivered
+# level-1 Typhoon, although spatial sorting assigns it the later fight ids.
+# Its first recovery fills unit 4 in one call rather than two smaller calls.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 738989961
+round: 4
+blue:
+  officers: [advanced_offensive_tactics, typhoon_specialist]
+  techs:
+    typhoon: [maintenance_array]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: typhoon, index: 0, position: {x: -190, y: -160}, level: 4, exp: 8756/8756, equipments: [basic_laser_sight]}
+  - {name: typhoon, index: 1, position: {x: -60, y: -280}, source: delivered}
+  - {name: rhino, index: 2, position: {x: 105, y: -175}, level: 8, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 255, y: -45}}
+  battle_skills:
+  - {name: rhino_assault, positions: [{x: 125, y: -100}]}
+red:
+  officers: [quick_teleport, advanced_targeting_system, fortified_specialist, assault_fang]
+  techs:
+    fang: [portable_shield, grenade_launcher, range_enhancement, mechanical_rage, armor_piercing_bullets, ignite]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 3]
+  units:
+  - {name: fang, index: 0, position: {x: 340, y: 165}, level: 7, equipments: [basic_amplifying_core], travelling: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  battle_skills:
+  - {name: lightning_storm, positions: [{x: 15, y: 145}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 2, exp: 24}
+  red:
+    core_damage: 625
+    units:
+    - {index: 0, exp: 2100}
+ticks: 317
+hash: 29:2f64d286e269cc6a40852118af08381d7f602b3d11dc3037f2725c1405cc3adf

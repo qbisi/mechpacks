@@ -1,0 +1,60 @@
+# Replay 2324_20260925--67160345, round 1, map 1031. A unit's motion asks
+# its lock, not what its weapons fire at. At tick 553 a blue Vortex fells the
+# tower it locked and reads idle, still on it, for the tick. From tick 554 a
+# blue Crawler whose locked tower fell reads idle on the block in its way,
+# and at tick 602 again, when its locked unit dies behind a block it felled.
+# At tick 1052 the fight ends: red's one standing tower is torn down, and the
+# buff of blue's lost tower is cleared on the 14 survivors.
+
+kind: fight
+source: game
+map_id: 1031
+seed: 2086664373
+round: 1
+blue:
+  officers: [cost_control_specialist]
+  units:
+  - {name: vortex, index: 0, position: {x: 140, y: -150}, source: joined}
+  - {name: vortex, index: 1, position: {x: 0, y: -150}, source: joined}
+  - {name: vortex, index: 2, position: {x: -140, y: -150}, source: joined}
+  - {name: tarantula, index: 3, position: {x: 95, y: -135}, source: joined}
+  - {name: tarantula, index: 4, position: {x: -95, y: -135}, source: joined}
+  - {name: crawler, index: 5, position: {x: -135, y: -190}, source: joined}
+  - {name: crawler, index: 6, position: {x: 135, y: -190}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+red:
+  officers: [marksman_specialist]
+  units:
+  - {name: hound, index: 0, position: {x: 70, y: -60}, source: joined}
+  - {name: hound, index: 1, position: {x: 150, y: -70}, source: joined}
+  - {name: hound, index: 2, position: {x: 230, y: -70}, source: joined}
+  - {name: sledgehammer, index: 3, position: {x: 110, y: -45}, rotated: true, source: joined}
+  - {name: sledgehammer, index: 4, position: {x: 195, y: -40}, source: joined}
+  - {name: crawler, index: 5, position: {x: 150, y: -35}, rotated: true, source: joined}
+  - {name: crawler, index: 6, position: {x: 160, y: -175}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 168}
+    - {index: 1, exp: 625}
+    - {index: 2, exp: 147}
+    - {index: 3, exp: 488}
+    - {index: 4, exp: 473}
+    - {index: 5, exp: 22}
+    - {index: 6, exp: 117}
+  red:
+    core_damage: 444
+    units:
+    - {index: 0, exp: 2}
+    - {index: 1, exp: 372}
+    - {index: 2, exp: 407}
+    - {index: 3, exp: 113}
+    - {index: 4, exp: 136}
+    - {index: 5, exp: 34}
+    - {index: 6, exp: 30}
+ticks: 1053
+hash: 29:5b531a3b60acfd7234dec60a2b1813795164050b7f848954132d19ef277ff22d

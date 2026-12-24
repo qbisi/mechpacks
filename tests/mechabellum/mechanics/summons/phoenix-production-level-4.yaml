@@ -1,0 +1,26 @@
+# Phoenix Production on a level-4 War Factory: as `phoenix-production.yaml`,
+# the Phoenix made at the War Factory's own level (`unit_level` 3,
+# `DynamicMechLevel.Parent`), four times a first-level Phoenix's life.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    war_factory: [phoenix_production]
+  units:
+  - {name: war_factory, index: 0, position: {x: 5, y: -145}, level: 4, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 525}
+ticks: 200
+hash: 29:49703aa9f98c713e8d61465c8a1da8457613261844070594ec7012ae7407d2b6

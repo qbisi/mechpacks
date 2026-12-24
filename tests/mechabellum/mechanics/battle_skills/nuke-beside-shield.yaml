@@ -1,0 +1,35 @@
+# A Nuke landing beside a shield.
+#
+# Blue's Nuke lands on tick 302 just outside red's shield. Its 100 metres
+# reach the shield, which takes what it has left and breaks, and the
+# Marksmen it covers, the one that walked in among them, take nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: -60, y: -150}, source: joined}
+  - {name: fortress, index: 1, position: {x: 60, y: -150}, source: joined}
+  battle_skills:
+  - {name: nuke, positions: [{x: -60, y: 130}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -80}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -130}, source: joined}
+  contraptions:
+  - {name: shield, index: 2, position: {x: 1, y: -81}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 200}
+  red:
+    core_damage: 700
+    shields:
+    - {source: contraption, index: 2, retained: false}
+ticks: 433
+hash: 29:559d8ba0387c61a8a66545fc302ba7f64ff4996e87f0b7eaab37879ec1b8822b

@@ -1,0 +1,51 @@
+# A Steel Ball's laser triggers Emergency Armor on its Vortex target.
+# At t197 the Vortex becomes stealth after taking the laser's hit. The Steel
+# Ball changes its motion to moving at t198 but retains its attack and lock
+# until its skill's update at t203. The Steel Ball starts ten metres farther
+# back so that movement and skill state still separate after the balance change.
+# Control: emergency-armor.yaml shows projectile shooters losing their
+# locks on the update after the target enters stealth.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1294468039
+round: 3
+blue:
+  officers: [advanced_missile_device, advanced_targeting_system, cost_control_specialist]
+  techs:
+    vortex: [grid_integration, field_maintenance, electromagnetic_cloud, machine_learning, range_enhancement, electromagnetic_twin, mobile_power_station, accumulator_shield, emergency_armor]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: vortex, index: 0, position: {x: 200, y: -20}, level: 9, exp: 5046/5046, rotated: true, equipments: [anti_interference_module]}
+  - {name: mustang, index: 1, position: {x: 195, y: -120}, level: 6, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: -100, y: -240}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 205, y: 155}, {x: -30, y: -220}]}
+red:
+  officers: [advanced_defensive_tactics, advanced_offensive_tactics, fire_badger_specialist]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 2]
+  units:
+  - {name: fire_badger, index: 0, position: {x: -265, y: -200}, source: delivered}
+  - {name: crawler, index: 1, position: {x: -95, y: -100}, level: 7, equipments: [absorption_module], source: joined}
+  - {name: steel_ball, index: 2, position: {x: -205, y: -100}, level: 4, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 25, y: -140}}
+  battle_skills:
+  - {name: nuke, positions: [{x: -280, y: -150}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 2900}
+  red:
+    core_damage: 270
+    units:
+    - {index: 0, exp: 93}
+    - {index: 1, exp: 50}
+    - {index: 2, exp: 804}
+ticks: 509
+hash: 29:27063f07fef9965f334559cf9e118710f3079f94bc541760832c49a4eca033b7

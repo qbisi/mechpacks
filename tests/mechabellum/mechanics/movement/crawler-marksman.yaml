@@ -1,0 +1,36 @@
+# Subterranean Blitz on blue's Crawlers approaching a Marksman. Its shots
+# take the burrowed damage reduction. The technology writes a numeric rate
+# directly: neither the snapshots nor the events carry a technology buff.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    crawler: [subterranean_blitz]
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 84
+    units:
+    - {index: 0, exp: 24}
+asserts:
+- sql: |
+    SELECT
+      (SELECT count(*) FROM events
+       WHERE type IN ('buff_applied', 'buff_removed') AND buff_id = 2610) AS buff_events,
+      (SELECT count(*) FROM units__buffs WHERE data__id = 2610) AS buff_rows;
+  rows:
+  - [0, 0]
+ticks: 184
+hash: 29:95549428de1861d68eb0588a2bbbb5164c1b9a7d074784f9e84663601a3a7f84

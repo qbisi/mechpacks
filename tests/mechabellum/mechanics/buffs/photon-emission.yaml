@@ -1,0 +1,39 @@
+# Photon Emission: an Overlord covers the units of its side around it.
+#
+# At t12, after its 0.6 s delay, the Overlord adds buff 40000 (20 s of
+# invincibility and 30% less damage taken) once to its side's other units
+# within 100 m of it, to their edge: the Rhino and the Wasps, not the
+# Marksman 155 m away. Its targets are FriendUnits and OtherSelfUnits, and
+# FriendUnits takes a unit of its group but not of its team, so the Overlord
+# itself takes none. Under the buff no Ignite reaches a covered unit. The
+# fight is left at t348 with the buff still running.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    overlord: [photon_emission]
+  units:
+  - {name: overlord, index: 0, position: {x: 5, y: -145}, source: joined}
+  - {name: rhino, index: 1, position: {x: 55, y: -145}, source: joined}
+  - {name: wasp, index: 2, position: {x: -45, y: -150}, source: joined}
+  - {name: marksman, index: 3, position: {x: 160, y: -150}, source: joined}
+red:
+  techs:
+    vulcan: [ignite]
+  units:
+  - {name: vulcan, index: 0, position: {x: 0, y: -80}, source: joined}
+  - {name: vulcan, index: 1, position: {x: 100, y: -80}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 666}
+    - {index: 1, exp: 666}
+    - {index: 2, exp: 266}
+  red: {core_damage: 904}
+ticks: 348
+hash: 29:063557990f5a7feee023c10ad505b88f38aa946c227705d666f3a80f23016315

@@ -1,0 +1,30 @@
+# Aerial Specialization: a Marksman against an Overlord reaches 30 metres
+# further and deals 1.9 times its damage.
+#
+# While it locks the Overlord the Marksman's range is its 140 with the 30
+# of its AttackAirRangeAddValue, and each shot deals 4425, its 2329 with
+# the 0.9 of its DamageChangeRateAir added to its rate. It first fires at
+# tick 34; the same fight without the technology first fires at tick 66,
+# for 2329.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    marksman: [aerial_specialization]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: overlord, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 400}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 142
+hash: 29:b73d3642c6297160bb336af81f7cb74771288cc57f60861953af4af4d6d9d045

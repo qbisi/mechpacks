@@ -1,0 +1,22 @@
+# M5: the formation rotated, its target off to one side: attack angle and
+# turning. The target stands nearer than either enemy tower.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: mustang, index: 0, position: {x: -60, y: -55}, rotated: true, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -35, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 408}
+ticks: 439
+hash: 29:f5e317adb5dcf0b7f48f492ebe0962ac96478952cea254366c6818c31204adb4

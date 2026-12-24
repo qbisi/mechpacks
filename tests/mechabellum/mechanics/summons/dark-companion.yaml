@@ -1,0 +1,30 @@
+# Dark Companion on blue's Abyss: a technology's production line of one
+# position, 40 metres ahead of the Abyss, whose make appears at once
+# (`appearType` 0, which differs from 1 only in what the client shows). The
+# line keeps up to a hundred alive, so its one make is scattered by up to a
+# metre each way by two draws of blue's stream, x then z, and joins at once.
+# The three deployed units already have IDs. The companion is unit 4,
+# produced by unit 1 on tick 1, and has no formation.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    abyss: [dark_companion]
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -145}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red: {core_damage: 562}
+ticks: 350
+hash: 29:8c0255515d500fe9a3ec64f6ecdf6bb6dbaf62879802ede0884329a68a9f5b4e

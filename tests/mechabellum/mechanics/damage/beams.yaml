@@ -1,0 +1,35 @@
+# Damage Sharing on two Sledgehammer squads that two Steel Balls' beams
+# strike.
+#
+# The ten tanks form one group. Each beam's damage, raised and reduced as a
+# hit on the tank it strikes, is shared ten ways, the remainder lost: a tick
+# of a beam lands as 1, 5, 7 or 44 on every tank (t132 on).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sledgehammer: [damage_sharing]
+  units:
+  - {name: sledgehammer, index: 0, position: {x: -45, y: -100}, source: joined}
+  - {name: sledgehammer, index: 1, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: steel_ball, index: 0, position: {x: -45, y: -60}, source: joined}
+  - {name: steel_ball, index: 1, position: {x: 55, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 350
+    units:
+    - {index: 0, exp: 25}
+    - {index: 1, exp: 75}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 600}
+ticks: 219
+hash: 29:403fba3fe059dbe34f51dc5aaf6f2b9dc87b4544c3b8164f6a9eef7f9118fbd7

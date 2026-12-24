@@ -1,0 +1,33 @@
+# Two of a side's missiles firing on one tick.
+#
+# Red sets two missiles 35 metres from two Crawler squads, so both fire on
+# the first tick. `TeamMineManager.Update` walks the side's missiles from the
+# last placed to the first: the second missile's projectile is released first
+# (projectile 1, at the squad by it), then the first one's.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: crawler, index: 0, position: {x: -95, y: -20}, source: joined}
+  - {name: crawler, index: 1, position: {x: 105, y: -20}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -295}, source: joined}
+  contraptions:
+  - {name: missile, index: 1, position: {x: -100, y: -40}}
+  - {name: missile, index: 2, position: {x: 100, y: -40}}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 384}
+    missiles:
+    - {index: 1, retained: false}
+    - {index: 2, retained: false}
+ticks: 24
+hash: 29:2cb6a9115fc2c45332a035b61906788ddee2539fe6e46193b29e1c05baa249ef

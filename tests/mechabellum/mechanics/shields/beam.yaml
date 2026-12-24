@@ -1,0 +1,31 @@
+# A beam at a covered unit.
+#
+# Blue's Steel Ball turns its beam on red's Marksman inside red's shield, and
+# every tick of it drains the shield instead, as its damage grows.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: steel_ball, index: 0, position: {x: 5, y: -150}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -80}, source: joined}
+  contraptions:
+  - {name: shield, index: 1, position: {x: 1, y: -81}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 200}
+    shields:
+    - {source: contraption, index: 1, retained: false}
+ticks: 349
+hash: 29:cbd8f30a4b49bb49c794122d3db9b2dd5a25c6d346c28393de6350ae4b60f0c0

@@ -1,0 +1,33 @@
+# Accumulator Shield: a Vortex's fifth hit spawns a battlefield shield where
+# it stands.
+#
+# The Vortex's fifth hit lands at t267, and shield 1 stands from that tick
+# where it stands: blue's, 40 metres, 2000 energy, spawned and gone at the
+# round's end. The Crawlers empty it at t311. The next would take ten hits
+# more; the fight ends first.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    vortex: [accumulator_shield]
+  units:
+  - {name: vortex, index: 0, position: {x: 0, y: -170}, source: joined}
+  - {name: fortress, index: 1, position: {x: 0, y: -120}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: -45, y: -60}, source: joined}
+  - {name: crawler, index: 1, position: {x: 45, y: -60}, source: joined}
+  - {name: marksman, index: 2, position: {x: 0, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 120}
+    - {index: 1, exp: 464}
+  red: {core_damage: 450}
+ticks: 534
+hash: 29:8b12f5fb329e23dc7d6162b2a617dbcfec22ce023243a894d3b923da005281fc

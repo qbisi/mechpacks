@@ -1,0 +1,36 @@
+# Fang Production on blue's Fortress: a technology's production line of no
+# positions, whose makes appear with an effect (`appearType` 1). Each batch
+# makes eight Fangs where the Fortress stands, each scattered within its
+# 13-metre radius by two draws of blue's stream, x then z.
+#
+# A make that takes no time to appear joins at once (`SummonSystem.AddMech`),
+# so each Fang draws its first interval before the next one's scatter, and its
+# clock holds until its first update. All eight join on tick 1. They have
+# no formation and take IDs after both sides' deployed units, ordered by
+# end-of-tick position, z then x.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    fortress: [fang_production]
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -150}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 355
+    units:
+    - {index: 1, exp: 36}
+ticks: 405
+hash: 29:2a884f1b3dfbedd8f2e0dbde0e7e4dec8df594996cc7a659c49c66f7568cd8a5

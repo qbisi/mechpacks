@@ -1,0 +1,38 @@
+# A Steel Ball formation against another. Its assert: the velocities of blue's
+# three Steel Balls at tick 8, the first RVO solve, which steers each away
+# from its own formation. Map 1021, seed 1787831322.
+kind: fight
+source: game
+map_id: 1021
+seed: 1787831322
+round: 1
+blue:
+  units:
+  - {name: steel_ball, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: steel_ball, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 50
+    units:
+    - {index: 0, exp: 300}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+asserts:
+- sql: |
+    SELECT tick, unit_id, velocity__x, velocity__z
+    FROM units
+    WHERE
+      tick = 8
+      AND unit_id IN (1, 2, 3)
+    ORDER BY
+      unit_id;
+  rows:
+  - [8, 1, -3142838517, 68510718647]
+  - [8, 2, -1768777992, 61456524119]
+  - [8, 3, 2054176502, 68688002951]
+ticks: 300
+hash: 29:0954eb5740b4bc5748db788f43060edd1848054e5a47bcb97776f24d3e4a22c6

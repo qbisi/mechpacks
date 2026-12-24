@@ -1,0 +1,40 @@
+# Blue's Sticky Oil Bomb across red's units, and red's Incendiary Bomb down
+# the right of it, both landing every four ticks from tick 63.
+#
+# A fire takes an oil for the side that lit it: red's fire on tick 79 turns
+# the five oils that have landed to red fires. An oil that lands in a
+# burning fire turns to a fire of its own side: blue's oils on ticks 83 and
+# 87 land in red's fires and burn as blue fires.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -150}, source: joined}
+  - {name: marksman, index: 1, position: {x: 20, y: -150}, source: joined}
+  battle_skills:
+  - {name: sticky_oil_bomb, positions: [{x: -60, y: -40}, {x: 60, y: -40}]}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: 5, y: -60}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -110}, source: joined}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: -60, y: 160}, {x: -60, y: 40}]}
+outcome:
+  blue:
+    core_damage: 120
+    units:
+    - {index: 0, exp: 204}
+    - {index: 1, exp: 148}
+    oils:
+    - {ordinal: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    - {index: 1, exp: 100}
+ticks: 242
+hash: 29:d9d504b73a7809cd2d46f5d3156bc09e171992593f3252e2196caa393bf60713

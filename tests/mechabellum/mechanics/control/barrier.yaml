@@ -1,0 +1,23 @@
+# A Barrier on red's Fortress, against the Hacker. The Hacker stands outside
+# the shield the Fortress carries and fires at it in place of the Fortress:
+# 179 a hit, as at a battlefield shield, and nothing is turned.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: hacker, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, equipments: [barrier], source: joined}
+outcome:
+  blue: {core_damage: 350}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 245
+hash: 29:80ad588644868392d83c8e07e3c7773c1d8dae71e075fcbff5e11ab10cf9de1b

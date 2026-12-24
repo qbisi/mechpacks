@@ -1,0 +1,36 @@
+# A building that is not a tower sets a missile off.
+#
+# Blue's missile stands within its trigger range of red's Rapid-Fire Turret
+# and of nothing else of red's as the fight opens: it fires on tick 1 at the
+# turret, building 5, and fells it on tick 37: its 5000 is more than the
+# turret's 3650 life, which is what the damage reads. The Rhino walks in later
+# and sets nothing off, since the missile is spent.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: -140, y: -11}}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -255}, source: joined}
+  constructions:
+  - {name: rapid_fire_turret, index: 0, position: {x: 140, y: -100}}
+outcome:
+  blue:
+    core_damage: 200
+    units:
+    - {index: 0, exp: 120}
+    missiles:
+    - {index: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 394
+hash: 29:154e68a418fffd5c8a5b6e6f8e46e4101ac4d8867e1066b4849f2323af251fed

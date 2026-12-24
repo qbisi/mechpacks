@@ -1,0 +1,34 @@
+# Chain: each hit of a Raiden's three weapons jumps on 0.2 seconds later to
+# another enemy within reach of where it landed, for a quarter of the damage.
+#
+# At t89 the three weapons kill three Mustangs; at t93 each weapon's jump kills
+# another (11, 8 and 13), drawn among those no hit of the Raiden struck, and so
+# on at t181 and t185. A jump records a damage under the weapon's slot, and
+# the jump's own hit starts no chain of its own.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    raiden: [chain]
+  units:
+  - {name: raiden, index: 0, position: {x: 0, y: -170}, source: joined}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -50}, source: joined}
+  - {name: fang, index: 1, position: {x: 45, y: -60}, source: joined}
+  - {name: mustang, index: 2, position: {x: -45, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1424}
+  red:
+    core_damage: 350
+    units:
+    - {index: 0, exp: 400}
+ticks: 1470
+hash: 29:e20cd42d0c1def1df6d3fdc256922d0259ddb7bc00d2b2435d3023bd8be391d2

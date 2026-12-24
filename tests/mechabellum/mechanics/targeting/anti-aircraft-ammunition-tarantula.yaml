@@ -1,0 +1,29 @@
+# Anti-Aircraft Ammunition: a Tarantula attacks aircraft.
+#
+# The Tarantula's air_attack_value of 1 lets it fire at the Phoenixes, 496
+# a shot.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    tarantula: [anti_aircraft_ammunition]
+  units:
+  - {name: tarantula, index: 0, position: {x: 5, y: -105}, source: joined}
+red:
+  units:
+  - {name: phoenix, index: 0, position: {x: 20, y: -90}, source: joined}
+outcome:
+  blue:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 203
+hash: 29:15caed5a08245a146e0a14e748cbb0793ff53ab4a866e58bd74f4a1ab429e5f8

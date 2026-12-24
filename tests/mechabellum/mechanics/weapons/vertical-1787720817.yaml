@@ -1,0 +1,26 @@
+# The Abyss with Vertical Sweep against a Crawler swarm.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  techs:
+    abyss: [vertical_sweep]
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -105}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -70}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red:
+    core_damage: 500
+    units:
+    - {index: 0, exp: 400}
+ticks: 868
+hash: 29:860025ceb0d6aaa4399d75c274578d5ec55bbed8d759028d4142c18450921801

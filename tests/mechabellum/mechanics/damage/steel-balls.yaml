@@ -1,0 +1,29 @@
+# Damage Sharing on two Steel Ball squads, struck by a Rhino and a Marksman.
+#
+# The eight Steel Balls form one group: a Rhino's 3560 lands as 445 on each,
+# a Marksman's 2329 as 291 (t68 on).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    steel_ball: [damage_sharing]
+  units:
+  - {name: steel_ball, index: 0, position: {x: -35, y: -100}, source: joined}
+  - {name: steel_ball, index: 1, position: {x: 45, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 250}
+    - {index: 1, exp: 350}
+  red: {core_damage: 400}
+ticks: 292
+hash: 29:ec2177ef17a4c039ead68baf808ee8b41cd825705100e3dde43ef54cc53f0a4a

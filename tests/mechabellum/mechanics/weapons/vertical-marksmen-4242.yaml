@@ -1,0 +1,25 @@
+# The Abyss with Vertical Sweep against two Marksmen standing one behind the
+# other on its line: the strip along the line reaches the one behind.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    abyss: [vertical_sweep]
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -105}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -70}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -110}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 500}
+ticks: 109
+hash: 29:395049942f8095b5f4615a318b6f9a9bc2b294615fd521a54ff4c8acc9dc22bb

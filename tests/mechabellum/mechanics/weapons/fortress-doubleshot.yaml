@@ -1,0 +1,26 @@
+# Doubleshot on a Fortress: two projectiles an attack, 0.2 seconds apart
+# (ticks 76 and 80, 115 and 119). Its main skill has two weapons and lands
+# on its target with no random range, so the performer makes no
+# `MultiAttackTargetPositionController` and both leave weapon 0.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    fortress: [doubleshot]
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 350}
+ticks: 124
+hash: 29:d8ce04dd81f98383bc9ece0749e07e416fd9db6bd868217268188097352dba7f

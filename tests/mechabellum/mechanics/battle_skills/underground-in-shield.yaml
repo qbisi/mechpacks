@@ -1,0 +1,35 @@
+# Underground Threat released inside an enemy shield.
+#
+# Blue releases Underground Threat 20 metres inside red's shield. Its
+# creator makes its thirty-six Crawlers from tick 28 to tick 68 as it does
+# with no shield, inside and about the shield, which takes nothing from
+# their making.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -100, y: -150}, source: joined}
+  battle_skills:
+  - {name: underground_threat, positions: [{x: 0, y: 60}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -70}, source: joined}
+  contraptions:
+  - {name: shield, index: 2, position: {x: 0, y: -80}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 8}
+  red:
+    core_damage: 119
+    units:
+    - {index: 0, exp: 28}
+    - {index: 1, exp: 108}
+ticks: 276
+hash: 29:908b36fcc21d16292294e41aa14fce07cedef3b391e0245df5ffcadd6e7fcfde

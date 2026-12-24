@@ -1,0 +1,30 @@
+# Dual Wield: the main gun taking its side arm's lock.
+#
+# A Centurion with Dual Wield against three Marksmen within 40 metres of one
+# another. Once the Marksman both guns fire at dies, the side arm
+# searches about it, the lock the main gun held last, and takes another; the
+# main gun, its own lock gone, takes the side arm's in place of a search.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    centurion: [dual_wield]
+  units:
+  - {name: centurion, index: 0, position: {x: 5, y: -45}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -110}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -120}, source: joined}
+  - {name: marksman, index: 2, position: {x: 20, y: -110}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red: {core_damage: 250}
+ticks: 160
+hash: 29:be18b432a75d4d198ecc30120869d1ded0d910691e807b257381eca6ddf61da1

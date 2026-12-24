@@ -1,0 +1,100 @@
+# Replay 2324_20260925--67159970, round 6, map 1032. A Sledgehammer that blue's
+# Vulcan's Tank Production Line made dies on tick 313 with a shell in the air;
+# it lands on tick 318 for its unit's damage alone, the 30% Advanced Offensive
+# Tactics wrote onto it cleared as the summon died. On tick 371 a Melting
+# Point's beam at a Phoenix in the air splashes no Tarantula standing under it.
+
+kind: fight
+source: game
+map_id: 1032
+seed: 886311192
+round: 6
+blue:
+  officers: [advanced_offensive_tactics, giant_specialist, efficient_giant_manufacturing]
+  techs:
+    vulcan: [range_enhancement]
+    melting_point: [range_enhancement]
+  units:
+  - {name: void_eye, index: 2, position: {x: -140, y: -110}, exp: 612/650, rotated: true}
+  - {name: fang, index: 5, position: {x: -120, y: -185}, exp: 600/600, rotated: true}
+  - {name: fang, index: 6, position: {x: 120, y: -185}, exp: 600/600, rotated: true}
+  - {name: crawler, index: 8, position: {x: 140, y: -205}, exp: 285/450, rotated: true}
+  - {name: crawler, index: 9, position: {x: -140, y: -205}, exp: 165/450, rotated: true}
+  - {name: fang, index: 10, position: {x: -180, y: -115}, exp: 591/600, rotated: true}
+  - {name: vulcan, index: 11, position: {x: -170, y: -160}, exp: 1067/2200}
+  - {name: fang, index: 12, position: {x: -120, y: -235}, exp: 90/600, rotated: true}
+  - {name: crawler, index: 13, position: {x: -290, y: -285}, exp: 154/450, rotated: true}
+  - {name: vulcan, index: 14, position: {x: 170, y: -160}, level: 2, equipments: [tank_production_line]}
+  - {name: fang, index: 15, position: {x: 120, y: -235}, rotated: true}
+  - {name: crawler, index: 16, position: {x: 290, y: -285}, exp: 77/450, rotated: true}
+  - {name: melting_point, index: 17, position: {x: 50, y: -160}, level: 2}
+  - {name: vulcan, index: 18, position: {x: 90, y: -160}, exp: 1587/2200}
+  - {name: fang, index: 19, position: {x: 80, y: -115}, exp: 415/600, rotated: true}
+  - {name: vulcan, index: 20, position: {x: -90, y: -160}, source: joined}
+  - {name: melting_point, index: 21, position: {x: -50, y: -160}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: 140, y: -100}}
+red:
+  officers: [advanced_offensive_tactics, speed_specialist]
+  techs:
+    tarantula: [range_enhancement]
+    centurion: [homing_missile]
+  blueprints: [attack_enhancement]
+  units:
+  - {name: tarantula, index: 3, position: {x: -95, y: -135}, level: 3, equipments: [absorption_module]}
+  - {name: tarantula, index: 4, position: {x: 95, y: -135}, level: 2, exp: 3211/3380}
+  - {name: crawler, index: 5, position: {x: 135, y: -190}, exp: 87/450}
+  - {name: crawler, index: 6, position: {x: -135, y: -190}, exp: 449/450}
+  - {name: phoenix, index: 7, position: {x: -90, y: -210}, level: 2, exp: 82/2929}
+  - {name: centurion, index: 8, position: {x: -115, y: -165}, exp: 1541/2250}
+  - {name: crawler, index: 9, position: {x: 0, y: -205}, exp: 395/450, rotated: true}
+  - {name: centurion, index: 10, position: {x: 115, y: -165}, level: 2}
+  - {name: crawler, index: 11, position: {x: 290, y: -285}, exp: 316/450, rotated: true}
+  - {name: crawler, index: 12, position: {x: -290, y: -285}, exp: 105/450, rotated: true}
+  - {name: crawler, index: 13, position: {x: 140, y: -235}, exp: 60/450, rotated: true}
+  - {name: centurion, index: 14, position: {x: 165, y: -165}, exp: 1030/2250}
+  - {name: tarantula, index: 15, position: {x: 195, y: -135}, exp: 739/1500}
+  - {name: crawler, index: 16, position: {x: 0, y: -285}, exp: 20/450, rotated: true}
+  - {name: crawler, index: 17, position: {x: 0, y: -135}, exp: 42/450, rotated: true}
+  - {name: centurion, index: 18, position: {x: -165, y: -165}, source: joined}
+  - {name: crawler, index: 19, position: {x: -290, y: -185}, rotated: true, source: joined}
+  - {name: phoenix, index: 20, position: {x: 90, y: -210}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 8, exp: 374}
+    - {index: 9, exp: 197}
+    - {index: 11, exp: 1615}
+    - {index: 13, exp: 202}
+    - {index: 14, exp: 1063}
+    - {index: 16, exp: 97}
+    - {index: 17, exp: 3023}
+    - {index: 18, exp: 2200}
+    - {index: 19, exp: 491}
+    - {index: 20, exp: 1272}
+    - {index: 21, exp: 1400}
+  red:
+    core_damage: 1440
+    units:
+    - {index: 3, exp: 652}
+    - {index: 4, exp: 3380}
+    - {index: 6, exp: 450}
+    - {index: 7, exp: 249}
+    - {index: 8, exp: 1820}
+    - {index: 9, exp: 402}
+    - {index: 10, exp: 300}
+    - {index: 11, exp: 340}
+    - {index: 12, exp: 109}
+    - {index: 14, exp: 1934}
+    - {index: 15, exp: 1500}
+    - {index: 16, exp: 47}
+    - {index: 17, exp: 50}
+    - {index: 18, exp: 268}
+    - {index: 19, exp: 2}
+    - {index: 20, exp: 548}
+ticks: 801
+hash: 29:ddf58962d5b5141669a03aa170e1fb80f0439c25e04379e5f5722cd768eaae5d

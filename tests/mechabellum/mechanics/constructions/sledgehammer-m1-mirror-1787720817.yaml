@@ -1,0 +1,28 @@
+# `tests/sledgehammer/m1-mirror-1787720817.yaml` on Desert, map 1001,
+# which names map_1V1Desert_default: 1042 ticks, where the Training Ground's
+# is 885. Nothing but the map differs, so what parts the two is the map's
+# crystals of collider priority 3, immovable agents on the RVO tree that
+# stand only on blue's half.
+
+kind: fight
+source: game
+map_id: 1001
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: -5, y: -100}, source: joined}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: -5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 40
+    units:
+    - {index: 0, exp: 320}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 885
+hash: 29:2ba7758b1cc6326e93f0970c76fa660e1d5f7ea696e80cd75a0f5b42d527d38f

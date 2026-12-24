@@ -1,0 +1,34 @@
+# Matrix Bombardment against a Crawler swarm.
+#
+# Three Wraiths with Matrix Bombardment, the standard
+# `../wraith/m3-crawler-4242.yaml` with the technology. The eight
+# slots take seven Crawlers between them as the core attacks (t118). The
+# row's slots are no main searchers (`FightSkillBase.IsMainSearcher` asks
+# `isMainSkill`): the Wraith's own lock is the last the main row's slots
+# took, slot 3's, not slot 7's.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    wraith: [floating_artillery_array]
+  units:
+  - {name: wraith, index: 0, position: {x: 5, y: -175}, source: joined}
+  - {name: wraith, index: 1, position: {x: 5, y: -135}, source: joined}
+  - {name: wraith, index: 2, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 8}
+    - {index: 1, exp: 40}
+    - {index: 2, exp: 144}
+  red: {core_damage: 750}
+ticks: 258
+hash: 29:0854d6aa48c15f6c4c133c8d811fd221ede361d1d019332337b5efd862cf7125

@@ -1,0 +1,36 @@
+# An Electromagnetic Impact on a Rhino with Mechanical Rage and Crawlers with
+# Mechanical Rage, under Wasps they cannot strike.
+#
+# The impact lands at t57 on the Rhino, hurt to 17883: its interval goes to
+# 18. Its 25 seconds run out at t556, and as the buff leaves its technology
+# is on again, its corrections back and its interval 12, at 9097 of its life.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -60}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -5, y: 55}]}
+red:
+  techs:
+    rhino: [mechanical_rage]
+    crawler: [mechanical_rage]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: crawler, index: 1, position: {x: -45, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 592}
+  red:
+    core_damage: 204
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 200}
+ticks: 874
+hash: 29:3fb29ff57f8bfb1390ccdd474bb54535e15184f134f0e989efdfff4db6494522

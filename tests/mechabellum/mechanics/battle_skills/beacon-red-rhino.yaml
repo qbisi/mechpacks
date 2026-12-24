@@ -1,0 +1,32 @@
+# Red's Mobile Beacon under its Rhino, in red's own coordinates. The Rhino
+# walks the whole path past blue's units, its lock switching to one and back
+# without drawing it off, and only at the path's end goes for blue's tower.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: arclight, index: 1, position: {x: 150, y: -150}}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 105, y: -145}}
+  - {name: hound, index: 1, position: {x: -100, y: -200}}
+  - {name: marksman, index: 2, position: {x: 0, y: -250}}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: 105, y: -145}, {x: 250, y: -100}, {x: 250, y: 50}]}
+outcome:
+  blue:
+    core_damage: 300
+    units:
+    - {index: 1, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 2, exp: 400}
+ticks: 686
+hash: 29:f8e63e1274b04f5ce69775f44f4c0482ff83793fc7ef7409c330cacbd04a05a3

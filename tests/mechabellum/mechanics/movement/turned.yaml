@@ -1,0 +1,33 @@
+# Field Entrenchment on a Sabertooth that red's Hacker turns while a Rhino
+# charges it, with a blue Arclight far behind.
+#
+# Turned on t133, it stays dug in on red's side, and with no blue unit in
+# its range leaves its trench 141 updates later (t274), the motion stopped
+# until t280.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sabertooth: [field_entrenchment]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 5, y: -35}, source: joined}
+  - {name: arclight, index: 1, position: {x: -280, y: -300}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -25}, source: joined}
+  - {name: hacker, index: 1, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue:
+    core_damage: 250
+    units:
+    - {index: 0, exp: 400}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 400}
+ticks: 733
+hash: 29:335d4533a557e2ec635bd9359bcc2fbe1f7ab94a7160bd51c3bc7f096591d4a2

@@ -1,0 +1,34 @@
+# Does a turret turn before it fires, and what does the turn cost?
+#
+# The same turret and Crawlers as `rapid-fire-head-on.yaml`, but the
+# Crawlers start at world (275, 60): they come in on a diagonal about 40
+# degrees off the head-on bearing, so the turret has to turn before its
+# target is inside its 20-degree attack angle. The difference between this
+# fight's first shot and the head-on one's, once both are measured from the
+# tick the nearest Crawler enters range, is what turning costs.
+#
+# The Crawlers come in 36.6 degrees off the turret's column. The weapon has
+# turned onto its lock before the lock is in reach, so the first shot is as
+# early, counted from reach, as the head-on one.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -290, y: -150}, source: joined}
+  constructions:
+  - {name: rapid_fire_turret, index: 1, position: {x: 140, y: -100}}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: -275, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red: {core_damage: 100}
+ticks: 234
+hash: 29:683c3106a34bc1dcee0030c473c5e06a8798831ccd8ac8d2de479c16495c1109

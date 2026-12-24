@@ -1,0 +1,29 @@
+# A Heavy Missile Strike, a Missile Strike of 12000.
+#
+# The fight is missile-strike-both-sides.yaml's with the heavier strike; its
+# row's `scope`, 0, changes nothing in the fight.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -40}, source: joined}
+  battle_skills:
+  - {name: heavy_missile_strike, positions: [{x: 0, y: 0}]}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+ticks: 64
+hash: 29:2dd5284a7c9cc2bc585d46c9b9be881ec92d1da49e79cbaac7cf97aa73ca6fdb

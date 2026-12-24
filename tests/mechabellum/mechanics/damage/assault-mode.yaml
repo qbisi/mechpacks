@@ -1,0 +1,26 @@
+# Assault Mode on blue's Marksman, against the Crawlers of
+# `../marksman/m3-crawler-4242.yaml`. The technology writes 9
+# metres of splash value with its other numbers, among them -70 of range:
+# the Marksman closes in and each shot strikes up to eleven Crawlers.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    marksman: [assault_mode]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red: {core_damage: 100}
+ticks: 361
+hash: 29:5f7845bc59bc96a2c9cde6baf787a67fe7561bb15b0e5f0f4cfaa83499f8f3c6

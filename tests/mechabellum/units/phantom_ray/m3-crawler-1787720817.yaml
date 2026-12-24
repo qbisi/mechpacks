@@ -1,0 +1,25 @@
+# M3: a swarm of ground targets, which cannot hit back.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: phantom_ray, index: 0, position: {x: -5, y: -180}, source: joined}
+  - {name: phantom_ray, index: 1, position: {x: -5, y: -140}, source: joined}
+  - {name: phantom_ray, index: 2, position: {x: -5, y: -100}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 23}
+    - {index: 1, exp: 63}
+    - {index: 2, exp: 103}
+  red: {core_damage: 603}
+ticks: 201
+hash: 29:06520b43dd12aead7ce353801d5fd8a96bfc398e465ccb23673036e6bbfb5651

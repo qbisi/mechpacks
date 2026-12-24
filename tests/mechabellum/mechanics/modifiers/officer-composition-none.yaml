@@ -1,0 +1,25 @@
+# The control of the composition fights: one Marksman shooting one Rhino, and
+# no officer on either side. A Marksman that hits the Rhino n times for d
+# leaves `19297 - n * d`, so the Rhino's life at the end is the measurement,
+# and a failure here is about the description or the pipeline, not about
+# corrections.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 120
+hash: 29:18f02059351efbbf48cd04964a3b77e75eaa079e51063a5556efc3c1d5d5460b

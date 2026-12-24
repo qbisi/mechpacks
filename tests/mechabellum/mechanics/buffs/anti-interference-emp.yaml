@@ -1,0 +1,27 @@
+# Anti-Interference Module on the Rhino of
+# `../battle_skill/rhino-slowed.yaml`, where red's Electromagnetic
+# Impact lands on tick 57 and writes buff 200001. The item's buff group holds
+# that row, so the Rhino ignores it: no buff_applied, no slow, no
+# technology_disabled, and the Rhino wins on tick 216 where it won on 309.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}, equipments: [anti_interference_module], source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -5, y: 45}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 200}
+ticks: 216
+hash: 29:abb6a78ad152ad6f5ca500aa13c1acb3ab8c5abbe988b0a680ef4b0e4646e869

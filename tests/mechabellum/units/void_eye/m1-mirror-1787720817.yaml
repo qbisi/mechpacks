@@ -1,0 +1,24 @@
+# M1: the mirror. One formation each, 200 m apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: void_eye, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: void_eye, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 132}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 66}
+ticks: 209
+hash: 29:575177f23dc7d003adc1b8390fd69f03f92776ef2c2e06bb27813f6414e229cb

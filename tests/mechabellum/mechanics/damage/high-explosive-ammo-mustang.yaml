@@ -1,0 +1,26 @@
+# High-Explosive Ammo on blue's Mustang against two Crawler formations: 7 metres
+# of splash on its skill, which reads 7 where it read 0, and 35% off its
+# damage. The squad's shots strike up to 14 Crawlers on one tick.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    mustang: [high_explosive_ammo]
+  units:
+  - {name: mustang, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -70}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 384}
+  red: {core_damage: 204}
+ticks: 200
+hash: 29:b0a449e3c82452423b84f313152a2aa8d8879ef1e13651e147f37b520156e0c4

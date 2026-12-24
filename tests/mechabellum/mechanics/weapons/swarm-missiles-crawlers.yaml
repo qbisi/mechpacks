@@ -1,0 +1,35 @@
+# Swarm Missiles against a Crawler swarm.
+#
+# Three volleys of 46 missiles shared out among the Crawlers in reach. The
+# units are shuffled by the side's stream (`ShuffleSync`), each takes the
+# volley's count over theirs, and the rest go one each to units drawn from
+# them (`GetRandomTargetsByRemain`); a missile whose unit has died passes it
+# over for the next that lives. Without the shuffle the missiles part from
+# t828; with the rest given in order rather than drawn, from t187.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    abyss: [swarm_missiles]
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -205}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: crawler, index: 1, position: {x: -45, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 384}
+  red:
+    core_damage: 500
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 200}
+ticks: 829
+hash: 29:9d60d6451a255ac33baba2608dc4d2984b7631e2dced86d88148aac809ccd583

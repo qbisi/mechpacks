@@ -1,0 +1,37 @@
+# Electromagnetic Barrage against a Rhino and two Crawler squads.
+#
+# A Melting Point with Electromagnetic Barrage. Its skill fires sixteen
+# shells a blow, one every two ticks from its two launchers in turn,
+# scattered 55 metres about its target as two launchers split a burst
+# (t2 to t32, t303 to t333). They deal nothing; each writes the row's buff on
+# what its 7.5 metres reach, -0.4 of move speed for 8 seconds that turns the
+# unit's technologies off though the unit carries none (the Rhino from t34). The beam kills the Crawler the second burst is
+# aimed at (t330), and the skill names it until its last shell is out.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    melting_point: [electromagnetic_barrage]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -120}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: crawler, index: 1, position: {x: 65, y: -90}, source: joined}
+  - {name: crawler, index: 2, position: {x: -55, y: -130}, source: joined}
+outcome:
+  blue:
+    core_damage: 116
+    units:
+    - {index: 0, exp: 552}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 200}
+    - {index: 2, exp: 450}
+ticks: 463
+hash: 29:55505b7b4d270ecfc7f279090ad093fb6aa1553c4f7f03a0596b0d6c6caa4ccd

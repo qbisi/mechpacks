@@ -1,0 +1,36 @@
+# A falling strike stopped by a shield.
+#
+# Blue drops a Missile Strike onto the centre of red's shield. On tick 60 its
+# fall has come 65 metres above the ground, inside the shield, and it strikes
+# there, three ticks before it would land: the shield takes the 3000, and the
+# Marksman inside takes nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: 60, y: -150}, source: joined}
+  battle_skills:
+  - {name: missile_strike, positions: [{x: -1, y: 81}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -80}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -130}, source: joined}
+  contraptions:
+  - {name: shield, index: 2, position: {x: 1, y: -81}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red:
+    core_damage: 350
+    units:
+    - {index: 1, exp: 200}
+    shields:
+    - {source: contraption, index: 2, retained: false}
+ticks: 747
+hash: 29:1e08b773c181ec1dcf78119d61147de16ceecf8ca4d87513408bcdec5b29a7c3

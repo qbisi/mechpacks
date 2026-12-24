@@ -1,0 +1,32 @@
+# What a Steel Ball whose beam fells the turret it locked does on that tick.
+#
+# Red's Steel Balls walk onto the Anti-Armor Turret, the nearest of blue's
+# buildings, and their beams take it. The one whose beam fells it reads idle on
+# that tick, as one whose beam kills a unit or fells a tower does: the turret
+# was its lock. A block that only stood in the way of its lock, in
+# `tests/construction/wall-laser.yaml`, leaves it attacking.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fang, index: 0, position: {x: 145, y: -300}, source: joined}
+  constructions:
+  - {name: anti_armor_turret, index: 1, position: {x: -140, y: -100}}
+red:
+  units:
+  - {name: steel_ball, index: 0, position: {x: 145, y: -20}, source: joined}
+outcome:
+  blue:
+    core_damage: 50
+    units:
+    - {index: 0, exp: 300}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 536}
+ticks: 1083
+hash: 29:67a1b8213221c20ffd6f4cba7c48396cd571feac9598b498b8675b4ebb398a53

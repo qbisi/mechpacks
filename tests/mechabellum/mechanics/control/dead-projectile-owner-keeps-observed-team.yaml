@@ -1,0 +1,62 @@
+# Fang 24 fires projectile 56 for blue at tick 62, turns red on tick 63
+# and dies on tick 68. The projectile deals damage for blue on tick 69.
+# Its removal names the owner's last observed team, red.
+# Control: last-translation-with-final-projectiles.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1874470144
+round: 4
+blue:
+  officers: [advanced_targeting_system, advanced_targeting_system, typhoon_specialist, assault_fang]
+  techs:
+    fang: [ignite]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: fang, index: 0, position: {x: -215, y: -30}, level: 6, exp: 1739/3479, equipments: [dominion_core]}
+  - {name: typhoon, index: 1, position: {x: 60, y: -170}, source: delivered}
+  - {name: mustang, index: 2, position: {x: -25, y: -70}, level: 7, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: -140, y: -100}}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 115, y: -300}}
+  battle_skills:
+  - {name: orbital_bombardment, positions: [{x: 90, y: 295}]}
+red:
+  officers: [advanced_power_system, advanced_targeting_system, rhino_specialist, mass_produced_sabertooth]
+  techs:
+    sabertooth: [missile_interceptor]
+  blueprints: [defense_enhancement]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 125, y: -275}, level: 9, exp: 8746/8746, rotated: true, equipments: [deployment_module]}
+  - {name: rhino, index: 1, position: {x: 285, y: -145}, level: 2, source: delivered}
+  - {name: hacker, index: 2, position: {x: 105, y: -75}, level: 9, source: joined}
+  battle_skills:
+  - {name: vulcans_descent, positions: [{x: -200, y: -95}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 3479}
+    - {index: 1, exp: 800}
+    - {index: 2, exp: 7556}
+  red:
+    core_damage: 496
+    units:
+    - {index: 1, exp: 528}
+    - {index: 2, exp: 396}
+asserts:
+- sql: |
+    SELECT tick, type, source_team_id
+    FROM events
+    WHERE object__kind = 'projectile' AND object__id = 56
+      AND type IN ('projectile_released', 'damage', 'projectile_removed')
+    ORDER BY tick, ordinal;
+  rows:
+  - [62, projectile_released, 0]
+  - [69, damage, 0]
+  - [69, projectile_removed, 1]
+ticks: 626
+hash: 29:02c20356d5c5d2907c4a4cc25f6d1c5da03aa8b23666d2da138569fa9c11fb6a

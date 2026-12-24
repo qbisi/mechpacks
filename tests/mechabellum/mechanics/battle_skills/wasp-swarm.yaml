@@ -1,0 +1,29 @@
+# Where several summons stand.
+#
+# Blue releases Wasp Swarm. Its creator makes all twelve Wasps on tick 28,
+# 70 metres up, each moved from the release point by two draws of blue's
+# stream within the skill's 25 metres, X and then Z. They join on tick 48,
+# a solve tick, setting off to move with no speed handed to their agents
+# yet, and move from tick 56.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -100, y: -150}, source: joined}
+  battle_skills:
+  - {name: wasp_swarm, positions: [{x: 0, y: -60}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue: {core_damage: 0}
+  red:
+    core_damage: 136
+    units:
+    - {index: 0, exp: 102}
+ticks: 250
+hash: 29:eaa27378cec90044174d94811c110a9bd559a3d43d9049ec343086444055a530

@@ -1,0 +1,33 @@
+# Gun-launched Missile against two Rhinos and a Crawler squad.
+#
+# A Mountain with Gun-launched Missile. The row is grouped, but its two
+# launchers are one skill (`weaponCountPerSkill` 2), slot 4 after the
+# Mountain's four guns, and one skill makes no group: it draws one first
+# interval, reaches its own 180 metres and fires one missile a blow from its
+# first launcher (t4). When the guns kill their Rhino and cool without a lock
+# (t97), the missile skill takes the motion, which goes on attacking and
+# turns the turret onto its lock (t98).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    mountain: [gun_launched_missile]
+  units:
+  - {name: mountain, index: 0, position: {x: 5, y: -125}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: rhino, index: 1, position: {x: 65, y: -95}, source: joined}
+  - {name: crawler, index: 2, position: {x: -55, y: -130}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 992}
+  red: {core_damage: 500}
+ticks: 225
+hash: 29:955ea1c274a10bf0f751e095a5fcaa538bb5ffea5ffedc74176c2544aa660e1d

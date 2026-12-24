@@ -1,0 +1,73 @@
+# Replay 2324_20260925--67160345, round 2, map 1031. Blue's two Tarantulas
+# with Spider Mine each make two mines on the first tick. Tarantula 79 dies on
+# tick 191, and its line goes with it: on tick 301 only Tarantula 78 makes
+# its two, 20 metres to either side of it and 40 ahead.
+
+kind: fight
+source: game
+map_id: 1031
+seed: 2086664373
+round: 2
+blue:
+  officers: [cost_control_specialist]
+  techs:
+    tarantula: [spider_mine]
+  units:
+  - {name: vortex, index: 0, position: {x: 140, y: -150}, exp: 168/750}
+  - {name: vortex, index: 1, position: {x: 0, y: -150}, exp: 625/750}
+  - {name: vortex, index: 2, position: {x: -140, y: -150}, exp: 147/750}
+  - {name: tarantula, index: 3, position: {x: 95, y: -135}, exp: 488/1500}
+  - {name: tarantula, index: 4, position: {x: -95, y: -135}, exp: 473/1500}
+  - {name: crawler, index: 5, position: {x: -135, y: -190}, exp: 22/450}
+  - {name: crawler, index: 6, position: {x: 135, y: -190}, exp: 117/450}
+  - {name: vortex, index: 7, position: {x: -190, y: -150}, source: joined}
+  - {name: vortex, index: 8, position: {x: -90, y: -160}, source: joined}
+  - {name: crawler, index: 9, position: {x: -290, y: -185}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -137, y: 26}]}
+red:
+  officers: [marksman_specialist]
+  blueprints: [attack_enhancement]
+  units:
+  - {name: hound, index: 0, position: {x: 70, y: -60}, exp: 2/750}
+  - {name: hound, index: 1, position: {x: 150, y: -70}, exp: 372/750}
+  - {name: hound, index: 2, position: {x: 230, y: -70}, exp: 407/750}
+  - {name: sledgehammer, index: 3, position: {x: 110, y: -45}, exp: 113/1300, rotated: true}
+  - {name: sledgehammer, index: 4, position: {x: 195, y: -40}, exp: 136/1300}
+  - {name: crawler, index: 5, position: {x: 150, y: -35}, exp: 34/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: 160, y: -175}, exp: 30/450, rotated: true}
+  - {name: marksman, index: 7, position: {x: 70, y: -80}, level: 3, source: delivered}
+  - {name: phantom_ray, index: 8, position: {x: 235, y: -90}, source: joined}
+  - {name: crawler, index: 9, position: {x: -140, y: -285}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+outcome:
+  blue:
+    core_damage: 965
+    units:
+    - {index: 0, exp: 219}
+    - {index: 1, exp: 750}
+    - {index: 2, exp: 203}
+    - {index: 3, exp: 495}
+    - {index: 4, exp: 574}
+    - {index: 5, exp: 45}
+    - {index: 6, exp: 207}
+    - {index: 7, exp: 27}
+    - {index: 8, exp: 84}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 41}
+    - {index: 1, exp: 562}
+    - {index: 2, exp: 695}
+    - {index: 3, exp: 426}
+    - {index: 4, exp: 275}
+    - {index: 5, exp: 58}
+    - {index: 6, exp: 287}
+    - {index: 7, exp: 721}
+    - {index: 8, exp: 366}
+    - {index: 9, exp: 288}
+ticks: 584
+hash: 29:f97c283334ba9831cf3e870803c15e599dc8c805dff56c05ba9fb660644e6234

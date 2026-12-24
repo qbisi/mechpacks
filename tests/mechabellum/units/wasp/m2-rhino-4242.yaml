@@ -1,0 +1,25 @@
+# M2: a single large ground target, which cannot hit back.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -180}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 66}
+    - {index: 1, exp: 66}
+    - {index: 2, exp: 266}
+  red: {core_damage: 612}
+ticks: 244
+hash: 29:88f0b9357084ec10feec5aeac83db02665d9b300ed5aaee1fc338e3ac2a60bbb

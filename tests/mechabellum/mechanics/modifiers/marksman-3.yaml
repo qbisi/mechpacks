@@ -1,0 +1,27 @@
+# What does a unit's level do to its numbers?
+#
+# The pinned `../marksman/vs-arclight.yaml` fight with
+# blue's Marksman at level 3 and nothing else changed. A tripled shot, 6987
+# against the Arclight's 4813 of life, ends the fight on the first hit. Level
+# 3 is what separates a rating that is the level from one that doubles each
+# level: 3 times, or 4.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, level: 3, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 100}
+ticks: 18
+hash: 29:2df34c7578f3ff57a1ff072331d1a24072430b787838896541abf9e392e3f90a

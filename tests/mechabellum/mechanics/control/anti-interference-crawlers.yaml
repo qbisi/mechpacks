@@ -1,0 +1,27 @@
+# The Anti-Interference Module on red's Crawlers, against the Hacker of
+# `../hacker/m3-crawler-4242.yaml`. The beam turns none of them and
+# strikes each instead: 179 a hit after three warmup hits that deal nothing,
+# and the 71 a Crawler has left on the second.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: hacker, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, equipments: [anti_interference_module], source: joined}
+outcome:
+  blue:
+    core_damage: 80
+    units:
+    - {index: 0, exp: 32}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 241
+hash: 29:d86ea007a90c120a92f57a639f7cb30782c20701da2f20020c6f63b3835bffe9

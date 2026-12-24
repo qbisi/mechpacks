@@ -1,0 +1,29 @@
+# Loose Formation on blue's Crawlers, which walk on a Rhino under red's
+# Electromagnetic Impact. The impact switches their technologies off for
+# the rest of the fight: each agent keeps its own inner radius of 1.5 from
+# the others and stops switching. Kept at 3.4 and switching on, the
+# simulator parts from the game on tick 64.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    crawler: [loose_formation]
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -65}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -5, y: 95}]}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+ticks: 261
+hash: 29:6eba5fce9b1c1aac239ff69b18f3f183335555c6980e621506781e5f792db81f

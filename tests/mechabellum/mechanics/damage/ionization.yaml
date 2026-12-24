@@ -1,0 +1,36 @@
+# Ionization: each hit of a Raiden takes half the life its target has left
+# besides, and records nothing for it.
+#
+# At t125 the Raiden's shot leaves the Fortress at 42430, and Ionization takes
+# 21215 more; its second slot's shot empties a Fang's 117 shield, and
+# Ionization takes 58 of its 117 life. Neither is a damage event, and neither
+# counts in the statistics.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    raiden: [ionization]
+  units:
+  - {name: raiden, index: 0, position: {x: 0, y: -170}, source: joined}
+red:
+  techs:
+    fang: [portable_shield]
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -50}, source: joined}
+  - {name: fang, index: 1, position: {x: 45, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 90
+    units:
+    - {index: 0, exp: 836}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 600}
+ticks: 728
+hash: 29:2bd835d13d91ec924abf034dfd913e97ec92feb4fe796c007219eea28049f66a

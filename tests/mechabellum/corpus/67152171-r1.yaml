@@ -1,0 +1,57 @@
+# Replay 2324_20260925--67152171, round 1, map 1011. Two of blue's units stand 6
+# raw units apart in world z and act in x order. A turret's skill keeps its
+# rotation window with the weapon at exactly 0: at tick 366 blue's Anti-Armor
+# Turret's skill passes over unit 57, 22.4 degrees off, for unit 80.
+
+kind: fight
+source: game
+map_id: 1011
+seed: 584983421
+round: 1
+blue:
+  officers: [missile_specialist]
+  units:
+  - {name: void_eye, index: 0, position: {x: 70, y: -180}, source: joined}
+  - {name: void_eye, index: 1, position: {x: 110, y: -180}, source: joined}
+  - {name: void_eye, index: 2, position: {x: 170, y: -180}, source: joined}
+  - {name: mustang, index: 3, position: {x: 140, y: -285}, rotated: true, source: joined}
+  - {name: mustang, index: 4, position: {x: -140, y: -285}, rotated: true, source: joined}
+  - {name: mustang, index: 5, position: {x: 255, y: -300}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: 140, y: -100}}
+red:
+  officers: [basic_equipment_specialist]
+  units:
+  - {name: crawler, index: 0, position: {x: -140, y: -265}, rotated: true, source: joined}
+  - {name: crawler, index: 1, position: {x: 140, y: -265}, rotated: true, source: joined}
+  - {name: crawler, index: 2, position: {x: 0, y: -265}, rotated: true, source: joined}
+  - {name: steel_ball, index: 3, position: {x: -185, y: -280}, source: joined}
+  - {name: steel_ball, index: 4, position: {x: 185, y: -280}, source: joined}
+  - {name: vortex, index: 5, position: {x: -140, y: -140}, source: joined}
+  - {name: vortex, index: 6, position: {x: 140, y: -140}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: 140, y: -100}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 245}
+    - {index: 1, exp: 247}
+    - {index: 2, exp: 363}
+    - {index: 3, exp: 425}
+    - {index: 4, exp: 176}
+    - {index: 5, exp: 579}
+  red:
+    core_damage: 404
+    units:
+    - {index: 0, exp: 39}
+    - {index: 1, exp: 109}
+    - {index: 2, exp: 63}
+    - {index: 3, exp: 272}
+    - {index: 4, exp: 600}
+    - {index: 5, exp: 34}
+    - {index: 6, exp: 271}
+ticks: 1388
+hash: 29:5705ce80c4b533534ca08744e9243215cf6f1f1ff812af64f4bd3a4229e0f55a

@@ -1,0 +1,41 @@
+# Photon Emission over blue's Marksmen and Rhino, and red's Electromagnetic
+# Impact on the same ground.
+#
+# The photon skill has no fall: it lands on tick 14 and writes buff 40000 on
+# blue's three units, 20 seconds of 0.3 less damage taken and of
+# invincibility. Red's Electromagnetic Impact lands on tick 57 among them and
+# writes nothing, as its buff is a debuff and they are invincible.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -120}, source: joined}
+  - {name: marksman, index: 1, position: {x: 20, y: -120}, source: joined}
+  - {name: rhino, index: 2, position: {x: 5, y: -95}, source: joined}
+  battle_skills:
+  - {name: photon_emission, positions: [{x: 0, y: -110}]}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: -30, y: -100}, source: joined}
+  - {name: arclight, index: 1, position: {x: 30, y: -100}, source: joined}
+  - {name: fortress, index: 2, position: {x: 0, y: -140}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: 0, y: 110}]}
+outcome:
+  blue:
+    core_damage: 350
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 50}
+    - {index: 2, exp: 150}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 100}
+    - {index: 2, exp: 700}
+ticks: 451
+hash: 29:b3f3560836e5d3371c737b333dcf0e173a0eca327fa44120e5f5fe4fb2f71da4

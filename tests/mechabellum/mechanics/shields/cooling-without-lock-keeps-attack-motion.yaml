@@ -1,0 +1,71 @@
+# Phantom Ray 4 cools without a lock from 424 through 439 under a legal
+# Mobile Beacon. Its cached shield remains in range, so motion stays
+# attacking despite the cleared lock. It enters moving when cooling ends
+# at 440. Control: lock-switch-keeps-shield-attack.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1718872391
+round: 2
+blue:
+  officers: [advanced_targeting_system, speed_specialist]
+  techs:
+    phantom_ray: [range_enhancement]
+  blueprints: [attack_enhancement]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: phantom_ray, index: 0, position: {x: 255, y: -30}, level: 5, exp: 2605/5732, equipments: [dominion_core]}
+  - {name: vortex, index: 1, position: {x: -190, y: -260}, level: 2, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: 265, y: -5}, {x: 136, y: 148}, {x: 77, y: -43}]}
+red:
+  officers: [advanced_shield_device, advanced_defensive_tactics, speed_specialist, improved_scorpion]
+  techs:
+    scorpion: [acid_attack]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [enhanced_range]
+  tower_strengthen_levels: [3, 3]
+  units:
+  - {name: scorpion, index: 0, position: {x: -65, y: -25}, level: 8, exp: 5045/10091, equipments: [basic_heavy_armor]}
+  - {name: fire_badger, index: 1, position: {x: 5, y: -280}, level: 4, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: -55, y: -105}}
+  battle_skills:
+  - {name: photon_emission, positions: [{x: -225, y: 290}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 5732}
+    - {index: 1, exp: 938}
+  red:
+    core_damage: 201
+    units:
+    - {index: 0, exp: 5245}
+    - {index: 1, exp: 700}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+asserts:
+- sql: |
+    SELECT u.tick, u.motion_state, s.enabled__state, s.enabled__lock_target__id
+    FROM units u
+    JOIN units__skills s ON u.tick = s.tick AND u.unit_id = s.unit_id
+    WHERE
+      u.unit_id = 4
+      AND s.skill_slot = 0
+      AND u.tick IN (423, 424, 439, 440, 441)
+    ORDER BY
+      u.tick;
+  rows:
+  - [423, attacking, attack, 8]
+  - [424, attacking, cooling, null]
+  - [439, attacking, cooling, null]
+  - [440, moving, idle, null]
+  - [441, attacking, idle, 6]
+ticks: 1060
+hash: 29:9451d6c20893bd31bca5685366ec2a1e7003113842854e4c11fc2670fce90e42

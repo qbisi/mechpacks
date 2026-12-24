@@ -1,0 +1,24 @@
+# M3: a swarm of ground targets: retargeting, splash, being surrounded.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: void_eye, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 64
+    units:
+    - {index: 0, exp: 64}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 198}
+ticks: 267
+hash: 29:ca24eb51a31eaeb705d5326f1944ecf76e903c5b88267776cda1957c9f08ade4

@@ -1,0 +1,36 @@
+# Scorching Charge switched on again.
+#
+# Blue's Electromagnetic Impact lands on red's Fire Badgers on tick 57 while
+# the Wasps fight the Rhinos ahead, and runs out on tick 556. Once the Wasps
+# bring them below half, the Badgers charge as before, on ticks 964, 989 and
+# 1158, and each death explodes and leaves a fire.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -60}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -5, y: 135}]}
+red:
+  techs:
+    fire_badger: [scorching_charge]
+  units:
+  - {name: fire_badger, index: 0, position: {x: 5, y: -130}, source: joined}
+  - {name: rhino, index: 1, position: {x: 5, y: -55}, source: joined}
+  - {name: rhino, index: 2, position: {x: -45, y: -55}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 900}
+  red:
+    core_damage: 204
+    units:
+    - {index: 1, exp: 200}
+    - {index: 2, exp: 200}
+ticks: 1637
+hash: 29:101bd50f7d7ca9be88aa1a889d172b2ed52574c62529df59d15e42353449b91f

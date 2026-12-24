@@ -1,0 +1,24 @@
+# A Mustang formation against another: approach, targeting, blows and death in
+# a mirror. Map 1021, seed 1787823221.
+kind: fight
+source: game
+map_id: 1021
+seed: 1787823221
+round: 1
+blue:
+  units:
+  - {name: mustang, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: mustang, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 51
+    units:
+    - {index: 0, exp: 306}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 374}
+ticks: 254
+hash: 29:e7034c134e6e4344bd2ef0c129fb16afae128cb1c972cb4398871a43a52b5aaa

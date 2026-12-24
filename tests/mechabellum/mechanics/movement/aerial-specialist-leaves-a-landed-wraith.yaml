@@ -1,0 +1,34 @@
+# Aerial Specialist rates units that fly, `UnitEffectTargetType.Air`; the
+# units its row lists are the flying types and are not read. A Wraith with
+# Land Cruiser lands as the fight starts, and
+# `FightEffectMananger.RefreshOtherEffect` takes the officer's data away as
+# the technology's state is added: it starts at its bare 14115, not
+# 14115 × 1.13. A fight drawn by hand, recorded with the game.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1
+round: 1
+blue:
+  officers: [aerial_specialist]
+  techs:
+    wraith: [land_cruiser]
+  units:
+  - {name: wraith, index: 0, position: {x: 5, y: -105}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 250}
+asserts:
+- sql: |
+    SELECT life__maximum, domain FROM units WHERE tick = 1 AND unit_id = 1;
+  rows:
+  - [14115, ground]
+ticks: 192
+hash: 29:6314952034bb5fe68e56956e213559d6ce9fc8e1a18738c8056a3893fd322913

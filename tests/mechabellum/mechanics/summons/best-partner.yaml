@@ -1,0 +1,33 @@
+# Best Partner on blue's Vulcan: a technology's production line
+# (`SupportUnitTech`), which `SupportUnitEffectProvider` runs as it runs a
+# production item's. It makes one Marksman at the Vulcan's level
+# (`DynamicMechLevel.Parent`), 25 metres right and 30 behind it, once.
+#
+# The line has one position and may keep 100 alive, so the make is first
+# scattered by a draw of up to a metre each way, x then z, from blue's
+# stream: it stands at (25.56, -180.15) where the offset alone puts it at
+# (25.01, -180.08). It appears at t1 and joins a second on.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    vulcan: [best_partner]
+  units:
+  - {name: vulcan, index: 0, position: {x: 0, y: -150}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -100}, source: joined}
+outcome:
+  blue: {core_damage: 0}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 650}
+ticks: 418
+hash: 29:90a3d8012e83de039f92e243095f61b5df4289d8fab527b025512bc5ba2d6f2e

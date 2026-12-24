@@ -1,5 +1,7 @@
 .DS_Store
 dist/
+work/
+_mechcore/
 *.mpack
 SHA256SUMS
 __pycache__/

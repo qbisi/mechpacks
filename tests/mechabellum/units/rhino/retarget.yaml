@@ -1,0 +1,37 @@
+# One Rhino against two Arclights. Its assert: having killed the first, the
+# Rhino waits idle through tick 232, moves from 233, and is attacking the
+# second by 308. Map 1021, seed 1787720956.
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720956
+round: 1
+blue:
+  units:
+  - {name: rhino, index: 0, position: {x: -285, y: -105}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 290, y: -100}, source: joined}
+  - {name: arclight, index: 1, position: {x: 190, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 200}
+asserts:
+- sql: |
+    SELECT tick, motion_state
+    FROM units
+    WHERE
+      unit_id = 1
+      AND tick IN (222, 232, 233, 308)
+    ORDER BY
+      tick;
+  rows:
+  - [222, idle]
+  - [232, idle]
+  - [233, moving]
+  - [308, attacking]
+ticks: 336
+hash: 29:f478190d26e4a734d979cae9cabc0d3db1dd0442a358751e3789d7a4761f48e8

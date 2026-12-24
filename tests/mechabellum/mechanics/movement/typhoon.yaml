@@ -1,0 +1,29 @@
+# Field Entrenchment on two Typhoons, one Arclight close by and one far off.
+#
+# Both dug in from the first tick: 16199 life, the 9529 with 70% more, and a
+# 120-metre range. The near Arclight falls on t113, and the trenches go 141
+# updates later (t254), back to 9529 at whole life; the motions stand
+# stopped until t260.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    typhoon: [field_entrenchment]
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -40}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -20}, source: joined}
+  - {name: arclight, index: 1, position: {x: 280, y: -300}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red: {core_damage: 250}
+ticks: 791
+hash: 29:eca42b39b48f4470fd0ab5c722d1882d8002b02552c05b61bca80ac6f2ee341a

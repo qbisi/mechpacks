@@ -1,0 +1,26 @@
+# M5: the formation rotated, its target off to one side: attack angle and
+# turning. The target stands nearer than either enemy tower.
+# An air unit's target is a Marksman, which shoots back, as in M4.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: wasp, index: 0, position: {x: -60, y: -55}, rotated: true, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -40, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 153
+    units:
+    - {index: 0, exp: 102}
+ticks: 187
+hash: 29:9a8730d2eaee06283e141b73927f5c11b1d540deef7f10f63c6c3b955f41cbff

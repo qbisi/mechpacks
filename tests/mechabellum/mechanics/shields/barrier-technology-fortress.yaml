@@ -1,0 +1,38 @@
+# Barrier, the technology, on blue's level-2 Fortress: a shield of 60
+# metres and 80000 energy, the level's entry of the technology's lists
+# (`TechnologyData.GetLevelValue`), that it carries as an item's Barrier
+# would. The Wasps' shots from outside it take its energy until tick 315
+# empties it, and an emptied shield with an owner is deactivated.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    fortress: [barrier]
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, level: 2, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: 5, y: -180}, source: joined}
+  - {name: wasp, index: 3, position: {x: -55, y: -100}, source: joined}
+  - {name: wasp, index: 4, position: {x: 65, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 1020
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 240}
+    - {index: 1, exp: 900}
+    - {index: 2, exp: 240}
+    - {index: 3, exp: 240}
+    - {index: 4, exp: 240}
+ticks: 820
+hash: 29:b6a46e7f0e36839efe84edf1cf9785c6e38c1f686a829d73aad020f8feccace4

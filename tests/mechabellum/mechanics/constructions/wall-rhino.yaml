@@ -1,0 +1,28 @@
+# A Rhino charging a Marksman who stands behind the middle block. The Rhino
+# attacks in melee, so this is how a direct attack takes a wall.
+#
+# The Rhino takes the block in its line one hit at a time, stays on each
+# until its swing is over, reads idle for a tick, and takes the next thing in
+# its way.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -140, y: -100}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 145, y: -25}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 224}
+ticks: 189
+hash: 29:780212daed301bd1cc9334d26b55d46cc1a362906f6755ffc05ae51e138934df

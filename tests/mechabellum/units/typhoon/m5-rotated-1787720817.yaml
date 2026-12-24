@@ -1,0 +1,22 @@
+# M5: the formation rotated, its target off to one side: attack angle and
+# turning. The target stands nearer than either enemy tower.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: typhoon, index: 0, position: {x: -60, y: -60}, rotated: true, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -35, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+ticks: 285
+hash: 29:235ae243c18b3692fd3a7192bc6aaaf067b6fe96d030e402d26cd63fcb999466

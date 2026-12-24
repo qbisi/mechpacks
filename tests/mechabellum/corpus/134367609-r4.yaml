@@ -1,0 +1,86 @@
+# Replay 2328_20261007--134367609, round 4, map 1031. Red's Fire Badger 170,
+# charging through blue's Hound 161, stands on the Hound's own position at
+# tick 300: the Hound reads it at angle 0 (`FightUtility.CalculateAngle`),
+# keeps its lock and its facing (`FightTransform.RotateTo` of a zero
+# direction), and fires on rather than going idle.
+kind: fight
+source: game
+map_id: 1031
+seed: 1447788915
+round: 4
+blue:
+  officers: [supply_specialist]
+  techs:
+    hound: [incendiary_bomb]
+  units:
+  - {name: hound, index: 0, position: {x: 0, y: -190}, exp: 132/750}
+  - {name: hound, index: 1, position: {x: -120, y: -190}, exp: 295/750}
+  - {name: hound, index: 2, position: {x: 120, y: -190}, exp: 750/750}
+  - {name: steel_ball, index: 3, position: {x: 235, y: -300}, exp: 749/1000}
+  - {name: crawler, index: 5, position: {x: 270, y: -285}, exp: 187/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: 120, y: -225}, exp: 115/450, rotated: true}
+  - {name: wasp, index: 7, position: {x: -290, y: -285}, exp: 900/900, rotated: true}
+  - {name: mustang, index: 8, position: {x: 185, y: -300}, exp: 675/1200}
+  - {name: crawler, index: 9, position: {x: -270, y: -285}, exp: 63/450, rotated: true}
+  - {name: crawler, index: 10, position: {x: 0, y: -225}, exp: 47/450, rotated: true}
+  - {name: hound, index: 11, position: {x: -240, y: -190}, exp: 3/750}
+  - {name: hound, index: 12, position: {x: 240, y: -190}, exp: 251/750}
+  - {name: war_factory, index: 13, position: {x: -95, y: -145}, source: joined}
+  - {name: fang, index: 14, position: {x: -160, y: -235}, rotated: true, source: joined}
+  battle_skills:
+  - {name: shield_airdrop, positions: [{x: 88, y: -134}]}
+red:
+  officers: [aerial_specialist, efficient_light_manufacturing, improved_scorpion]
+  techs:
+    arclight: [range_enhancement]
+    fire_badger: [scorching_charge]
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -150}, exp: 373/750}
+  - {name: arclight, index: 1, position: {x: 140, y: -150}, level: 2, exp: 84/1690}
+  - {name: arclight, index: 2, position: {x: -70, y: -150}, level: 2}
+  - {name: sabertooth, index: 4, position: {x: -35, y: -145}, exp: 824/1300}
+  - {name: crawler, index: 5, position: {x: -140, y: -205}, exp: 154/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: 140, y: -205}, exp: 323/450, rotated: true}
+  - {name: fire_badger, index: 7, position: {x: 145, y: -40}, exp: 886/1400}
+  - {name: mustang, index: 8, position: {x: -55, y: -280}, exp: 1166/1200}
+  - {name: mustang, index: 9, position: {x: -125, y: -280}, exp: 814/1200}
+  - {name: fire_badger, index: 10, position: {x: -135, y: -40}, exp: 278/1400}
+  - {name: fang, index: 11, position: {x: 180, y: -205}, exp: 424/600, rotated: true}
+  - {name: scorpion, index: 12, position: {x: -105, y: -145}, source: joined}
+  - {name: arclight, index: 13, position: {x: -140, y: -150}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 231}
+    - {index: 1, exp: 438}
+    - {index: 3, exp: 766}
+    - {index: 5, exp: 201}
+    - {index: 6, exp: 143}
+    - {index: 8, exp: 791}
+    - {index: 9, exp: 265}
+    - {index: 10, exp: 80}
+    - {index: 11, exp: 624}
+    - {index: 12, exp: 277}
+    - {index: 13, exp: 3004}
+    - {index: 14, exp: 52}
+    shields:
+    - {source: battle_skill, ordinal: 0, retained: false}
+  red:
+    core_damage: 811
+    units:
+    - {index: 0, exp: 736}
+    - {index: 1, exp: 145}
+    - {index: 2, exp: 134}
+    - {index: 4, exp: 872}
+    - {index: 5, exp: 228}
+    - {index: 8, exp: 1200}
+    - {index: 9, exp: 1200}
+    - {index: 10, exp: 936}
+    - {index: 11, exp: 600}
+    - {index: 12, exp: 171}
+    - {index: 13, exp: 191}
+ticks: 1187
+hash: 29:ed3036062ceee3ce42d4942fc3334193fabba464c9b1e1e5e41b7ae5b39f87c8

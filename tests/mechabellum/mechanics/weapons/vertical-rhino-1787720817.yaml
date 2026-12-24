@@ -1,0 +1,24 @@
+# The Abyss with Vertical Sweep against a Rhino: the strip lies along the
+# line to the target and runs one way every attack.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  techs:
+    abyss: [vertical_sweep]
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -105}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -105}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 500}
+ticks: 170
+hash: 29:963500b6546ccd50da38d3a138ffc02a7e47a0cc8a7dcb9c2ae2ccfd42d8d80b

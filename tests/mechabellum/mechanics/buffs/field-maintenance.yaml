@@ -1,0 +1,26 @@
+# Field Maintenance on blue's Rhino, in the mirror of
+# `../rhino/m1-mirror-4242.yaml`, which red wins. First hurt on
+# tick 120, the Rhino repairs from tick 140, twenty ticks on, every second
+# tick after, by 86, the whole part of 0.0045 of its 19297, and wins.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    rhino: [field_maintenance]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 200}
+ticks: 212
+hash: 29:ed909483a62c1911180fb20a378944ca6b7f24e31a15cae60419748b4acab954

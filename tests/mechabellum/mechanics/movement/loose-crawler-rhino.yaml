@@ -1,0 +1,27 @@
+# Loose Formation on blue's Crawlers, which walk on a Rhino. Each Crawler's
+# agent keeps 3.4 from the others of its side and type while the Rhino is
+# more than 25 off, edge to edge, and its own inner radius of 1.5 once it is
+# within. With their own radii throughout the simulator parts from the game
+# on tick 12; with 3.4 throughout, on tick 108.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    crawler: [loose_formation]
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+ticks: 206
+hash: 29:31c08c429e8a8ecea52f6d6b009a40df0651e13dcc6e8fba00b2a9fb1ae17a4f

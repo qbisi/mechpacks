@@ -1,0 +1,25 @@
+# Nano Repair Kit on blue's Marksman, against the Arclight of
+# `../marksman/vs-arclight.yaml`. First hurt on tick 9,
+# the Marksman repairs from tick 29, twenty ticks on, and every second tick
+# after while it is hurt, each time by 7, the whole part of 0.0045 of its
+# 1622. It holds out to tick 112 where it fell on tick 91, and still loses.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, equipments: [nano_repair_kit], source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue: {core_damage: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 112
+hash: 29:1a6b289a49fe70f55f9afcbafae24908de0f503372396a49649b2c35adbbb677

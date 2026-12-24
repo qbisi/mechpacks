@@ -1,0 +1,33 @@
+# Dominion Core on two blue Marksmen, a Fortress behind them, against three
+# Arclights. The first Marksman dies on tick 55 and nothing else does: the
+# other core still stands. When it dies, on tick 301, the Fortress dies after
+# it, in the collapse, and red wins.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -50}, equipments: [dominion_core], source: joined}
+  - {name: marksman, index: 1, position: {x: 20, y: -150}, equipments: [dominion_core], source: joined}
+  - {name: fortress, index: 2, position: {x: 0, y: -250}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+  - {name: arclight, index: 1, position: {x: 30, y: -50}, source: joined}
+  - {name: arclight, index: 2, position: {x: -30, y: -50}, source: joined}
+outcome:
+  blue:
+    core_damage: 100
+    units:
+    - {index: 1, exp: 400}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 33}
+    - {index: 1, exp: 233}
+    - {index: 2, exp: 133}
+ticks: 301
+hash: 29:97afb89d6f4bebbc3b4bdbd4122bbbfa81168bf142dd4677f1727c78401a5ec5

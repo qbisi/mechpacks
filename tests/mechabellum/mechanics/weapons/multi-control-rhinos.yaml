@@ -1,0 +1,35 @@
+# Multi Control against three Rhinos.
+#
+# A Hacker with Multi Control: its main beam reaches 85 metres, the
+# technology's -25, and the row's four beams 95, ten beyond it. The four are
+# a group of their own whose skills each have the main skill for parent
+# (`FightSkillFactory.PrepareGroupedSkill`); they may share a target, so four
+# hold one Rhino and one another. Every beam, the main one's among them,
+# turns by 102 a hit, 0.17 of the Hacker's 600 (`DamageReduceRateBase`), and
+# by 1 a warm-up hit. Each beam winds up its own blow, 0.2 seconds, as the
+# main beam does. The Rhinos kill the Hacker before any turns.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    hacker: [multi_control]
+  units:
+  - {name: hacker, index: 0, position: {x: 5, y: -205}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -35, y: -155}, source: joined}
+  - {name: rhino, index: 1, position: {x: 5, y: -155}, source: joined}
+  - {name: rhino, index: 2, position: {x: 45, y: -155}, source: joined}
+outcome:
+  blue: {core_damage: 600}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 100}
+    - {index: 1, exp: 300}
+ticks: 330
+hash: 29:a7676d2fe755d2955741bca4c011d607c3ecf6f1862816641f4670285e778099

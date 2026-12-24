@@ -1,0 +1,37 @@
+# Combat Evolvement switched off.
+#
+# Red's Rhino carries Combat Evolvement and stands at two stacks, 9% more
+# damage and 5% more life, when blue's Electromagnetic Impact lands on it on
+# tick 57. Its damage rate goes as the buff is written; its life rate stays
+# until its next second, tick 60, which takes it out and refreshes the hurt
+# Rhino's life twice, 18847 of 20261 becoming 17949 of 19297. It stacks no
+# more until the Wasps kill it on tick 359. The other Rhino, out of reach,
+# stacks on.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -60}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -5, y: 55}]}
+red:
+  techs:
+    rhino: [combat_evolvement]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: rhino, index: 1, position: {x: -85, y: -135}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 900}
+  red:
+    core_damage: 204
+    units:
+    - {index: 1, exp: 400}
+ticks: 1362
+hash: 29:12c723831aa833000279c296298f2efaf81141753ef60f6dbb97c64f4688eaf2

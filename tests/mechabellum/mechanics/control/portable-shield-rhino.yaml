@@ -1,0 +1,25 @@
+# A Portable Shield on red's Rhino, against the Hacker of
+# `../hacker/m2-rhino-4242.yaml`. The beam turns and strikes
+# nothing, so the shield takes nothing: the Rhino reads its whole shield and
+# life all fight while its progress grows by 600 a hit, to 10803 before the
+# Rhino wins.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: hacker, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, equipments: [portable_shield], source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 203
+hash: 29:f5ad61213cc27b981f80095ad2a991130d1aeee00993777a90c993305112bd40

@@ -1,0 +1,26 @@
+# A sweep across Wasps and Crawlers side by side: it strikes only the domain
+# of what it aimed at.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -105}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: -35, y: -100}, source: joined}
+  - {name: crawler, index: 1, position: {x: 35, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 500
+    units:
+    - {index: 1, exp: 200}
+ticks: 869
+hash: 29:6d1ad7be30f6389de30fd591bc8953b4587fb563580b186ec7a6db1ad128c532

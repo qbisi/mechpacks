@@ -1,0 +1,35 @@
+# An extra gun taking the motion while the main gun holds no lock.
+#
+# A Sabertooth with Secondary Armament against two Marksmen and a Rhino. The
+# main gun fells a Marksman, finds nothing it may fire at on the next update
+# and holds no lock; the second extra gun searches after it on that update,
+# takes the Rhino, beyond its reach, and the motion with it, and the motion,
+# asking that gun, moves. The main gun takes the motion back on its next
+# search. Its control, without the extra guns, reads idle on that update.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sabertooth: [secondary_armament]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 5, y: -45}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -50, y: -40}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -40}, source: joined}
+  - {name: rhino, index: 2, position: {x: 5, y: -75}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 0
+    units:
+    - {index: 2, exp: 400}
+ticks: 188
+hash: 29:5ce69f5e78d8d5eae493718136e0a8f60efa9d584f818705f1122849b98063a4

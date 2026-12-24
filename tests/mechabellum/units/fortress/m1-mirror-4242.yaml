@@ -1,0 +1,21 @@
+# M1: the mirror. One formation each, 200 m apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+  red: {core_damage: 0}
+ticks: 369
+hash: 29:11bf97126732fede9db915b9c967711beadc8cbefe0d4010a8f762d363140a56

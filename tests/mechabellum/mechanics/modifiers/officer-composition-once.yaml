@@ -1,0 +1,25 @@
+# Blue has one copy of Advanced Offensive Tactics. The catalog entry
+# `officers.advanced_offensive_tactics.effect` gives every unit a
+# `damage_rate` of +0.3. Everything else is `officer-composition-none.yaml`,
+# so the Rhino's remaining life shows one enhancement, 2329 x 1.3.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [advanced_offensive_tactics]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 120
+hash: 29:9a36a8b823807082a932d4d8991d3a94e4d52767a628189d1207294fea83645b

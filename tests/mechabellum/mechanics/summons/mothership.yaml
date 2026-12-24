@@ -1,0 +1,29 @@
+# Mothership on blue's Overlord: as `fang-production.yaml`, with five Wasps a
+# batch within the Overlord's radius.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    overlord: [mothership]
+  units:
+  - {name: overlord, index: 0, position: {x: 5, y: -145}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 400
+    units:
+    - {index: 0, exp: 25}
+    - {index: 1, exp: 144}
+ticks: 402
+hash: 29:33b9a51fe5fe9e8fd982c2f3478f0f61d904fed58e74e0d121a6df1ecc7b0871

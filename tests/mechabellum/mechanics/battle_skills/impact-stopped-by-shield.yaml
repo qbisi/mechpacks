@@ -1,0 +1,38 @@
+# An Electromagnetic Impact stopped by a shield.
+#
+# Blue drops an Electromagnetic Impact onto the centre of red's shield. On
+# tick 54, three ticks before it would land, its fall comes inside the shield
+# and it performs there: the shield takes 20000 of its 40000, the skill's
+# `energyShieldDamage`, and the Marksman and the Rhino the shield holds take
+# no buff. Red's other Marksman stands beyond the skill's 60 metres.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: 60, y: -150}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -1, y: 81}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -80}, source: joined}
+  - {name: rhino, index: 1, position: {x: 5, y: -135}, source: joined}
+  - {name: marksman, index: 2, position: {x: 60, y: -150}, source: joined}
+  contraptions:
+  - {name: shield, index: 3, position: {x: 1, y: -81}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+  red:
+    core_damage: 350
+    units:
+    - {index: 2, exp: 200}
+    shields:
+    - {source: contraption, index: 3, retained: false}
+ticks: 758
+hash: 29:6734271b343fb93de1f4e78a3fc53b4941080ff2589265ed26c53c34988a6a35

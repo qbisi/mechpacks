@@ -1,0 +1,25 @@
+# M4: a ground unit against air units: what it targets, and what it does
+# when it can target nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 153
+    units:
+    - {index: 0, exp: 102}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 187
+hash: 29:0fec27ae6d3bc2c55a41d23625ce00e52b9981bc626ec788b83276f1ab604077

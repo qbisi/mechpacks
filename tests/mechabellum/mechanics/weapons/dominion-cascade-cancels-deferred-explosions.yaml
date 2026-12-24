@@ -1,0 +1,70 @@
+# Dominion Core Fire Badger 5 dies in combat on tick 259. Its remaining
+# allies 1 through 4 die from Dominion Core during the OnDead loop, after
+# the explosion controller ran. The other Fire Badgers' explosion skills
+# unregister in that same death loop, leaving only terrain 33 from the
+# original death and no new fires on tick 260.
+# Control: scorching-charge-survivor.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1362174185
+round: 3
+blue:
+  officers: [advanced_offensive_tactics, advanced_offensive_tactics, fire_badger_specialist]
+  techs:
+    fire_badger: [napalm, field_maintenance, range_enhancement, scorching_fire, scorching_charge, ignite, counter_fire]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: fire_badger, index: 0, position: {x: 200, y: -175}, level: 6, exp: 4059/8118, rotated: true, equipments: [dominion_core]}
+  - {name: fire_badger, index: 1, position: {x: 205, y: -230}, source: delivered}
+  - {name: vulcan, index: 2, position: {x: -100, y: -200}, level: 5, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: 140, y: -100}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: -180, y: -230}}
+  battle_skills:
+  - {name: heavy_missile_strike, positions: [{x: -210, y: 185}]}
+red:
+  officers: [advanced_missile_device, advanced_defensive_tactics, sabertooth_specialist, extended_range_fortress]
+  techs:
+    fortress: [doubleshot, barrier, anti_air_barrage, fang_production, armor_enhancement, range_enhancement, launcher_overload, solid_shot, elite_marksman, rocket_punch]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: fortress, index: 0, position: {x: -10, y: -220}, level: 6, exp: 4639/9278, rotated: true, equipments: [laser_sights]}
+  - {name: sabertooth, index: 1, position: {x: -155, y: -75}, source: delivered}
+  - {name: sandworm, index: 2, position: {x: 120, y: -230}, level: 7, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 115, y: -225}}
+  battle_skills:
+  - {name: wasp_swarm, positions: [{x: 105, y: -25}]}
+outcome:
+  blue:
+    core_damage: 756
+    units:
+    - {index: 0, exp: 4459}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 9061}
+    - {index: 1, exp: 120}
+asserts:
+- sql: |-
+    SELECT e.tick, e.type, e.object__id, e.source__kind, e.source__id, d.reason
+    FROM events e LEFT JOIN ev_unit_died d USING (tick, ordinal)
+    WHERE e.tick BETWEEN 259 AND 260 AND e.type IN ('unit_died', 'terrain_created')
+    ORDER BY e.tick, e.ordinal
+  rows:
+  - [259, unit_died, 5, unit, 9, combat]
+  - [259, unit_died, 1, unit, 5, dominion_core]
+  - [259, unit_died, 2, unit, 5, dominion_core]
+  - [259, unit_died, 3, unit, 5, dominion_core]
+  - [259, unit_died, 4, unit, 5, dominion_core]
+  - [259, terrain_created, 33, unit, 5, null]
+ticks: 263
+hash: 29:2016f2ced5f9eafcf72a5442d7b18f107c7d6f3b3f153987eb29bc2df41b404a

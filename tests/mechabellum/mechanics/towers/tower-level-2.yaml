@@ -1,0 +1,26 @@
+# Losing a tower of strengthen level 2: the tower has 59400 life, and its
+# loss writes buff 3 for 100 ticks.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  tower_strengthen_levels: [2, 2]
+  units:
+  - {name: fang, index: 0, position: {x: 145, y: -300}, source: joined}
+red:
+  units:
+  - {name: steel_ball, index: 0, position: {x: 145, y: -20}, source: joined}
+outcome:
+  blue:
+    core_damage: 150
+    units:
+    - {index: 0, exp: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 416}
+ticks: 928
+hash: 29:33e0807b1369ff46557cbe26fa10f1666933d5026b75645afa6eef96210ed442

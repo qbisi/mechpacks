@@ -1,0 +1,30 @@
+# The Arclight of `arrives.yaml` with Range Enhancement and Charged Shot
+# researched: its technologies correct it from the first tick.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  techs:
+    arclight: [range_enhancement, charged_shot]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: arclight, index: 1, position: {x: -310, y: 20}, travelling: true, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: marksman, index: 1, position: {x: -60, y: -150}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 400}
+  red:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 200}
+ticks: 1041
+hash: 29:7fd1059802fe461dcd7520e7866e9d53450b6422698e062bbea028f0812f8b03

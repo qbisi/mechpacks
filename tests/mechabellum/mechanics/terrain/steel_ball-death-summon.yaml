@@ -1,0 +1,30 @@
+# Acidic Explosion on the Crawlers blue's Steel Ball summons as it dies
+# (Mechanical Division): each that dies leaves its acid.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    steel_ball: [mechanical_division]
+    crawler: [acidic_explosion]
+  units:
+  - {name: steel_ball, index: 0, position: {x: 5, y: -140}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 104
+    units:
+    - {index: 0, exp: 140}
+    - {index: 1, exp: 108}
+ticks: 361
+hash: 29:7d7bbf2350fa41ea330b6d7b17457f73973aa76cd6f0ead4105fef6a402a7b39

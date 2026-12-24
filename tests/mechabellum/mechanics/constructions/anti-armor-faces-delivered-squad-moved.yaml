@@ -1,0 +1,33 @@
+# Is the delivered squad scored where it stands?
+#
+# `anti-armor-faces-delivered-squad.yaml` with the Sabertooth moved to
+# (105, -155), the other side of the board. Red's turret scores it with the
+# same 149.03 metres and 54.44 degrees, and again starts the fight facing
+# 234.44: the score is the origin's, wherever the squad is moved.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 3
+blue:
+  officers: [sabertooth_specialist]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -280}, exp: 10/650}
+  - {name: sabertooth, index: 1, position: {x: 105, y: -155}, source: delivered}
+  constructions:
+  - {name: anti_armor_turret, index: 0, position: {x: -140, y: -100}}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -280}, exp: 10/650}
+  constructions:
+  - {name: anti_armor_turret, index: 0, position: {x: -140, y: -100}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 210}
+    - {index: 1, exp: 320}
+  red: {core_damage: 300}
+ticks: 698
+hash: 29:2d3ba8a4cd46717633e33e60d5cc444b74f4a98ca802886ce668c35525fc1fa5

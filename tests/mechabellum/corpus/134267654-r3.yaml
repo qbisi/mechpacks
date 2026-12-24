@@ -1,0 +1,77 @@
+# Replay 2324_20260925--134267654, round 3, map 1011. Blue's Farseer 49 sets
+# off on tick 1739 as its lock walks out of reach, and its turret does not
+# turn on that tick: the motion changes to moving and nothing turns.
+
+kind: fight
+source: game
+map_id: 1011
+seed: 1804683452
+round: 3
+blue:
+  officers: [speed_specialist]
+  techs:
+    fang: [grenade_launcher]
+  tower_strengthen_levels: [1, 0]
+  units:
+  - {name: crawler, index: 0, position: {x: 290, y: -265}, exp: 129/450, rotated: true}
+  - {name: crawler, index: 1, position: {x: 90, y: -55}, exp: 59/450, rotated: true}
+  - {name: crawler, index: 2, position: {x: 140, y: -135}, exp: 86/450, rotated: true}
+  - {name: fang, index: 5, position: {x: 185, y: -20}, exp: 439/600}
+  - {name: fang, index: 6, position: {x: 275, y: -20}, exp: 418/600}
+  - {name: fang, index: 7, position: {x: 330, y: 215}, exp: 600/600}
+  - {name: fang, index: 8, position: {x: 330, y: 125}, exp: 433/600}
+  - {name: fang, index: 9, position: {x: 185, y: -60}, exp: 380/600}
+  - {name: farseer, index: 10, position: {x: 235, y: -95}, source: joined}
+  - {name: fortress, index: 11, position: {x: 340, y: 170}, travelling: true, source: joined}
+  - {name: fang, index: 12, position: {x: 275, y: -60}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+red:
+  officers: [cost_control_specialist]
+  techs:
+    wraith: [degeneration_beam]
+  blueprints: [attack_enhancement]
+  units:
+  - {name: vortex, index: 0, position: {x: -250, y: -80}, exp: 274/750}
+  - {name: vortex, index: 1, position: {x: -30, y: -80}, exp: 257/750}
+  - {name: vortex, index: 2, position: {x: -140, y: -80}, exp: 371/750}
+  - {name: fire_badger, index: 3, position: {x: -85, y: -80}, exp: 1393/1400}
+  - {name: fire_badger, index: 4, position: {x: -195, y: -80}, exp: 489/1400}
+  - {name: fang, index: 5, position: {x: -200, y: -35}, exp: 175/600, rotated: true}
+  - {name: fang, index: 6, position: {x: -80, y: -35}, exp: 393/600, rotated: true}
+  - {name: centurion, index: 7, position: {x: -185, y: -105}, exp: 390/2250}
+  - {name: fang, index: 8, position: {x: -290, y: -35}, exp: 65/600, rotated: true}
+  - {name: wraith, index: 10, position: {x: -245, y: -205}, source: joined}
+  - {name: wraith, index: 11, position: {x: 255, y: -145}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 237}
+    - {index: 1, exp: 63}
+    - {index: 2, exp: 126}
+    - {index: 5, exp: 574}
+    - {index: 6, exp: 600}
+    - {index: 8, exp: 596}
+    - {index: 9, exp: 571}
+    - {index: 10, exp: 1800}
+    - {index: 11, exp: 700}
+    - {index: 12, exp: 350}
+  red:
+    core_damage: 612
+    units:
+    - {index: 0, exp: 339}
+    - {index: 1, exp: 332}
+    - {index: 2, exp: 459}
+    - {index: 3, exp: 1400}
+    - {index: 4, exp: 662}
+    - {index: 5, exp: 275}
+    - {index: 6, exp: 572}
+    - {index: 7, exp: 558}
+    - {index: 8, exp: 106}
+    - {index: 10, exp: 372}
+    - {index: 11, exp: 344}
+ticks: 1634
+hash: 29:7f981ae6d8ef595b2b4000003e2e149a9f8e397766381f50be996bd50a13de4e

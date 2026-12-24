@@ -1,0 +1,33 @@
+# Reactive Armor on blue's Centurion against three Wasps: the first five
+# hits take 40 each. On tick 155 three hits land: the fourth and the fifth
+# take 40, and the sixth, in the same tick, 202. The count goes as each hit
+# lands, not at the tick's end.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    centurion: [reactive_armor]
+  units:
+  - {name: centurion, index: 0, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: -55, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 442
+    units:
+    - {index: 0, exp: 340}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 100}
+    - {index: 1, exp: 100}
+    - {index: 2, exp: 400}
+ticks: 256
+hash: 29:72e5a10f71bfd150accd932ba4bfcb8776c54dcf94026d684f4094a47ad4f88e

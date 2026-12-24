@@ -1,0 +1,33 @@
+# Blue has Smart Marksman. The catalog entry `officers.smart_marksman.effect`
+# gives the Marksman an `exp_rate` of +0.75. Everything else is
+# `officer-exp-rate-none.yaml`.
+#
+# Every gain of the Marksman's formation is 1.75 times the control's, the
+# whole a kill hands its killer and the share it takes of another's kill
+# alike: 14 for its first kill instead of 8, and 7 instead of 4 for a share,
+# up to 59.5 as the fight ends, cut to 59. The Arclight's formation gains
+# exactly what it gains in the control. The rate is the formation's, from the
+# unit's card, not a unit's.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [smart_marksman]
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -150}, source: joined}
+  - {name: arclight, index: 1, position: {x: 20, y: -150}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 59}
+    - {index: 1, exp: 158}
+  red: {core_damage: 200}
+ticks: 172
+hash: 29:cbd821c3aa7db6b5eebdbf084226dd75c68bf7800ab7252a854b46ba9a0220f8

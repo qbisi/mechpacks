@@ -1,0 +1,27 @@
+# Photon Coating on a blue Crawler formation, against a Marksman. Each of the
+# 24 Crawlers adds buff 4000 to itself on tick 1, once: the item's target is
+# the unit wearing it, not its formation. A Crawler that dies has its buff
+# cleared.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, equipments: [photon_coating], source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 84
+    units:
+    - {index: 0, exp: 24}
+ticks: 240
+hash: 29:18e21d2db1b11c41ed242243d0ee2cb5540b6a6c78b427fafb4e9f866b65bdef

@@ -1,0 +1,26 @@
+# High-Explosive Ammo on blue's Wraith against two Crawler formations: 7 metres
+# of splash on its skill, which reads 15 where it read 8, and 30% off its
+# damage. Each of its four slots reads it; they strike up to 13 Crawlers on one tick.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    wraith: [high_explosive_ammo]
+  units:
+  - {name: wraith, index: 0, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -70}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 384}
+  red: {core_damage: 250}
+ticks: 445
+hash: 29:923828acc8d31440d041c9c2551fa7053bc6d2124be9adf78ab79e9dee04d800

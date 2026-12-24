@@ -1,0 +1,32 @@
+# Fire Extinguisher on blue's Hounds travelling in from the left flank in
+# round 2, beside red's Incendiary Bomb. The fires land within reach from
+# tick 63, and the Hounds clear nothing while they travel; they arrive on
+# tick 162 and clear from that tick.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  techs:
+    hound: [fire_extinguisher]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: hound, index: 1, position: {x: -310, y: 40}, travelling: true, source: joined}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -150}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 230, y: -40}, {x: 250, y: -40}]}
+outcome:
+  blue:
+    core_damage: 350
+    units:
+    - {index: 1, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+ticks: 1189
+hash: 29:8df77d8fca6d9bb3d497c12626ac20114bec335d4aa50ea30d448891454c5eda

@@ -1,0 +1,31 @@
+# M3: a swarm of ground targets, which cannot hit back.
+# An Overlord fires once every 4.6 seconds: three formations in a column let
+# the Crawlers fell a tower, five in a row stop them before any falls.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: overlord, index: 0, position: {x: -105, y: -105}, source: joined}
+  - {name: overlord, index: 1, position: {x: -55, y: -105}, source: joined}
+  - {name: overlord, index: 2, position: {x: -5, y: -105}, source: joined}
+  - {name: overlord, index: 3, position: {x: 45, y: -105}, source: joined}
+  - {name: overlord, index: 4, position: {x: 95, y: -105}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 27}
+    - {index: 1, exp: 83}
+    - {index: 2, exp: 7}
+    - {index: 3, exp: 16}
+    - {index: 4, exp: 56}
+  red: {core_damage: 2000}
+ticks: 281
+hash: 29:e44d31f1434bd386848f232b5061dc51ae9cd16c4df0cc3b90e370a46f0c21ca

@@ -1,0 +1,33 @@
+# Berserk Rhino beside a Marksman, against Fangs and a Marksman: the Rhino's
+# damage counts the kills of targets it hit and no other.
+#
+# The Marksman kills five Fangs the Rhino never hit, and the Rhino's damage
+# stays 3560 through each. Its own kills, three, two, two, three, one and two,
+# take it to 4627, 5339, 6051, 7119, 7475 and 8187. It dies on tick 356.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [berserk_rhino]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -145}, source: joined}
+  - {name: marksman, index: 1, position: {x: -40, y: -150}, source: joined}
+red:
+  units:
+  - {name: fang, index: 0, position: {x: 5, y: -40}, source: joined}
+  - {name: marksman, index: 1, position: {x: 40, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 168}
+    - {index: 1, exp: 248}
+  red:
+    core_damage: 100
+    units:
+    - {index: 1, exp: 400}
+ticks: 390
+hash: 29:279a80f09ba2cf93a415d227f229806bc1d846628bfe92770226af78e108dc14

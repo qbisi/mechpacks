@@ -1,0 +1,27 @@
+# High-Speed Engine on blue's Phoenix, against a Rhino and a Marksman: the
+# technology's 5 lands in the unit's move speed, which reads 21 where it
+# reads 16, as a plain technology's speed value does.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    phoenix: [jump_drive]
+  units:
+  - {name: phoenix, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -150}, source: joined}
+outcome:
+  blue: {core_damage: 300}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 50}
+    - {index: 1, exp: 350}
+ticks: 232
+hash: 29:233785cddb631f8c2cee0dcceb4c97e9ce9f7ebc3ec6e71790e562b062699964

@@ -1,0 +1,30 @@
+# A squad restored from the round before stands where it is placed.
+#
+# `anti-armor-faces-delivered-squad.yaml` with no officer: the Sabertooth is
+# a legacy squad of the round before. Red's turret starts the fight facing
+# 180 degrees, at blue's tower 2.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 3
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -280}, exp: 10/650}
+  - {name: sabertooth, index: 1, position: {x: -105, y: -155}}
+  constructions:
+  - {name: anti_armor_turret, index: 0, position: {x: -140, y: -100}}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -280}, exp: 10/650}
+  constructions:
+  - {name: anti_armor_turret, index: 0, position: {x: -140, y: -100}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 200}
+  red: {core_damage: 300}
+ticks: 551
+hash: 29:0a8925476b338791323fdbd432ea35fa2b1c728bf6a02a14b6a7514df57283cd

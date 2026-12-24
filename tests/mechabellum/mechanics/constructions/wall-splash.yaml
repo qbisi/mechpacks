@@ -1,0 +1,30 @@
+# Crawlers walking through their own wall into an Arclight's fire. The
+# Arclight's 7 metres of splash is what this measures, in both directions a
+# wall allows: a shot at a Crawler crossing the blocks, whose splash may reach
+# a block, and a shot at a block in the way of a Crawler, whose splash may
+# reach the Crawlers around it.
+#
+# The shots at the block the Crawlers are crossing take the Crawlers on it
+# with the block, in the order the target trees hold them.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: crawler, index: 0, position: {x: -145, y: -100}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 140, y: -20}, source: joined}
+outcome:
+  blue: {core_damage: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 204}
+ticks: 158
+hash: 29:dc2f5a0adeec1210862d76289a3885a5ca615bb9f89ed591289449ff739a4f29

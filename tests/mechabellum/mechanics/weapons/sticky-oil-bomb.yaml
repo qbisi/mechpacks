@@ -1,0 +1,37 @@
+# Sticky Oil Bomb: a Phantom Ray's bomb slows what it strikes and leaves an
+# oil.
+#
+# Three Phantom Rays with Sticky Oil Bomb against two Rhinos, which cannot
+# reach them. Every 12 seconds each fires a bomb that deals nothing: its hit
+# writes the oil's buff, a second of -0.55 of move speed, on the Rhino it
+# struck, from the Phantom Ray, and leaves an oil 40 metres wide where it
+# lands. The oil lasts until the fight ends. Oil 1 reapplies the buff to
+# Rhino 5 on ticks 49, 67, 86 and 105. These applications name the terrain
+# as their source. The live buff keeps the Phantom Ray as its source.
+# The control is `sticky-oil-bomb-control.yaml`.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    phantom_ray: [sticky_oil_bomb]
+  units:
+  - {name: phantom_ray, index: 0, position: {x: 5, y: -50}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -45, y: -95}, source: joined}
+  - {name: rhino, index: 1, position: {x: 45, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+  red:
+    core_damage: 201
+    units:
+    - {index: 1, exp: 200}
+ticks: 707
+hash: 29:c41d618522383a16d3e370fde4331b952965f6baf0bafe292ef3187e33ec6dfc

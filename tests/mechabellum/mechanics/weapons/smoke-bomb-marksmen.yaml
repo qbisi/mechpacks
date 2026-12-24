@@ -1,0 +1,34 @@
+# Smoke Bomb against two Marksmen and a Rhino.
+#
+# The Mountain's Smoke Bomb fires eight shells at once, and each leaves a
+# fog where it lands (`ExtraSkillProvider.PerformHitEffect`), eight between
+# t228 and t252. A fog is the technology's own (`ExtraWeaponTech`'s
+# `IRangeItemProvider` and `IFogProvider`): 18 metres wide, its skill's
+# splash, it writes the row's `fogAttackRangeChangeRate`, -0.35, on the
+# ranged skills of a unit standing in it, and it stands one round. The
+# Marksman at (40, -100) enters one at t229, its range 140 metres to 91,
+# and leaves it at t269; every fog goes, `round_expired`, as the fight ends.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    mountain: [smoke_bomb]
+  units:
+  - {name: mountain, index: 0, position: {x: 5, y: -205}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -40, y: -100}, source: joined}
+  - {name: marksman, index: 1, position: {x: 40, y: -100}, source: joined}
+  - {name: rhino, index: 2, position: {x: 5, y: -155}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+  red: {core_damage: 500}
+ticks: 376
+hash: 29:c8558ed3c67c4f619905ae2938a473b88a3fe6b8bcaaeaa79b6dfa84626f465e

@@ -1,0 +1,32 @@
+# Missile Interception on the Mustang: each of the twelve is an interceptor that
+# locks its main skill while it intercepts.
+#
+# The Mustangs lock the first rockets that come into reach at t20, and their
+# main skills lock with them (`SkillLockState`): each lets its target go,
+# and its motion stands idle from t21. Six rockets are taken at t24, after the
+# 4 ticks of `prepareTime`, and 21 in all, the last at t173. Each interceptor
+# that goes idle lets its main skill idle too, which searches again.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    mustang: [missile_interceptor]
+  units:
+  - {name: mustang, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -40}, source: joined}
+  - {name: stormcaller, index: 1, position: {x: -55, y: -40}, source: joined}
+outcome:
+  blue: {core_damage: 400}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 170}
+    - {index: 1, exp: 238}
+ticks: 341
+hash: 29:e0110041b9e8f93319e315b4495a48f95d0d17c7c2968425a42ff6095956cb1d

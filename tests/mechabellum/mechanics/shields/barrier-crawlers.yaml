@@ -1,0 +1,24 @@
+# A Barrier on blue's Fortress against the Crawlers of
+# `../fortress/m3-crawler-4242.yaml`. The Crawlers strike the
+# Fortress from inside the shield it carries, and a blow from inside a shield
+# lands on what it covers: the shield takes nothing all fight.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, equipments: [barrier], source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red: {core_damage: 350}
+ticks: 376
+hash: 29:a580e9141b5c8513570af3c37db51fb75a50af1e866f95d6c9892cf0c847e4cb

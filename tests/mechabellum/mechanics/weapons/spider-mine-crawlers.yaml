@@ -1,0 +1,28 @@
+# Spider Mine against a Crawler swarm.
+#
+# The Tarantula's support skill starts at t1, its main skill locked until
+# t33, as in `spider-mine-rhino.yaml`. The two mines appear at t41 and explode
+# at t111 among the Crawlers, 250 to each within reach, the attack damage the
+# Crawlers' life caps.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    tarantula: [spider_mine]
+  units:
+  - {name: tarantula, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 56}
+  red: {core_damage: 200}
+ticks: 139
+hash: 29:d87795c948b9105bc790352bd3893d833a231d1aa8be02b1a5aa290570fff0a2

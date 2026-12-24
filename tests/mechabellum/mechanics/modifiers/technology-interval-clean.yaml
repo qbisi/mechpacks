@@ -1,0 +1,38 @@
+# An interval correction read with nothing else in it.
+#
+# A Stormcaller's `interval_offset` is zero, so it draws no stagger and its
+# current interval is the composed interval exactly — the one kind of unit an
+# interval correction can be read off directly, as
+# `docs/rules/combat.md` explains.
+#
+# Launcher Overload carries three corrections at once, on three different
+# numbers:
+#
+#   attack_interval_rate  -0.5   132 ticks -> 66
+#   attack_range_value    -40    180 m     -> 140
+#   speed_value            +5    6 m/s     -> 11
+#
+# So one reading at one tick answers a rate, a value and a plain integer
+# together, each on the number it belongs to.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    stormcaller: [launcher_overload]
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 283
+hash: 29:6660ca7ab36f5aa47e30ede398669996fd3b8b1242d68339cb6f22d18442b765

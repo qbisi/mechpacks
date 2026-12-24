@@ -1,0 +1,69 @@
+# Replay 2324_20260925--67159970, round 2, map 1032. A Tarantula's shot
+# kills a Crawler at tick 188, and a second Crawler stands on the edge of
+# its 5 metres of splash: 6.99976 metres from where the shot lands, exactly,
+# against 7, its own 2 included. The fast square root the build measures
+# with reads 7.00034, and it is spared.
+
+kind: fight
+source: game
+map_id: 1032
+seed: 886311192
+round: 2
+blue:
+  officers: [giant_specialist]
+  units:
+  - {name: void_eye, index: 1, position: {x: 150, y: -120}, exp: 70/650}
+  - {name: void_eye, index: 2, position: {x: -140, y: -110}, exp: 55/650, rotated: true}
+  - {name: tarantula, index: 3, position: {x: -135, y: -145}, exp: 131/1500}
+  - {name: tarantula, index: 4, position: {x: 135, y: -145}, exp: 280/1500}
+  - {name: fang, index: 5, position: {x: -120, y: -185}, exp: 21/600, rotated: true}
+  - {name: fang, index: 6, position: {x: 120, y: -185}, exp: 411/600, rotated: true}
+  - {name: sabertooth, index: 7, position: {x: -85, y: -145}, source: joined}
+  - {name: crawler, index: 8, position: {x: 140, y: -205}, rotated: true, source: joined}
+  - {name: crawler, index: 9, position: {x: -140, y: -205}, rotated: true, source: joined}
+  - {name: fang, index: 10, position: {x: -180, y: -115}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: 140, y: -100}}
+red:
+  officers: [speed_specialist]
+  units:
+  - {name: vortex, index: 1, position: {x: 140, y: -150}, exp: 536/750}
+  - {name: vortex, index: 2, position: {x: -140, y: -150}, exp: 687/750}
+  - {name: tarantula, index: 3, position: {x: -95, y: -135}, exp: 93/1500}
+  - {name: tarantula, index: 4, position: {x: 95, y: -135}, exp: 711/1500}
+  - {name: crawler, index: 5, position: {x: 135, y: -190}, exp: 19/450}
+  - {name: crawler, index: 6, position: {x: -135, y: -190}, exp: 27/450}
+  - {name: phoenix, index: 7, position: {x: 180, y: -210}, source: joined}
+  - {name: centurion, index: 8, position: {x: -115, y: -165}, source: joined}
+  - {name: crawler, index: 9, position: {x: 0, y: -205}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+outcome:
+  blue:
+    core_damage: 100
+    units:
+    - {index: 1, exp: 139}
+    - {index: 2, exp: 162}
+    - {index: 3, exp: 344}
+    - {index: 4, exp: 445}
+    - {index: 5, exp: 297}
+    - {index: 6, exp: 451}
+    - {index: 7, exp: 1300}
+    - {index: 8, exp: 34}
+    - {index: 9, exp: 37}
+    - {index: 10, exp: 235}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 660}
+    - {index: 2, exp: 750}
+    - {index: 3, exp: 913}
+    - {index: 4, exp: 938}
+    - {index: 5, exp: 45}
+    - {index: 6, exp: 74}
+    - {index: 7, exp: 634}
+    - {index: 8, exp: 602}
+    - {index: 9, exp: 60}
+ticks: 1521
+hash: 29:4693127092d2e33859d913f71ad3355e282ad6c1079541f799ff53ffad802b52

@@ -1,0 +1,30 @@
+# Is a turret's buff cleared as the fight ends?
+#
+# Round 3. Blue's Sabertooth fells red's tower on tick 545, and the loss's buff
+# reaches red's Marksman and red's Anti-Armor Turret. The Sabertooth kills the
+# Marksman, red's last unit, on tick 599: its death clears the Marksman's buff,
+# and the fight's end clears the turret's, which still has 126 ticks to run.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 3
+blue:
+  officers: [sabertooth_specialist]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -280}, exp: 10/650}
+  - {name: sabertooth, index: 1, position: {x: -105, y: -155}, source: delivered}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -280}, exp: 10/650}
+  constructions:
+  - {name: anti_armor_turret, index: 0, position: {x: -140, y: -100}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 400}
+  red: {core_damage: 300}
+ticks: 599
+hash: 29:e1be36be3e0674f2a04dff38ae093ef587792b25125ff8708be4a07ac98d8f10

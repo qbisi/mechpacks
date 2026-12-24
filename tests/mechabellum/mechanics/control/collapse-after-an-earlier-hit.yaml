@@ -1,0 +1,59 @@
+# Phoenix 1 hits Rhino 4 on tick 352. When the last Dominion Core
+# Sledgehammer falls six ticks later it takes the Rhino with it.
+# The two events identify the last attacker and the cause of death.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 176233926
+round: 4
+blue:
+  officers: [advanced_missile_device, improved_phoenix]
+  techs:
+    phoenix: [energy_shield]
+  blueprints: [attack_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: phoenix, index: 0, position: {x: -20, y: -280}, level: 2, exp: 1464/2929, rotated: true, equipments: [deployment_module]}
+  - {name: sabertooth, index: 1, position: {x: -235, y: -85}, level: 9, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 295, y: -35}}
+  battle_skills:
+  - {name: mobilize_battleship, positions: [{x: 30, y: -130}]}
+red:
+  officers: [advanced_offensive_tactics, rhino_specialist, extended_range_sledgehammer]
+  blueprints: [attack_enhancement_ii]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: sledgehammer, index: 0, position: {x: -245, y: -210}, level: 4, exp: 5837/5837, equipments: [dominion_core]}
+  - {name: rhino, index: 1, position: {x: 155, y: -195}, level: 2, source: delivered}
+  - {name: melting_point, index: 2, position: {x: -50, y: -130}, level: 2, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: -30, y: -150}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 10, y: 40}, {x: -300, y: -95}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 2864}
+    - {index: 1, exp: 2800}
+    missiles:
+    - {index: 0, retained: false}
+  red:
+    core_damage: 300
+    units:
+    - {index: 2, exp: 1600}
+asserts:
+- sql: |
+    SELECT d.tick, d.object__id, d.reason, d.source__kind, d.source__id, d.source_team_id,
+           h.tick, h.source__kind, h.source__id, h.amount
+    FROM ev_unit_died d JOIN ev_damage h
+      ON h.target__kind = 'unit' AND h.target__id = d.object__id
+    WHERE d.object__id = 4 AND h.tick <= d.tick
+    ORDER BY h.tick DESC, h.ordinal DESC LIMIT 1;
+  rows:
+  - [358, 4, dominion_core, unit, 10, 1, 352, unit, 1, 13168]
+ticks: 358
+hash: 29:0f554cb89822cbb52ccdd16d484221d076d4d9f095a845f16ee22437b336ddb0

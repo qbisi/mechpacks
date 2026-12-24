@@ -1,0 +1,37 @@
+# Does a squad an officer delivers as the round opens turn the other side's
+# turret towards the origin as the fight starts?
+#
+# Round 3. Each side has a legacy Marksman and an Anti-Armor Turret at
+# side-local (-140, -100). Blue's Sabertooth Specialist delivers a Sabertooth
+# as the round opens, moved to (-105, -155). Red's turret, at world (140, 100),
+# scores the Sabertooth as if it stood at the origin, at 149.03 metres edge to
+# edge and 54.44 degrees off its attack facing, and chooses it over blue's
+# tower 2 straight ahead: it starts the fight facing 234.44 degrees, the
+# bearing of the origin. Blue's turret, at world (-140, -100), is no part of
+# it: `anti-armor-faces-delivered-squad-mirrored.yaml` has none.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 3
+blue:
+  officers: [sabertooth_specialist]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -280}, exp: 10/650}
+  - {name: sabertooth, index: 1, position: {x: -105, y: -155}, source: delivered}
+  constructions:
+  - {name: anti_armor_turret, index: 0, position: {x: -140, y: -100}}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -280}, exp: 10/650}
+  constructions:
+  - {name: anti_armor_turret, index: 0, position: {x: -140, y: -100}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 200}
+  red: {core_damage: 300}
+ticks: 551
+hash: 29:915dee20fc7d8bcfea26db9b893c4bc77efe970f3a6052a751ea962681a5418a

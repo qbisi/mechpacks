@@ -1,0 +1,31 @@
+# An Electromagnetic Impact reaches air units, and a drain's end clears it.
+#
+# Red releases it on blue's Wasps, and on tick 57 it writes its buff on all
+# twelve. A projectile landing after the last death decides the fight, and on
+# that last tick each surviving Wasp's buff is cleared after the projectile is
+# removed.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -150}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -5, y: 150}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 136
+    units:
+    - {index: 0, exp: 136}
+ticks: 383
+hash: 29:c79216e7e4669b967029d444fccc71fa852cb3c8b960f88ec844ab129b74c8fd

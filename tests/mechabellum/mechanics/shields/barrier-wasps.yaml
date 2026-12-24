@@ -1,0 +1,35 @@
+# A Barrier on blue's Fortress, a shield of 65 metres and 60000 energy that
+# it carries, against five Wasp formations. The shield stands where the
+# Fortress stands every tick. The Wasps' shots from outside it take its
+# energy until tick 263 empties it, and an emptied shield with an owner is
+# deactivated, not destroyed: it stays on the board with no energy and
+# shields nothing. The Fortress falls on tick 410, and its shield stays where
+# it last stood, still naming it as its owner.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, equipments: [barrier], source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: 5, y: -180}, source: joined}
+  - {name: wasp, index: 3, position: {x: -55, y: -100}, source: joined}
+  - {name: wasp, index: 4, position: {x: 65, y: -100}, source: joined}
+outcome:
+  blue: {core_damage: 1020}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 80}
+    - {index: 1, exp: 80}
+    - {index: 2, exp: 80}
+    - {index: 3, exp: 80}
+    - {index: 4, exp: 480}
+ticks: 416
+hash: 29:c2ccb9970d81f48547a736b3b1a6405b9295f48f48667a615a8638244d743c78

@@ -1,0 +1,66 @@
+# The Phantom Ray's projectile performer exits during an EMP hit.
+# Its cooling ends on tick 204 without restarting the performer.
+# Control: ../phantom_ray/m2-rhino-4242.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 77061680
+round: 3
+blue:
+  officers: [advanced_shield_device, advanced_offensive_tactics, aerial_specialist, extended_range_phantom_ray]
+  techs:
+    phantom_ray: [burst_mode]
+  blueprints: [attack_enhancement]
+  energy_tower_skills: [enhanced_range]
+  tower_strengthen_levels: [2, 1]
+  units:
+  - {name: phantom_ray, index: 0, position: {x: -50, y: -175}, level: 7, exp: 3148/6926, rotated: true, equipments: [deployment_module]}
+  - {name: fang, index: 1, position: {x: 65, y: -280}, level: 6, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: -105, y: -185}}
+  battle_skills:
+  - {name: shield_airdrop, positions: [{x: 50, y: -210}]}
+red:
+  officers: [advanced_offensive_tactics, advanced_power_system, cost_control_specialist, improved_void_eye]
+  techs:
+    void_eye: [energy_shield, energy_absorption, aerial_mode, range_enhancement, charged_shot, suppression_shots, electromagnetic_armor]
+  blueprints: [defense_enhancement_ii]
+  tower_strengthen_levels: [3, 4]
+  units:
+  - {name: void_eye, index: 0, position: {x: 200, y: -100}, level: 9, rotated: true, equipments: [basic_fire_control_system], source: joined}
+  - {name: hound, index: 1, position: {x: -210, y: -200}, level: 3, source: joined}
+  battle_skills:
+  - {name: electromagnetic_blast, positions: [{x: -155, y: -235}]}
+outcome:
+  blue:
+    core_damage: 146
+    units:
+    - {index: 0, exp: 4270}
+    - {index: 1, exp: 100}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 4373}
+    - {index: 1, exp: 2376}
+asserts:
+- sql: |
+    SELECT tick, enabled__state, enabled__attack_count, enabled__perform_count
+    FROM units__skills
+    WHERE unit_id = 19 AND tick IN (186, 187, 203, 204)
+    ORDER BY tick;
+  rows:
+  - [186, attack, 0, 0]
+  - [187, cooling, -1, 0]
+  - [203, idle, -1, 0]
+  - [204, idle, -1, 0]
+- sql: |
+    SELECT count(*) FROM events
+    WHERE type = 'projectile_released' AND source__kind = 'unit'
+      AND source__id = 19 AND tick BETWEEN 187 AND 204;
+  rows:
+  - [0]
+ticks: 662
+hash: 29:7b141e4b1ab20cdf22ef34764b45577807dadc9b48c866f69f61d5a42a1461d6

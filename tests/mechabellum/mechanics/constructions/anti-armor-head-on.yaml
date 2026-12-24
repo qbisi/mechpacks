@@ -1,0 +1,35 @@
+# Is the Anti-Armor Turret the same skill machine with other numbers?
+#
+# The Anti-Armor Turret at world (-140, -100), where the opening group places
+# it, and red's Crawlers at world (-145, 100) walking straight down its
+# column, as in `rapid-fire-head-on.yaml`. One shot kills a Crawler, so every
+# shot is a death and the interval between deaths is the interval between
+# shots.
+#
+# Blue loses a tower at 509 and red at 771, and at 1027 the Marksman ends its
+# attack when its live lock walks out of reach, as every skill does.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 290, y: -150}, source: joined}
+  constructions:
+  - {name: anti_armor_turret, index: 2, position: {x: -140, y: -100}}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 145, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 392}
+  red:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 450}
+ticks: 1397
+hash: 29:974c80f93fc3e8ef79e26eefb9317cd7e7b8b6e4463f9cabe33ebf63ccb2a214

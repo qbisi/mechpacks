@@ -1,0 +1,28 @@
+# Anti-Aerial: a Sandworm attacks aircraft, with 30% more damage.
+#
+# The technology adds 1 to the Sandworm's air_attack_value and 0.3 to its
+# damage rate. It surfaces beside the Overlord and strikes it for 12643, the
+# row's 9726 and the rate, and then for 8696, what is left.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sandworm: [anti_aerial]
+  units:
+  - {name: sandworm, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: overlord, index: 0, position: {x: -35, y: -75}, source: joined}
+  - {name: arclight, index: 1, position: {x: 30, y: -80}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1200}
+  red: {core_damage: 350}
+ticks: 277
+hash: 29:a030260118663feb695352db44b8332b9365f7941480939aa5ff86c79d26b180

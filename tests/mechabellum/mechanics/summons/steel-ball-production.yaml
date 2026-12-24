@@ -1,0 +1,34 @@
+# Steel Ball Production on blue's War Factory: a technology's production line
+# whose makes come out of their unit (`appearType` 7,
+# `SummonSystem.CreateMechDelaySetPos`). Each is made where the War Factory
+# stands, draws two hundredths of a metre of blue's stream, x then z, and
+# appears in the row's `productTime`, a second, with no agent. As it joins
+# (`SummonSystem.AddMechDelay`) it gets one and stands 40 metres ahead of
+# where the War Factory then stands, its draws added, turned by the War
+# Factory's facing, and faces as it faces. Two come out, 9.7 seconds apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    war_factory: [steel_ball_production]
+  units:
+  - {name: war_factory, index: 0, position: {x: 5, y: -145}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 500
+    units:
+    - {index: 1, exp: 200}
+ticks: 384
+hash: 29:89dcc2fc0dd90662289b7d5a304a05e1db4c5099bc092b09fbd79e3cc138c8a3

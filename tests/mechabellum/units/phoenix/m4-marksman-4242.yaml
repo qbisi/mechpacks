@@ -1,0 +1,24 @@
+# M4: an air unit against a ground unit that shoots air.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: phoenix, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 200}
+ticks: 100
+hash: 29:95ff6a7c8adade95581500f3423a5a3932938e0e4afd5d8d09db4c3dd87c3c45

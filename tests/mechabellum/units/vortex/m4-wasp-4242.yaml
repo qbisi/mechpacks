@@ -1,0 +1,25 @@
+# M4: a ground unit that cannot hit air, against wasps: what it does when
+# it can target nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: vortex, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: 5, y: -180}, source: joined}
+outcome:
+  blue: {core_damage: 612}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 50}
+    - {index: 1, exp: 150}
+ticks: 205
+hash: 29:0eae7cb73497ba44a1df58ab6c3ed4b4a5817abba248f07767f76ad07c4817eb

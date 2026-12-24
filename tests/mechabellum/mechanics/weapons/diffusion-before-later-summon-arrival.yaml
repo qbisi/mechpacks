@@ -1,0 +1,63 @@
+# Disintegration's diffusion timer was registered before the appearance
+# timers of Mustangs 22-25. On tick 901 its firing precedes their arrival;
+# its next firing at 911 first reaches them and takes 120 life from each.
+# Control: disintegration-rhinos.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 329612047
+round: 1
+blue:
+  officers: [advanced_offensive_tactics, advanced_targeting_system, speed_specialist]
+  techs:
+    abyss: [disintegration]
+  blueprints: [attack_enhancement_ii]
+  tower_strengthen_levels: [3, 3]
+  units:
+  - {name: abyss, index: 0, position: {x: -245, y: -165}, level: 2, rotated: true, source: joined}
+  - {name: scorpion, index: 1, position: {x: 145, y: -65}, level: 8, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: -65, y: -235}}
+  battle_skills:
+  - {name: mobilize_battleship, positions: [{x: 180, y: -25}]}
+red:
+  officers: [advanced_defensive_tactics, advanced_power_system, improved_overlord]
+  techs:
+    overlord: [range_enhancement]
+  blueprints: [defense_enhancement_ii]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: overlord, index: 0, position: {x: -235, y: -35}, level: 6, rotated: true, equipments: [mustang_production_line], source: joined}
+  - {name: centurion, index: 1, position: {x: 205, y: -205}, level: 4, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: -140, y: -100}}
+  battle_skills:
+  - {name: mobile_beacon_card, positions: [{x: 290, y: 65}, {x: 241, y: 259}, {x: 100, y: 145}]}
+outcome:
+  blue:
+    core_damage: 456
+    units:
+    - {index: 0, exp: 4536}
+    - {index: 1, exp: 68}
+    interceptors:
+    - {index: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 10148}
+asserts:
+- sql: |-
+    SELECT tick,unit_id,life__current FROM units WHERE unit_id BETWEEN 22 AND 25 AND tick IN (901,911) ORDER BY tick,unit_id
+  rows:
+  - [901, 22, 600]
+  - [901, 23, 600]
+  - [901, 24, 600]
+  - [901, 25, 600]
+  - [911, 22, 480]
+  - [911, 23, 480]
+  - [911, 24, 480]
+  - [911, 25, 480]
+ticks: 1003
+hash: 29:6de129af91536af8aff3e57194d4355cee6abf3a5cbb0fb17c539697f5d9d9f0

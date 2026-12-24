@@ -1,0 +1,21 @@
+# M1: the mirror. One formation each, 200 m apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: sabertooth, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: sabertooth, index: 0, position: {x: -5, y: -105}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 253
+hash: 29:cff1959e536f32e2e476234cd6420372749b3778dc2adb4268f02bfc80a614fd

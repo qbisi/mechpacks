@@ -1,0 +1,32 @@
+# Whirlwind beside the main skill: it waits for the main skill between blows,
+# strikes once and hands the main skill back.
+#
+# A Rhino with Whirlwind against two Rhinos. The main skill strikes first
+# (t122, 3560). As its backswing runs out with both Rhinos within 25 metres,
+# the Whirlwind starts and locks it (t131), strikes both for 4983, 1.4 times
+# 3560 truncated (t144), and once it has struck returns to idle, the main
+# skill with it (t155), which takes its target and attacks on the next tick.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    rhino: [whirlwind]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -25, y: -95}, source: joined}
+  - {name: rhino, index: 1, position: {x: 35, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 400}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 100}
+    - {index: 1, exp: 300}
+ticks: 174
+hash: 29:040f646d45e70734ed5fd5cb9835604455999446137e956d6ede1c32afe51edd

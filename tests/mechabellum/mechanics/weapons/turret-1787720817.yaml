@@ -1,0 +1,27 @@
+# A sweep whose target is a construction: red's Anti-Armor Turret, the only
+# enemy near.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: abyss, index: 0, position: {x: 135, y: -105}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 145, y: -120}, source: joined}
+  constructions:
+  - {name: anti_armor_turret, index: 1, position: {x: -140, y: -100}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 712}
+  red:
+    core_damage: 500
+    units:
+    - {index: 0, exp: 400}
+ticks: 1446
+hash: 29:9eb831b016733da3f288e703491b716984aa2739239510a4d2cda4f5352fcf9b

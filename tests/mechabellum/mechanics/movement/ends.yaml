@@ -1,0 +1,28 @@
+# Field Entrenchment on two Typhoons that fell red's only unit, an Arclight
+# close by, on t113.
+#
+# The fight ends with both still dug in: on its last tick (t113) each is
+# back to its share of 9529, 16199 to 9529 and 14009 to 8240, its range to
+# 100 and its motion idle, the trenches taken away as the fight is left.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    typhoon: [field_entrenchment]
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -40}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -20}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 250}
+ticks: 109
+hash: 29:a1314defc663ae5982414f72a6c1d3f3660d4d1192f4f04bb6ef7b2edf584d20

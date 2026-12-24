@@ -1,0 +1,55 @@
+# Stormcaller 3 dies at 948 while still targeting the Fortress's barrier.
+# Its ExitFight clears the shield target. Shells 140 and 139 hit at 985
+# after the barrier breaks; their fires stand at their actual impacts.
+# Control: ../fire_intensify/stormcaller-rhino.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 796966120
+round: 2
+blue:
+  officers: [quick_teleport, advanced_offensive_tactics, marksman_specialist]
+  techs:
+    stormcaller: [high_explosive_ammo, incendiary_bomb, electromagnetic_explosion, range_enhancement, launcher_overload, heavy_missile]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: marksman, index: 0, position: {x: -190, y: -160}, level: 3, source: delivered}
+  - {name: stormcaller, index: 1, position: {x: 335, y: 60}, rotated: true, equipments: [absorption_module], travelling: true, source: joined}
+  - {name: melting_point, index: 2, position: {x: -240, y: -140}, level: 7, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 140, y: -125}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 175, y: 280}, {x: 265, y: -255}]}
+red:
+  officers: [quick_teleport, advanced_targeting_system, aerial_specialist, extended_range_fortress]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [enhanced_range]
+  units:
+  - {name: fortress, index: 0, position: {x: -320, y: 230}, level: 6, equipments: [barrier], travelling: true, source: joined}
+  - {name: raiden, index: 1, position: {x: 40, y: -260}, level: 9, source: joined}
+  constructions:
+  - {name: anti_armor_turret, index: 1, position: {x: -140, y: -100}}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: -265, y: -265}}
+  battle_skills:
+  - {name: wasp_swarm, positions: [{x: -25, y: 25}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 203}
+    - {index: 1, exp: 421}
+    - {index: 2, exp: 8815}
+    missiles:
+    - {index: 0, retained: false}
+  red:
+    core_damage: 350
+    units:
+    - {index: 0, exp: 1600}
+    interceptors:
+    - {index: 0, retained: false}
+ticks: 1419
+hash: 29:a9fe7cbc45ee49191a054b0b8579086bb2ef8646dc6740503cf4f78dd41bacad

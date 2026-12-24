@@ -1,0 +1,61 @@
+# Replay 2324_20260925--134259672, round 1, map 1021. A felled block holds its
+# attacker only while it is in reach: red's Crawler 75 fells block 4 on tick
+# 344, while Crawlers 97, 98, 115 and 116 are in the swing after their own
+# blows on it, their lock the tower behind. Crawler 97, pushed to 12.38
+# metres from the block's centre, beyond the 12 its reach and the two radii
+# make, walks on towards the tower on tick 345; the others, within 12, go on
+# attacking.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1685333659
+round: 1
+blue:
+  officers: [typhoon_specialist]
+  units:
+  - {name: void_eye, index: 0, position: {x: 70, y: -70}, source: joined}
+  - {name: void_eye, index: 1, position: {x: 150, y: -70}, source: joined}
+  - {name: void_eye, index: 2, position: {x: 230, y: -70}, source: joined}
+  - {name: tarantula, index: 3, position: {x: 105, y: -55}, source: joined}
+  - {name: tarantula, index: 4, position: {x: 195, y: -55}, source: joined}
+  - {name: crawler, index: 5, position: {x: 135, y: -190}, source: joined}
+  - {name: crawler, index: 6, position: {x: 150, y: -105}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+red:
+  officers: [training_specialist]
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -150}, level: 2, source: joined}
+  - {name: arclight, index: 1, position: {x: 140, y: -150}, source: joined}
+  - {name: arclight, index: 2, position: {x: -140, y: -150}, source: joined}
+  - {name: sledgehammer, index: 3, position: {x: 75, y: -130}, source: joined}
+  - {name: sledgehammer, index: 4, position: {x: -75, y: -130}, source: joined}
+  - {name: crawler, index: 5, position: {x: 135, y: -190}, source: joined}
+  - {name: crawler, index: 6, position: {x: -135, y: -190}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: -140, y: -100}}
+outcome:
+  blue:
+    core_damage: 472
+    units:
+    - {index: 0, exp: 30}
+    - {index: 1, exp: 92}
+    - {index: 2, exp: 256}
+    - {index: 3, exp: 282}
+    - {index: 4, exp: 182}
+    - {index: 5, exp: 50}
+    - {index: 6, exp: 64}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 818}
+    - {index: 1, exp: 9}
+    - {index: 2, exp: 145}
+    - {index: 3, exp: 653}
+    - {index: 4, exp: 140}
+    - {index: 5, exp: 257}
+    - {index: 6, exp: 13}
+ticks: 756
+hash: 29:155201ec21f7cccf2a767371e296afec7f432ae4f0921b1bbbbe4a5ee8f89b46

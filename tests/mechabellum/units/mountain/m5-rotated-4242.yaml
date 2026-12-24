@@ -1,0 +1,21 @@
+# M5: the formation rotated, its target off to one side.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: mountain, index: 0, position: {x: -65, y: -65}, rotated: true, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -35, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 500}
+ticks: 60
+hash: 29:8ea1fa081fdb4d614a3fa17fc3a8650a78c65ef8894696f11f6f09865079d88d

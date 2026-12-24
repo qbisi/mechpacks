@@ -1,0 +1,34 @@
+# A tower's loss and a Sticky Oil Bomb's slow on the same units.
+#
+# `tower-level-0.yaml` with a Rhino beside blue's Fangs and three red Phantom
+# Rays with Sticky Oil Bomb. Blue's towers fall at t167 and t239, writing the
+# loss's buff, -0.8 of move speed among its rates, on its nineteen units; from
+# t183 the bombs and their oils write the oil's -0.55 on Fangs that run the
+# loss's buff. The two run side by side and the speeds compose, the
+# impairments multiplied. A Fang that dies running both has the oil's buff
+# cleared before the loss's, the last added first (t297).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fang, index: 0, position: {x: 145, y: -300}, source: joined}
+  - {name: rhino, index: 1, position: {x: -145, y: -295}, source: joined}
+red:
+  techs:
+    phantom_ray: [sticky_oil_bomb]
+  units:
+  - {name: steel_ball, index: 0, position: {x: 145, y: -20}, source: joined}
+  - {name: phantom_ray, index: 1, position: {x: -145, y: -20}, source: joined}
+outcome:
+  blue: {core_damage: 401}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 606}
+    - {index: 1, exp: 410}
+ticks: 605
+hash: 29:45fd446c7aedf67774f3a2977e8f71cdb20471f2c74bd7cc13361b7714b57e9b

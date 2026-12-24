@@ -1,0 +1,25 @@
+# Burst Mode on a Phantom Ray: eight more projectiles an attack, ten in all,
+# 0.1 seconds apart as its row's 0.3 less the technology's 0.2 puts them,
+# each within its row's 2 metres and the technology's 13 of its target.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    phantom_ray: [burst_mode]
+  units:
+  - {name: phantom_ray, index: 0, position: {x: 5, y: -130}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 201}
+ticks: 152
+hash: 29:d641627da2b20c34aa28153dba0a6c9d74549fc6c70c249145162611e992dcc5

@@ -1,0 +1,34 @@
+# Blue's Hacker against red's Crawlers with Replicate: a Crawler the Hacker
+# takes over still lays Replicate's buff, and a unit that dies under it
+# summons Crawlers for the side that holds that Crawler now.
+# `IBEC_DeadSummon.OnMechDead` makes them through `SummonSystem.CreateMech`
+# for its parent's `currentTeamController`, and `FightController.CreateMech`
+# describes each from that side's technologies: blue's, which hold none for
+# the Crawler. The captured unit keeps its deployment identity but has no
+# live formation. Each child has no formation and names the buff's source
+# as its parent with cause `buff_summon`.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: hacker, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  techs:
+    crawler: [replicate]
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 58
+    units:
+    - {index: 0, exp: 48}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 332}
+ticks: 382
+hash: 29:6a2053f147e29386545105f3ae6a68bcbf4766ef81e3292dfb3972999216466b

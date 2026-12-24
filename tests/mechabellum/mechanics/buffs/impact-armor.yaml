@@ -1,0 +1,32 @@
+# An Electromagnetic Impact on a Rhino with Armor Enhancement, which blue's
+# Wasps and Marksman shoot.
+#
+# Before the impact a Wasp's 202 lands as 142, Armor Enhancement taking its
+# 60 off (t55). From the impact (t57) the armour is switched off with the
+# technology, and every Wasp's hit lands whole, 202.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+  - {name: wasp, index: 1, position: {x: 65, y: -60}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -5, y: 55}]}
+red:
+  techs:
+    rhino: [armor_enhancement]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 100}
+    - {index: 1, exp: 300}
+  red: {core_damage: 304}
+ticks: 207
+hash: 29:09ea5c5e2ff6ae50c9c55b53ec76dabb02eac4055ab446e3d01fdfa2ae31d5ef

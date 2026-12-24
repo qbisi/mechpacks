@@ -1,0 +1,26 @@
+# A second level-0 tower lost inside the first loss's nine seconds: red comes
+# down both of blue's tower columns, the Energy Tower's lane ahead, and
+# blue's Fangs stand between the two. The second loss lengthens the debuff by
+# 180 ticks, where it could have refreshed it, stacked or been ignored.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fang, index: 0, position: {x: 5, y: -300}, source: joined}
+red:
+  units:
+  - {name: steel_ball, index: 0, position: {x: 145, y: -20}, source: joined}
+  - {name: steel_ball, index: 1, position: {x: -145, y: -60}, source: joined}
+outcome:
+  blue: {core_damage: 400}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 344}
+    - {index: 1, exp: 272}
+ticks: 581
+hash: 29:26c718331cabcaa97f5e939a3f75f93acd869662a87c4fd1557e4d54725f48ed

@@ -1,0 +1,26 @@
+# High-Explosive Ammo on blue's Tarantula against two Crawler formations: 7 metres
+# of splash on its skill, which reads 12 where it read 5, and 45% off its
+# damage. Its shots strike up to 13 Crawlers on one tick.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    tarantula: [high_explosive_ammo]
+  units:
+  - {name: tarantula, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -70}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 384}
+  red: {core_damage: 200}
+ticks: 149
+hash: 29:681be700ac40a0669d565bbf4ff18680887f10fbd6277c17a0169dca25ea5a32

@@ -1,0 +1,26 @@
+# `rapid-fire-head-on.yaml` under a second seed, 1787720817: the Crawlers'
+# scatter and intervals come from another stream. Under it the turret kills
+# all 24 Crawlers without falling, eleven of them at 116 and the last two at
+# 307, where the fight ends.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -290, y: -150}, source: joined}
+  constructions:
+  - {name: rapid_fire_turret, index: 1, position: {x: 140, y: -100}}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: -145, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red: {core_damage: 100}
+ticks: 307
+hash: 29:a176749000390e7506902b3cfc5b1c128184e72fb3dbf763bd62d055a7558b75

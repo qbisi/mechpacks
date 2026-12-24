@@ -1,0 +1,29 @@
+# Steel Ball Production Line on blue's Fortress, against two Marksmen. The
+# line makes two Steel Balls on tick 1, at its row's offsets x ±24, z 15
+# in the Fortress's frame, and two more 16 s later, on tick 321. Blue wins on
+# tick 344 with two Steel Balls left.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -100}, equipments: [steel_ball_production_line], source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red:
+    core_damage: 374
+    units:
+    - {index: 0, exp: 50}
+    - {index: 1, exp: 150}
+ticks: 344
+hash: 29:6461e60b5547b5b29803dd2f5dd348e4ea905108ae0ce5302ad5df9bab81f90a

@@ -1,0 +1,30 @@
+# An interval value, and a blow fitted into the interval it leaves.
+#
+# Blue's Rhino researched Mechanical Rage, whose -0.3 s lands in its
+# `attack_interval_value` as the table's FPoint states it, and takes its
+# interval from 18 ticks to 12. Its attack point and backswing together no
+# longer fit in 12 ticks, so its blows are fitted into the interval: blue
+# strikes on tick 71 and every 13 ticks after, where red's Rhino, which has
+# no technology, strikes on tick 74 and every 18.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    rhino: [mechanical_rage]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -65}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -65}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 200}
+ticks: 137
+hash: 29:fb684e7373a2085704f7e81e9e4b991da966a59f26b08e5d4ef74ae0c13faf5f

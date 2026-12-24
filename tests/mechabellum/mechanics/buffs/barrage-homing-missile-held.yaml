@@ -1,0 +1,35 @@
+# Electromagnetic Barrage on two Centurions with Homing Missile.
+#
+# The first Centurion's missiles leave t57 to t72; the buff reaches it at
+# t73, and renewed to t99 it runs until the Centurion dies at t246. Its
+# missile skill, due again at t157, starts no attack while disabled.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    melting_point: [electromagnetic_barrage]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -150}, level: 6, source: joined}
+  - {name: rhino, index: 1, position: {x: 65, y: -145}, level: 6, source: joined}
+red:
+  techs:
+    centurion: [homing_missile]
+  units:
+  - {name: centurion, index: 0, position: {x: 5, y: -75}, level: 6, source: joined}
+  - {name: centurion, index: 1, position: {x: -45, y: -75}, level: 6, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 8118}
+  red:
+    core_damage: 350
+    units:
+    - {index: 0, exp: 3300}
+    - {index: 1, exp: 1100}
+ticks: 328
+hash: 29:0da9c5b35ad1ccd3b6ad1181d1d0660d5040919fd65e2b2b26fd7949b5e9e152

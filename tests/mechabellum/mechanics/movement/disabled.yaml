@@ -1,0 +1,31 @@
+# Field Entrenchment on a Sabertooth that red's Electromagnetic Impact
+# disables (t57) while a Rhino charges it.
+#
+# The trench goes on the tick the Impact lands, 21213 back to 14142 at whole
+# life and the range to 95, as if no enemy had stood in range for 7 seconds;
+# 0.3 seconds later (t63) the motion leaves its stop for the attack on the
+# Rhino in reach.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sabertooth: [field_entrenchment]
+  units:
+  - {name: sabertooth, index: 0, position: {x: 5, y: -35}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -25}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -5, y: 35}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 200}
+ticks: 108
+hash: 29:5040abb2f5297756db83afcc27de92e881f394de5e98a697df32dcaa9de58755

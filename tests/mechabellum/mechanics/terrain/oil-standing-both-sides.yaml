@@ -1,0 +1,38 @@
+# Standing oil on both sides in round two: blue's whole line, blue's line of
+# which three points stand, and red's whole line.
+#
+# They are restored side by side, blue's first, each side's areas in normal
+# form's order, by their control points, and each area's points in order,
+# and named so as the fight opens.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -150}}
+  - {name: marksman, index: 1, position: {x: 20, y: -150}}
+  battle_skills:
+  - {name: sticky_oil_bomb, standing: {control_points: [{x: -100, y: 60}, {x: -100, y: -60}], grid_rows: {0: [], 3: [], 6: []}}}
+  - {name: sticky_oil_bomb, standing: {control_points: [{x: -60, y: -40}, {x: 60, y: -40}]}}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: 5, y: -60}}
+  - {name: crawler, index: 1, position: {x: 5, y: -110}}
+  battle_skills:
+  - {name: sticky_oil_bomb, standing: {control_points: [{x: 80, y: -30}, {x: -40, y: -30}]}}
+outcome:
+  blue:
+    core_damage: 216
+    units:
+    - {index: 0, exp: 112}
+    - {index: 1, exp: 48}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 200}
+ticks: 497
+hash: 29:5a200a89c28c4d7cd904278274f300d6470fa11ae699ced6e83b6800e72e2de9

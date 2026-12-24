@@ -1,0 +1,34 @@
+# Air Defense Mark against Wasps beside a Rhino.
+#
+# A Typhoon formation with Air Defense Mark against two Wasp squads and a
+# Rhino. The two markers fire at t28 and t30 and mark all 24 Wasps, the
+# Rhino none. Once the Wasps are gone the marker has nothing it may take:
+# an extra skill is no main searcher, and `TrySearchAliveTarget` answers it
+# nothing, so it holds no lock and its weapon stays where it points (t194).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    typhoon: [air_defense_mark]
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: rhino, index: 2, position: {x: 5, y: -215}, source: joined}
+outcome:
+  blue:
+    core_damage: 200
+    units:
+    - {index: 0, exp: 816}
+  red:
+    core_damage: 0
+    units:
+    - {index: 2, exp: 600}
+ticks: 432
+hash: 29:ca15ab8e755d2ed88b76aa78bb0f3032004a17ffd3142ef2e205421145d731d6

@@ -1,0 +1,31 @@
+# A level-2 Hacker with Barrier turns a Void Eye with Electromagnetic Armor.
+# A hit that turns strikes nothing, but the unit it is on raises
+# `OnMechBeHit` with the Hacker as the attacker (`ControllEffect.Perform`),
+# and the armor writes its buff on the Hacker: on tick 101, and again every
+# few hits until tick 195. The Hacker's shield goes on tick 101 at 28568
+# and comes back at 28568 as the fight ends on tick 197. Without
+# `OnMechBeHit` on a turning hit the simulator parts from the game at t101.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    hacker: [barrier]
+  units:
+  - {name: hacker, index: 0, position: {x: -5, y: -105}, level: 2, source: joined}
+red:
+  techs:
+    void_eye: [electromagnetic_armor]
+  units:
+  - {name: void_eye, index: 0, position: {x: -10, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 198}
+  red: {core_damage: 224}
+ticks: 197
+hash: 29:083b4771cbad7cb5361acd2665f5635c110623bd491b2fa71677c9fca2ba46cb

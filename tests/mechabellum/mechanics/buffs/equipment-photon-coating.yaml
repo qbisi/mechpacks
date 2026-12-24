@@ -1,0 +1,25 @@
+# Photon Coating on blue's Marksman, against the Arclight of
+# `../marksman/vs-arclight.yaml`. On tick 1 the
+# Marksman adds buff 4000 to itself, recorded as written by itself, for 600
+# ticks: invincible, and the damage it takes cut by 0.3. It holds out to tick
+# 127 where it fell on tick 91, and the buff is cleared as the fight ends.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, equipments: [photon_coating], source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue: {core_damage: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 127
+hash: 29:3d409af83e66dd710b371101a697edad8d508fa6d9d97154421e3492f7a53e3f

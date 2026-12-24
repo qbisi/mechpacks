@@ -1,0 +1,69 @@
+# Rocket Punch locks the Fortress's main skill as it finishes cooling on
+# tick 112. Its attack enters the before phase on tick 113. The main
+# skill stays locked through tick 119 and reads idle on tick 120.
+# Control: rocket-punch-rhinos.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 224494301
+round: 4
+blue:
+  officers: [advanced_offensive_tactics, rhino_specialist, extended_range_fortress]
+  techs:
+    fortress: [doubleshot, barrier, anti_air_barrage, fang_production, armor_enhancement, range_enhancement, launcher_overload, solid_shot, elite_marksman, rocket_punch]
+  blueprints: [defense_enhancement_ii]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: fortress, index: 0, position: {x: -210, y: -50}, level: 8, exp: 10764/10764, equipments: [basic_amplifying_core]}
+  - {name: rhino, index: 1, position: {x: -65, y: -155}, level: 2, source: delivered}
+  - {name: arclight, index: 2, position: {x: -120, y: -250}, level: 7, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: 140, y: -100}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 135, y: -220}}
+  battle_skills:
+  - {name: sticky_oil_bomb, positions: [{x: 60, y: 140}, {x: 210, y: 265}]}
+red:
+  officers: [advanced_missile_device, advanced_targeting_system, rhino_specialist]
+  techs:
+    crawler: [subterranean_blitz, acidic_explosion, loose_formation, mechanical_rage, impact_drill, replicate]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: crawler, index: 0, position: {x: 310, y: 65}, level: 8, exp: 1513/3027, equipments: [enhancement_module]}
+  - {name: rhino, index: 1, position: {x: 65, y: -75}, level: 2, source: delivered}
+  - {name: phoenix, index: 2, position: {x: -40, y: -120}, level: 5, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 10, y: -220}}
+  battle_skills:
+  - {name: acid_blast, positions: [{x: -250, y: -125}, {x: 110, y: 175}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 600}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+  red:
+    core_damage: 359
+    units:
+    - {index: 0, exp: 1561}
+    - {index: 2, exp: 3944}
+asserts:
+- sql: |
+    SELECT tick, skill_slot, enabled__state, enabled__attack_count,
+           enabled__perform_count
+    FROM units__skills
+    WHERE unit_id = 3 AND skill_slot IN (0, 2)
+      AND tick BETWEEN 111 AND 113
+    ORDER BY tick, skill_slot;
+  rows:
+  - [111, 0, cooling, -1, 0]
+  - [111, 2, idle, -1, 0]
+  - [112, 0, lock, -1, 0]
+  - [112, 2, attack, -1, 0]
+  - [113, 0, lock, -1, 0]
+  - [113, 2, attack, 0, 0]
+ticks: 1154
+hash: 29:dc84e73b3cb8478dd8df0b2c412a1e701f7166dc872f34150cc67f40bd776f8a

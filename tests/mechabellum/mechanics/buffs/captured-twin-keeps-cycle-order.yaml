@@ -1,0 +1,42 @@
+# A Hacker captures an Electromagnetic Twin on tick 41. The twin
+# remains in its origin TeamBuffCycleManager after Vortex 4, while
+# Mobile Power Station targets its new side (excluding Vortex itself).
+# Tick 42 records Vortex 4 buffing Red's Fortress 3 first, then twin 5
+# buffing its new Blue ally Rhino 2.
+# Control: mobile-power-station.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    hacker: [range_enhancement, multi_control]
+  units:
+  - {name: hacker, index: 0, position: {x: 5, y: -45}, level: 3, source: joined}
+  - {name: rhino, index: 1, position: {x: -35, y: -25}, level: 3, source: joined}
+red:
+  techs:
+    vortex: [electromagnetic_twin, mobile_power_station]
+  units:
+  - {name: vortex, index: 0, position: {x: 0, y: -80}, level: 4, source: joined}
+  - {name: fortress, index: 1, position: {x: 40, y: -80}, source: joined}
+outcome:
+  blue:
+    core_damage: 450
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1650}
+    - {index: 1, exp: 1600}
+asserts:
+- sql: |-
+    SELECT source__id,target__id,buff_id FROM events WHERE type='buff_applied' AND buff_id=10001 AND tick=42 ORDER BY ordinal
+  rows:
+  - [4, 3, 10001]
+  - [5, 2, 10001]
+ticks: 193
+hash: 29:266cb06f5e9dd838a6852a0d92f19dfbee2cdddab89dfa67af6372797a711203

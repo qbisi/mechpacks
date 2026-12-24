@@ -1,0 +1,35 @@
+# A missile's splash beside a shield.
+#
+# Blue's missile fires on tick 1 at red's Rhino, which no shield covers, and
+# lands on tick 22. Its 40-metre splash reaches red's shield, centred on the
+# Marksman 102 metres off: the Rhino takes the 5000 and the slow, the shield
+# takes 5000 too, and the Marksman under it nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 1, y: -11}}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}, source: joined}
+  - {name: marksman, index: 1, position: {x: 100, y: -80}, source: joined}
+  contraptions:
+  - {name: shield, index: 2, position: {x: 101, y: -81}}
+outcome:
+  blue:
+    core_damage: 300
+    missiles:
+    - {index: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 50}
+    - {index: 1, exp: 350}
+ticks: 380
+hash: 29:dd8cfcca82f776b1a67f2ae85440fb80df74f2d36415918c9bd4b00862499f75

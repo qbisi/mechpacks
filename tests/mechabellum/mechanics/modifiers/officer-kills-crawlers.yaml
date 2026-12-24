@@ -1,0 +1,32 @@
+# Blue has Berserk Rhino. The catalog entry `officers.berserk_rhino.effect`
+# gives the Rhino a `damage_rate_by_kill_count` of +0.1. Its raw value of
+# 429496729 falls just short of that rate.
+#
+# The Rhino's splash kills Crawlers four, four, three, two, two, three, one,
+# three and two at a time, and its damage climbs with every one: 3560 is
+# 4983 after four, 6407 after eight, up to 12103 after 24, each
+# `3560 × (1 + kills × 0.1)` cut down. The rate is a skill modifier,
+# `damage_rate_by_kill_count`, which the Rhino carries from the first tick.
+# On the last tick the Rhino reads 3560 again: the fight's end clears its
+# kills before the last state is read.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [berserk_rhino]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -145}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red: {core_damage: 200}
+ticks: 303
+hash: 29:7546f312339a6b241b11076255f400d9e41139c93b5bc1ad09e2aa726ac4a122

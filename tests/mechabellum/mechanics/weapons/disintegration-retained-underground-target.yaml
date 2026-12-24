@@ -1,0 +1,53 @@
+# A complete generated layout recorded with the game. Disintegration keeps
+# Sandworm 4 as it burrows, enters attack at 782, and strikes at 843 while
+# that target is still hidden. Self-splash range checks admit retained hidden
+# targets; their selector still applies its ordinary target filter.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 332841237
+round: 2
+blue:
+  officers: [fortified_specialist]
+  techs:
+    abyss: [wreckage_recycling, vertical_sweep, range_enhancement, disintegration, dark_companion, swarm_missiles, photon_coating]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [enhanced_range]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: abyss, index: 0, position: {x: 205, y: -255}, level: 4, exp: 21553/21553}
+  - {name: raiden, index: 1, position: {x: 70, y: -120}, level: 2, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: -140, y: -100}}
+  battle_skills:
+  - {name: nuke, positions: [{x: 165, y: 60}]}
+red:
+  officers: [advanced_shield_device, fortified_specialist, extended_range_stormcaller]
+  techs:
+    stormcaller: [incendiary_bomb]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [enhanced_range]
+  tower_strengthen_levels: [3, 2]
+  units:
+  - {name: stormcaller, index: 0, position: {x: -195, y: -70}, level: 5, equipments: [basic_fire_control_system], source: joined}
+  - {name: sandworm, index: 1, position: {x: 270, y: -40}, level: 6, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: -80, y: -140}}
+  battle_skills:
+  - {name: orbital_bombardment, positions: [{x: -55, y: -30}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 3600}
+  red:
+    core_damage: 562
+    units:
+    - {index: 0, exp: 36}
+    - {index: 1, exp: 2744}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+ticks: 1239
+hash: 29:1d768255d17d480b44e1c87a2222b9a1f52c273a327cc2f4765b094a3e46fc21

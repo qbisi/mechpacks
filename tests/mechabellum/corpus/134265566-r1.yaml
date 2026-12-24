@@ -1,0 +1,56 @@
+# Replay 2324_20260925--134265566, round 1, map 1031. At tick 126 a red
+# Sabertooth whose block has fallen locks blue's Research Center again, and
+# attacks the next block in its line of fire at once: a search that locks a
+# building asks for the wall in the way, as one that locks a unit does.
+
+kind: fight
+source: game
+map_id: 1031
+seed: 505043195
+round: 1
+blue:
+  officers: [giant_specialist]
+  units:
+  - {name: void_eye, index: 0, position: {x: -190, y: -150}, source: joined}
+  - {name: void_eye, index: 1, position: {x: -20, y: -150}, source: joined}
+  - {name: void_eye, index: 2, position: {x: -100, y: -150}, source: joined}
+  - {name: sledgehammer, index: 3, position: {x: -90, y: -115}, rotated: true, source: joined}
+  - {name: sledgehammer, index: 4, position: {x: -180, y: -115}, rotated: true, source: joined}
+  - {name: crawler, index: 5, position: {x: -190, y: -185}, rotated: true, source: joined}
+  - {name: crawler, index: 6, position: {x: -100, y: -185}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+red:
+  officers: [cost_control_specialist]
+  units:
+  - {name: crawler, index: 0, position: {x: 135, y: -190}, source: joined}
+  - {name: crawler, index: 1, position: {x: -140, y: -135}, rotated: true, source: joined}
+  - {name: crawler, index: 2, position: {x: 140, y: -135}, rotated: true, source: joined}
+  - {name: sabertooth, index: 3, position: {x: 95, y: -95}, source: joined}
+  - {name: sabertooth, index: 4, position: {x: -95, y: -95}, source: joined}
+  - {name: arclight, index: 5, position: {x: 140, y: -100}, source: joined}
+  - {name: arclight, index: 6, position: {x: -140, y: -100}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 327}
+    - {index: 1, exp: 74}
+    - {index: 2, exp: 404}
+    - {index: 3, exp: 303}
+    - {index: 4, exp: 158}
+    - {index: 5, exp: 403}
+    - {index: 6, exp: 297}
+  red:
+    core_damage: 561
+    units:
+    - {index: 0, exp: 13}
+    - {index: 1, exp: 265}
+    - {index: 3, exp: 213}
+    - {index: 4, exp: 254}
+    - {index: 5, exp: 163}
+    - {index: 6, exp: 5}
+ticks: 1008
+hash: 29:f92b14a2bec61dc14d09a31f9a377fa09165f040b18e0214468f13f8af8b9cf7

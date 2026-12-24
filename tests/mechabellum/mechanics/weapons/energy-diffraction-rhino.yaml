@@ -1,0 +1,46 @@
+# Energy Diffraction: the Melting Point's four beams beside its own.
+#
+# A Melting Point with Energy Diffraction against a Rhino, the standard
+# `../melting_point/m2-rhino-4242.yaml` with the technology. It
+# takes 30 metres off the main beam (85) and writes its -0.83 on the damage of
+# every skill (`DamageReduceRateBase`): each beam deals 0.17 of its ramp,
+# trunc(trunc(168 × m) × 0.17), 0, 0, 3, 8, 15 and on, and the recorded
+# damage at the first ramp step includes the reduction and reads 0. The
+# four beams are a group whose parent is the main skill, reaching its 85
+# metres and their own 10 beyond: the first prepares a tick after the Rhino
+# comes within 95 metres (t80), before the main beam does within 85 (t89),
+# and the other three start as the first attacks (t86), the group attacking.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    melting_point: [energy_diffraction]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 350}
+asserts:
+- sql: |
+    SELECT skill_slot, enabled__attack_damage
+    FROM units__skills
+    WHERE tick = 1 AND unit_id = 1
+    ORDER BY skill_slot;
+  rows:
+  - [0, 0]
+  - [1, 0]
+  - [2, 0]
+  - [3, 0]
+  - [4, 0]
+ticks: 174
+hash: 29:734ba14f9ece8e2e21614200306ba4974c67ac1165af502117f1f8119cde408c

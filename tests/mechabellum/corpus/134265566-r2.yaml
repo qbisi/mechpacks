@@ -1,0 +1,70 @@
+# Replay 2324_20260925--134265566, round 2, map 1031. Blue's Mustangs stand
+# over two Desert crystals, which take no part in the fight. The RVO tree
+# takes each side's towers and its wall blocks side by side, then the
+# crystals: in that order the tree's node array does not grow on tick 52,
+# and none of red's Crawlers is lost from it.
+
+kind: fight
+source: game
+map_id: 1031
+seed: 505043195
+round: 2
+blue:
+  officers: [giant_specialist]
+  units:
+  - {name: void_eye, index: 0, position: {x: -190, y: -150}, exp: 266/650}
+  - {name: void_eye, index: 1, position: {x: -20, y: -150}, exp: 70/650}
+  - {name: void_eye, index: 2, position: {x: -100, y: -150}, exp: 645/650}
+  - {name: sledgehammer, index: 3, position: {x: -90, y: -115}, exp: 337/1300, rotated: true}
+  - {name: sledgehammer, index: 4, position: {x: -180, y: -115}, exp: 163/1300, rotated: true}
+  - {name: crawler, index: 5, position: {x: -190, y: -185}, exp: 289/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: -100, y: -185}, exp: 201/450, rotated: true}
+  - {name: mustang, index: 7, position: {x: 145, y: -300}, source: joined}
+  - {name: mustang, index: 8, position: {x: -135, y: -300}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+red:
+  officers: [cost_control_specialist]
+  blueprints: [attack_enhancement, defense_enhancement]
+  units:
+  - {name: crawler, index: 0, position: {x: 135, y: -190}, exp: 19/450}
+  - {name: crawler, index: 1, position: {x: -140, y: -135}, exp: 265/450, rotated: true}
+  - {name: crawler, index: 2, position: {x: 140, y: -135}, rotated: true}
+  - {name: sabertooth, index: 4, position: {x: -95, y: -95}, exp: 248/1300}
+  - {name: arclight, index: 5, position: {x: 140, y: -100}, exp: 165/750}
+  - {name: arclight, index: 6, position: {x: -140, y: -100}, exp: 25/750}
+  - {name: crawler, index: 7, position: {x: 140, y: -285}, rotated: true, source: joined}
+  - {name: mustang, index: 8, position: {x: 195, y: -300}, source: joined}
+  - {name: mustang, index: 9, position: {x: -195, y: -300}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  battle_skills:
+  - {name: shield_airdrop, positions: [{x: 135, y: -119}]}
+outcome:
+  blue:
+    core_damage: 402
+    units:
+    - {index: 0, exp: 650}
+    - {index: 1, exp: 76}
+    - {index: 2, exp: 650}
+    - {index: 3, exp: 528}
+    - {index: 4, exp: 392}
+    - {index: 5, exp: 364}
+    - {index: 6, exp: 336}
+    - {index: 7, exp: 252}
+    - {index: 8, exp: 186}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 27}
+    - {index: 1, exp: 299}
+    - {index: 4, exp: 901}
+    - {index: 5, exp: 423}
+    - {index: 6, exp: 278}
+    - {index: 7, exp: 65}
+    - {index: 8, exp: 864}
+    - {index: 9, exp: 715}
+    shields:
+    - {source: battle_skill, ordinal: 0, retained: false}
+ticks: 1286
+hash: 29:9759a45004b3cf79118fa34aeb264e87573fa2697b15358d8f7255c07b276ce5

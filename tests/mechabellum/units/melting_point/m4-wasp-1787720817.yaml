@@ -1,0 +1,21 @@
+# M4: a ground unit that shoots air, against wasps.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 408}
+  red: {core_damage: 350}
+ticks: 414
+hash: 29:596c9b9b4bdb9a2fa92d7b71cbf538aad48faa652d7a988a84011aed216ff638

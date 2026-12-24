@@ -1,0 +1,56 @@
+# Replay 2324_20260925--201370830, round 1, map 1011. Two of blue's units stand 6
+# raw units apart in world z: their identities follow z, the one at x
+# -508953624579 first, and the fight updates them in x order, the other first.
+
+kind: fight
+source: game
+map_id: 1011
+seed: 865572396
+round: 1
+blue:
+  officers: [elite_specialist]
+  units:
+  - {name: arclight, index: 0, position: {x: -90, y: -60}, source: joined}
+  - {name: arclight, index: 1, position: {x: -190, y: -60}, source: joined}
+  - {name: arclight, index: 2, position: {x: 180, y: -210}, source: joined}
+  - {name: steel_ball, index: 3, position: {x: -225, y: -50}, source: joined}
+  - {name: steel_ball, index: 4, position: {x: -125, y: -70}, source: joined}
+  - {name: crawler, index: 5, position: {x: -125, y: -50}, level: 2, source: joined}
+  - {name: crawler, index: 6, position: {x: -225, y: -70}, level: 2, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+red:
+  officers: [fortified_specialist]
+  units:
+  - {name: void_eye, index: 0, position: {x: 80, y: -70}, source: joined}
+  - {name: void_eye, index: 1, position: {x: 180, y: -70}, source: joined}
+  - {name: void_eye, index: 2, position: {x: 280, y: -70}, source: joined}
+  - {name: tarantula, index: 3, position: {x: 85, y: -115}, source: joined}
+  - {name: tarantula, index: 4, position: {x: 185, y: -115}, source: joined}
+  - {name: vortex, index: 5, position: {x: 110, y: -130}, source: joined}
+  - {name: vortex, index: 6, position: {x: 150, y: -130}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+outcome:
+  blue:
+    core_damage: 300
+    units:
+    - {index: 0, exp: 104}
+    - {index: 1, exp: 116}
+    - {index: 2, exp: 400}
+    - {index: 3, exp: 315}
+    - {index: 4, exp: 357}
+    - {index: 5, exp: 79}
+    - {index: 6, exp: 256}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 157}
+    - {index: 1, exp: 144}
+    - {index: 2, exp: 100}
+    - {index: 3, exp: 1225}
+    - {index: 4, exp: 423}
+    - {index: 5, exp: 632}
+    - {index: 6, exp: 270}
+ticks: 2271
+hash: 29:8cdf1b2ac926bf0d901caba2613a1c6ad603739dd566c226d60ca62ff5ae8dfa

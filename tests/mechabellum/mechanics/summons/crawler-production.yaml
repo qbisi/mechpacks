@@ -1,0 +1,29 @@
+# Crawler Production on blue's Melting Point: as `fang-production.yaml`, with
+# eight Crawlers a batch within the Melting Point's radius.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    melting_point: [crawler_production]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -150}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 350
+    units:
+    - {index: 0, exp: 34}
+    - {index: 1, exp: 30}
+ticks: 471
+hash: 29:7ea0622358ea9038c088aa04ba358c0ab0bcbf7712ca4c91d79cf24408cd8dfe

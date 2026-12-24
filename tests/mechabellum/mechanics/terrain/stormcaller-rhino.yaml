@@ -1,0 +1,28 @@
+# Incendiary Bomb on blue's Stormcaller against a Rhino charging it. Every
+# shell of the volley that lands from tick 93 leaves a fire of 5.5 metres
+# where it lands, under blue, the one that strikes the Rhino and the ones
+# that strike nothing alike; the Rhino standing in them takes the fire's 54
+# on ticks 94 and 97, and a third time later. The technology's -20 metres of
+# range are a plain correction.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    stormcaller: [incendiary_bomb]
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 300
+hash: 29:137a01611e2e76f96a7043c8d354b2bd5b93637d3b2704ca74a51e99fd82bf4d

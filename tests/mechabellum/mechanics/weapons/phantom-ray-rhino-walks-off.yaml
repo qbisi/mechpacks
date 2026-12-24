@@ -1,0 +1,28 @@
+# A burst's skill is not checked on the update its last projectile leaves.
+#
+# Blue's Rhino walks past a red Phantom Ray and out of its reach while the
+# Phantom Ray's burst is still releasing. The second projectile leaves at
+# tick 144; that update the game keeps the lock and moves after the Rhino,
+# and the Phantom Ray goes idle, its lock dropped, only at tick 145, when its
+# skill is next checked. Idling on the update the last shot leaves puts it a
+# tick early.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}, source: joined}
+red:
+  units:
+  - {name: phantom_ray, index: 0, position: {x: 5, y: -40}, source: joined}
+outcome:
+  blue: {core_damage: 201}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 157
+hash: 29:620663879b63e35498c21dd06697330dd4311e07e86b45277427e087f64eb036

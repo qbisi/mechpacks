@@ -1,0 +1,29 @@
+# Red has one copy of Advanced Defensive Tactics. The catalog entry
+# `officers.advanced_defensive_tactics.effect` gives every unit a
+# `life_rate` of +0.3.
+# Everything else is `officer-composition-none.yaml`.
+#
+# The Rhino survives both fights. Its remaining life shows how the unit's
+# life bonus rounds. It starts with `19297 * 1.3 = 25086` whole life and
+# takes two hits of 2329 from the Marksman.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  officers: [advanced_defensive_tactics]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 120
+hash: 29:0c98d0bc050d84e69bf15f43eb32911203f439ade2c4cc1e150ad933dd0bbe42

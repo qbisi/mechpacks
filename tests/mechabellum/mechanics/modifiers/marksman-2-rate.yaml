@@ -1,0 +1,28 @@
+# Where does the level sit against a rate correction?
+#
+# `marksman-2.yaml` with Advanced Offensive Tactics, +0.3 of damage rate,
+# on blue. The level and the rate multiply, so their order does not show in
+# the damage; what shows is which channel each is written in: the officer's
+# +0.3 lands in the skill's overlay, and whether the level is an entry there
+# too, or is folded into the base the overlay corrects, is the reading.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  officers: [advanced_offensive_tactics]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, level: 2, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 100}
+ticks: 18
+hash: 29:0643d315b382abf9937781eb51bab70e1e54d58c5e403569b03ac4bebcd3637c

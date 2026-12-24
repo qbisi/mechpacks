@@ -1,0 +1,53 @@
+# Orbital Javelin kills all four enemy Stormcallers at 62, with their
+# projectiles still in flight. Typhoon 2 completes its legal short beacon
+# after the skill manager has already updated at 78: motion stays moving
+# that tick and becomes idle at 79. Typhoon 1 follows at 84-85.
+# Control: ../battle_skill/beacon-reassembled-typhoon.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -100}, level: 2}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: 0, y: -100}, {x: 40, y: -100}, {x: 40, y: -100}]}
+  - {name: orbital_javelin, positions: [{x: -5, y: 80}]}
+red:
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -80}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 250}
+asserts:
+- sql: |
+    SELECT tick, object__id, source__kind, source__id, reason
+    FROM ev_unit_died ORDER BY tick, ordinal;
+  rows:
+  - [62, 3, battle_skill, 2, combat]
+  - [62, 4, battle_skill, 2, combat]
+  - [62, 5, battle_skill, 2, combat]
+  - [62, 6, battle_skill, 2, combat]
+- sql: |
+    SELECT tick, unit_id, motion_state, velocity__x, velocity__z
+    FROM units
+    WHERE
+      (unit_id = 2 AND tick BETWEEN 77 AND 79)
+      OR (unit_id = 1 AND tick BETWEEN 83 AND 85)
+    ORDER BY
+      tick,
+      unit_id;
+  rows:
+  - [77, 2, moving, 38651501034, 0]
+  - [78, 2, moving, 38651501034, 0]
+  - [79, 2, idle, 38651501034, 0]
+  - [83, 1, moving, 38647827153, 591810570]
+  - [84, 1, moving, 38653333695, 591894891]
+  - [85, 1, idle, 38653333695, 591894891]
+ticks: 91
+hash: 29:1807ad6ed74944bc8e94bf3abf4a0080b8951a8a0639f3efc860287b30b38133

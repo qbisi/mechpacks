@@ -1,0 +1,35 @@
+# Final Blitz switched off: a Rhino that dies with its technologies disabled
+# does not explode.
+#
+# Electromagnetic Shots hold the Rhino's technologies off as it dies at t148;
+# its death strikes nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    rhino: [final_blitz]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -125}, source: joined}
+red:
+  techs:
+    marksman: [electromagnetic_shot]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -40}, source: joined}
+  - {name: marksman, index: 1, position: {x: 40, y: -40}, source: joined}
+  - {name: marksman, index: 2, position: {x: -40, y: -40}, source: joined}
+  - {name: sledgehammer, index: 3, position: {x: 5, y: -80}, source: joined}
+outcome:
+  blue: {core_damage: 500}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 250}
+    - {index: 1, exp: 50}
+    - {index: 2, exp: 50}
+    - {index: 3, exp: 50}
+ticks: 148
+hash: 29:8802aefa833847c9ecbadd00c5299428892639327922fa41ca9f46a5c2b3cb59

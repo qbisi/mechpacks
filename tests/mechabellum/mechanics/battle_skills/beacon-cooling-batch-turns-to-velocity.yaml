@@ -1,0 +1,73 @@
+# Mountain 12 loses its weapon-batch lock at 74 and starts turning towards
+# velocity at 75. It acquires lock 9 at 85 and reverses its turn.
+# Control: beacon-keeps-extra-attacker-direction.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1209761363
+round: 4
+blue:
+  officers: [quick_teleport, advanced_offensive_tactics, typhoon_specialist, strike_hound]
+  techs:
+    hound: [armor_enhancement, fire_extinguisher, range_enhancement, mechanical_rage, incendiary_bomb, chamber_compression]
+  blueprints: [attack_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  units:
+  - {name: typhoon, index: 0, position: {x: 80, y: -70}, source: delivered}
+  - {name: hound, index: 1, position: {x: 310, y: 250}, level: 2, equipments: [basic_fire_control_system], travelling: true, source: joined}
+  - {name: phoenix, index: 2, position: {x: 190, y: -120}, level: 6, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: 140, y: -100}}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: -195, y: -295}}
+  battle_skills:
+  - {name: lightning_storm, positions: [{x: -290, y: 180}]}
+red:
+  officers: [advanced_missile_device, quick_teleport, rhino_specialist, improved_phoenix]
+  blueprints: [attack_enhancement]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  tower_strengthen_levels: [1, 4]
+  units:
+  - {name: rhino, index: 0, position: {x: 245, y: -255}, level: 2, source: delivered}
+  - {name: phoenix, index: 1, position: {x: -320, y: 40}, level: 5, equipments: [dominion_core], travelling: true, source: joined}
+  - {name: mountain, index: 2, position: {x: -75, y: -135}, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 235, y: -290}}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: -50, y: -110}, {x: 93, y: 28}, {x: -45, y: -20}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 2, exp: 3600}
+  red:
+    core_damage: 200
+    units:
+    - {index: 2, exp: 600}
+asserts:
+- sql: |
+    SELECT tick, turret_rotation, mech_lock_target__id
+    FROM units
+    WHERE
+      unit_id = 12
+      AND tick BETWEEN 73 AND 85
+    ORDER BY
+      tick;
+  rows:
+  - [73, 730484682815, 4]
+  - [74, 730484682815, null]
+  - [75, 741222101015, null]
+  - [76, 751959519215, null]
+  - [77, 762696937415, null]
+  - [78, 773434355615, null]
+  - [79, 784171773815, null]
+  - [80, 794909192015, null]
+  - [81, 805646610215, null]
+  - [82, 816384028415, null]
+  - [83, 827121446615, null]
+  - [84, 837858864815, null]
+  - [85, 827121446615, 9]
+ticks: 110
+hash: 29:78b4ba0a42ec51d09a1bf221a52e0b157f36c98211f05f0663eec9a3982ce60f

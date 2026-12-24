@@ -1,0 +1,29 @@
+# Fire Extinguisher on blue's five Hounds, which walk through red's Acid
+# Blast and then its Smoke Bomb. Both kinds lose cells under the Hounds as
+# fire does; the acid the Hounds cross at its centre has none left on
+# tick 106, and goes as its grid is depleted.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    hound: [fire_extinguisher]
+  units:
+  - {name: hound, index: 0, position: {x: 0, y: -60}, source: joined}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -150}, source: joined}
+  battle_skills:
+  - {name: acid_blast, positions: [{x: -60, y: 0}, {x: 60, y: 0}]}
+  - {name: smoke_bomb, positions: [{x: -60, y: -40}, {x: 60, y: -40}]}
+outcome:
+  blue: {core_damage: 350}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 284
+hash: 29:574e2f71e1895ca11917f87c720b892160199ec87e4df83d7715d55e2d3bdfeb

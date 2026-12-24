@@ -1,0 +1,102 @@
+# EMP disables Multi Control while its extra beams are winding up.
+# At t334 Hacker 2 loses its technology. Its disabled beams retain their
+# control entries at t335 and finish their pending blows with their own
+# damage reduction: t336 adds 79 control power to Mustangs 4 and 6, while
+# slot 1 damages shield 4 for 23. Main-skill reduction is removed by EMP;
+# the extra skills' copies remain. The complete generated battle repeats
+# 619 ticks and settles blue core damage 537, rather than 554 when pending
+# beams were stopped early. Control: ../control/grouped-windup-count.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 336032711
+round: 4
+blue:
+  officers: [advanced_shield_device, advanced_offensive_tactics]
+  techs:
+    hacker: [barrier, enhanced_control, electromagnetic_interference, range_enhancement, multi_control]
+  energy_tower_skills: [enhanced_range]
+  units:
+  - {name: hacker, index: 0, position: {x: 65, y: -195}, level: 5, rotated: true, equipments: [basic_heavy_armor], source: joined}
+  - {name: hacker, index: 1, position: {x: 215, y: -135}, level: 6, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 20, y: -220}}
+  battle_skills:
+  - {name: mobilize_battleship, positions: [{x: -175, y: -190}]}
+red:
+  officers: [advanced_defensive_tactics, advanced_power_system, mass_produced_melting_point]
+  techs:
+    melting_point: [energy_absorption, electromagnetic_barrage, energy_diffraction, crawler_production, armor_enhancement, range_enhancement]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: melting_point, index: 0, position: {x: -70, y: -30}, level: 8, exp: 4709/9418, rotated: true, equipments: [barrier]}
+  - {name: mustang, index: 1, position: {x: -225, y: -190}, level: 9, source: joined}
+  constructions:
+  - {name: anti_armor_turret, index: 1, position: {x: 140, y: -100}}
+  battle_skills:
+  - {name: orbital_javelin, positions: [{x: 295, y: 250}]}
+outcome:
+  blue:
+    core_damage: 537
+    units:
+    - {index: 0, exp: 28}
+    - {index: 1, exp: 614}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 9418}
+    - {index: 1, exp: 2178}
+asserts:
+- sql: |-
+    SELECT tick,unit_id,control__progress FROM units WHERE unit_id IN (4,6,9) AND tick BETWEEN 334 AND 338 ORDER BY tick,unit_id
+  rows:
+  - [334, 4, 1583]
+  - [334, 6, 3008]
+  - [334, 9, 1583]
+  - [335, 4, 1583]
+  - [335, 6, 3008]
+  - [335, 9, 1583]
+  - [336, 4, 1662]
+  - [336, 6, 3087]
+  - [336, 9, 1583]
+  - [337, 4, null]
+  - [337, 6, 3087]
+  - [337, 9, 1583]
+  - [338, 4, null]
+  - [338, 6, 3555]
+  - [338, 9, 1662]
+- sql: |-
+    SELECT tick,unit_id,ordinal,id FROM units__control__sources WHERE unit_id IN (4,6,9) AND id=2 AND tick BETWEEN 334 AND 338 ORDER BY tick,unit_id,ordinal
+  rows:
+  - [334, 4, 0, 2]
+  - [334, 6, 0, 2]
+  - [334, 6, 1, 2]
+  - [334, 9, 0, 2]
+  - [335, 4, 0, 2]
+  - [335, 6, 0, 2]
+  - [335, 6, 1, 2]
+  - [335, 9, 0, 2]
+  - [336, 4, 0, 2]
+  - [336, 6, 0, 2]
+  - [336, 6, 1, 2]
+  - [336, 9, 0, 2]
+  - [337, 6, 0, 2]
+  - [337, 9, 0, 2]
+  - [338, 6, 0, 2]
+  - [338, 9, 0, 2]
+- sql: |-
+    SELECT tick,unit_id,skill_slot,has_enabled FROM units__skills WHERE unit_id=2 AND skill_slot>0 AND tick=336 ORDER BY skill_slot
+  rows:
+  - [336, 2, 1, 0]
+  - [336, 2, 2, 0]
+  - [336, 2, 3, 0]
+  - [336, 2, 4, 0]
+- sql: |-
+    SELECT tick,source__id,target__kind,target__id,amount,skill_slot FROM events WHERE tick=336 AND type='damage' AND source__id=2 ORDER BY ordinal
+  rows:
+  - [336, 2, shield, 4, 23, 1]
+ticks: 619
+hash: 29:2401db9d73db963573109b32ae0a5d3c7fcec91fcfb21c2f2a45def91a1a7cd8

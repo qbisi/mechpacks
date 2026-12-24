@@ -1,0 +1,28 @@
+# `tests/hound/m1-mirror-1787720817.yaml` on Desert, map 1001, which
+# names map_1V1Desert_default: 458 ticks, where the Training Ground's is 395.
+# Nothing but the map differs, so what parts the two is the map's crystals of
+# collider priority 3, immovable agents on the RVO tree that stand only on
+# blue's half.
+
+kind: fight
+source: game
+map_id: 1001
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: hound, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: hound, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 40
+    units:
+    - {index: 0, exp: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 395
+hash: 29:8215d1152da4422c5eaede62883a9a1736a65e781b48086b6ad529623f462ac9

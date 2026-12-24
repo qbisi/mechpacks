@@ -1,0 +1,40 @@
+# Three buffs on one Rhino, each taking back only what it wrote.
+#
+# The Rhino runs its own Combat Evolvement from the first tick, the Vortex's
+# Mobile Power Station from the ninth, and the enemy Wraith's Degeneration
+# Beam from t82. The Vortex dies at t317, and the Rhino's 10001 runs out at
+# t356 while the other two keep their rates until it dies at t377.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    rhino: [combat_evolvement]
+    vortex: [mobile_power_station]
+  units:
+  - {name: vortex, index: 0, position: {x: 0, y: -120}, source: joined}
+  - {name: rhino, index: 1, position: {x: 35, y: -115}, source: joined}
+  - {name: marksman, index: 2, position: {x: -40, y: -120}, source: joined}
+red:
+  techs:
+    wraith: [degeneration_beam]
+  units:
+  - {name: wraith, index: 0, position: {x: 5, y: -105}, source: joined}
+  - {name: rhino, index: 1, position: {x: 45, y: -115}, source: joined}
+  - {name: crawler, index: 2, position: {x: -35, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 450
+    units:
+    - {index: 0, exp: 46}
+    - {index: 1, exp: 146}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    - {index: 1, exp: 500}
+ticks: 384
+hash: 29:b5efcd9f3097d9f965e1d01cc8d9cbf44a027fef86d66ae0a6542ad6efab561f

@@ -1,0 +1,28 @@
+# Missile Interception on the War Factory: four interceptors that stand where
+# it stands, each locking and attacking on its own.
+#
+# Two of them take a rocket each at t25, and they take 52 in all, the last at
+# t193; the War Factory's main skill never locks.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    war_factory: [missile_interceptor]
+  units:
+  - {name: war_factory, index: 0, position: {x: 5, y: -125}, source: joined}
+red:
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -40}, source: joined}
+  - {name: stormcaller, index: 1, position: {x: -55, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+  red: {core_damage: 500}
+ticks: 251
+hash: 29:30b1fd017224ac12d7e7e9821a8a017e8b8d51291f401865b8b68638ca31a0de

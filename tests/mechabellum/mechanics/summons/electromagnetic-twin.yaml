@@ -1,0 +1,31 @@
+# Electromagnetic Twin on blue's Vortex: a technology's production line that
+# makes a Vortex Mirage 25 metres behind its Vortex as the fight starts, by a
+# transition (`appearType` 5), in `SupportUnitPositionSpace.None`, which turns
+# its offset by the Vortex's root as `Parent` does
+# (`SpecialSupportUnitData.GetRotation`). The row corrects its make
+# (`SupportUnitCreator.CreateMech`): a life rate of -1, which leaves the
+# Mirage the 1 point of life `FightMech.CalculateMaxLife` keeps at the least,
+# and a damage rate of -0.7 on its main skill. The Mirage outlives its Vortex.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    vortex: [electromagnetic_twin]
+  units:
+  - {name: vortex, index: 0, position: {x: 0, y: -120}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue: {core_damage: 300}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 258
+hash: 29:f7863406ed87273cc5e105e20c248cf05c029f09123b8e9364300f4db72ab8d2

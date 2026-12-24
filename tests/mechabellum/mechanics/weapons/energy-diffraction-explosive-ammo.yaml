@@ -1,0 +1,26 @@
+# Explosive Ammo's splash on Energy Diffraction, a skill with a damage rate
+# that holds the main skill's `DataSet`: `energy-diffraction-rhino.yaml`
+# with the item, its splash read by `FightSkill.GetSplashRange` as the main
+# skill's is.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    melting_point: [energy_diffraction]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -100}, equipments: [explosive_ammo], source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 350}
+ticks: 174
+hash: 29:55b72c25b8b7255cf03d54391961b6952d85c266c9e25b44b393239f2868b9ef

@@ -1,0 +1,32 @@
+# Does the written range act in the fight?
+#
+# `laser-sights.yaml` reads +20 in the overlay and 160 in `derived`, but
+# both units there start 100 metres apart, inside 140, so the recording is
+# the control's tick for tick. Here red's Arclight starts at world (0, 120),
+# 170 metres from blue's Marksman, 153 edge to edge with the radii of 8 and
+# 9 taken off: inside 160 and outside 140, so a Marksman whose range acts
+# opens fire where it stands, and one whose range is only written walks
+# thirteen metres first. `far-control.yaml` is the same without the
+# item.
+#
+# Laser Sights at 170 m: the range acts, and the first shot comes sooner.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, equipments: [laser_sights], source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -120}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 100}
+ticks: 140
+hash: 29:b6d89b65d04558a8a6258ff35c7a8bb69e00cbb39074d8bb827345c983c4ccfd

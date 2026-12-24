@@ -1,0 +1,31 @@
+# What a missile's hit writes on a unit it does not kill.
+#
+# Blue's missile fires on tick 1 at red's Rhino and lands on tick 22 for its
+# 5000. The hit writes the missile's buff 20001 on the Rhino, after the damage
+# and before the projectile's removal: its move speed falls by 0.65 in the
+# buff channel for 280 ticks, and the buff expires on tick 302.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 1, y: -11}}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}, source: joined}
+outcome:
+  blue:
+    core_damage: 200
+    missiles:
+    - {index: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 391
+hash: 29:7a24d9d2fa0b193e4f78fa9b0dc24ac5d3753a681b85ba99af3d52c9afebdf47

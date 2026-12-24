@@ -1,0 +1,34 @@
+# A Marksman with Electromagnetic Shot shooting a Rhino with Armor
+# Enhancement.
+#
+# Each hit adds buff 1002 to the Rhino, as written by the Marksman, and the
+# first switches its technologies off as it is written: that hit lands as
+# 2269, Armor Enhancement taking its 60 off (t68), and every later one whole,
+# 2329. The buff's four seconds never run out between hits, and the fight's
+# end clears it (t262).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    marksman: [electromagnetic_shot]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+red:
+  techs:
+    rhino: [armor_enhancement]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: wasp, index: 1, position: {x: 65, y: -100}, source: joined}
+outcome:
+  blue: {core_damage: 404}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 50}
+    - {index: 1, exp: 150}
+ticks: 262
+hash: 29:fcae836a6d494c049f1165b6987f2d3b81e40ef8f43ce8ded2a9fd7e13f98202

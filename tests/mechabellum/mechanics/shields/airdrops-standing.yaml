@@ -1,0 +1,29 @@
+# Shield Airdrops an earlier round left standing.
+#
+# Each side holds one from an earlier round. Both stand from the fight's
+# first tick, full, and take the other side's shots as a contraption's shield
+# does.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}}
+  battle_skills:
+  - {name: shield_airdrop, standing: {position: {x: 0, y: -60}}}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}}
+  battle_skills:
+  - {name: shield_airdrop, standing: {position: {x: 60, y: 20}}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 100}
+ticks: 132
+hash: 29:7ecfd0c442a64ac327de05987542175531ea4ac932c76b87b9109b366bd00bc9

@@ -1,0 +1,31 @@
+# Ignite by chance: a Fire Badger's hits burn a Rhino 70% of the time.
+#
+# Fire Badger's Ignite has a probability of 0.7, 699 thousandths once
+# truncated. Of the 236 hits on the Rhino, 164 add the buff, each drawn from
+# the Rhino's side's stream, and the burns keep Field Maintenance off
+# throughout. The Rhino wins at t301. Drawn from the Fire Badger's side
+# instead, the simulator parts from this recording at t98.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    fire_badger: [ignite]
+  units:
+  - {name: fire_badger, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  techs:
+    rhino: [field_maintenance]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 402}
+ticks: 301
+hash: 29:eb1fe8ec2e8fac14fb0c631a82f2f64083f7620d57fdd4bf5164bb15b4db544c

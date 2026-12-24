@@ -1,0 +1,63 @@
+# Replay 2324_20260925--201373545, round 1, map 1021: 140 RVO agents on the
+# first tree. It showed four divergences. At the first RVO boundary no unit
+# has a neighbour, because the split that grows the quadtree's node array
+# loses the agents inserted before it (tick 8). A red Sledgehammer whose lock
+# dies behind a wall searches again at once (tick 189). A blue Steel Ball
+# under a lost tower's debuff whose beam takes no life records no damage
+# (tick 787). A blue Steel Ball's beam fells red's Research Center at tick
+# 887, and red, updated after blue, counts the buff from the next tick: it
+# ends at tick 1067.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 953550766
+round: 1
+blue:
+  officers: [quick_supply_specialist]
+  units:
+  - {name: fang, index: 0, position: {x: -140, y: -135}, rotated: true, source: joined}
+  - {name: fang, index: 1, position: {x: 50, y: -135}, rotated: true, source: joined}
+  - {name: fang, index: 2, position: {x: 140, y: -135}, rotated: true, source: joined}
+  - {name: steel_ball, index: 3, position: {x: -215, y: -230}, source: joined}
+  - {name: steel_ball, index: 4, position: {x: 215, y: -230}, source: joined}
+  - {name: marksman, index: 5, position: {x: -100, y: -170}, source: joined}
+  - {name: marksman, index: 6, position: {x: 100, y: -170}, source: joined}
+  - {name: marksman, index: 7, position: {x: 180, y: -170}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+red:
+  officers: [speed_specialist]
+  units:
+  - {name: arclight, index: 0, position: {x: 210, y: -150}, source: joined}
+  - {name: arclight, index: 1, position: {x: 140, y: -150}, source: joined}
+  - {name: arclight, index: 2, position: {x: 70, y: -150}, source: joined}
+  - {name: sledgehammer, index: 3, position: {x: 185, y: -130}, source: joined}
+  - {name: sledgehammer, index: 4, position: {x: 95, y: -130}, source: joined}
+  - {name: crawler, index: 5, position: {x: 140, y: -205}, rotated: true, source: joined}
+  - {name: crawler, index: 6, position: {x: 290, y: -285}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+outcome:
+  blue:
+    core_damage: 284
+    units:
+    - {index: 0, exp: 95}
+    - {index: 1, exp: 82}
+    - {index: 3, exp: 43}
+    - {index: 4, exp: 562}
+    - {index: 5, exp: 123}
+    - {index: 6, exp: 258}
+    - {index: 7, exp: 450}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 372}
+    - {index: 1, exp: 353}
+    - {index: 2, exp: 199}
+    - {index: 3, exp: 346}
+    - {index: 4, exp: 254}
+    - {index: 5, exp: 192}
+    - {index: 6, exp: 450}
+ticks: 1385
+hash: 29:67c68cd0a3da3426bef17f2e9c3245cfa5ab58eeeeb138bb47bc67b28c4c9024

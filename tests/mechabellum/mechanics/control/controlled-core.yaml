@@ -1,0 +1,47 @@
+# A Dominion Core Hacker leaves its original side on tick 37. Its important
+# modifier is removed and its side loses the four remaining Steel Balls.
+# Native and simulator recordings agree for all 38 ticks. Rows from game.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 536648839
+round: 2
+blue:
+  officers: [fortified_hacker]
+  units:
+  - {name: hacker, index: 0, position: {x: 5, y: -25}, level: 9, source: joined}
+red:
+  units:
+  - {name: hacker, index: 0, position: {x: 5, y: -25}, equipments: [dominion_core], source: joined}
+  - {name: steel_ball, index: 1, position: {x: 105, y: -50}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 250}
+asserts:
+- sql: |-
+    SELECT tick,unit_id,team_id,life__current,life__maximum FROM units WHERE unit_id=2 AND tick BETWEEN 36 AND 38 ORDER BY tick
+  rows:
+  - [36, 2, 1, 6498, 6498]
+  - [37, 2, 0, 3249, 3249]
+  - [38, 2, 0, 3249, 3249]
+- sql: |-
+    SELECT tick,unit_id,enabled__attack_damage FROM units__skills WHERE unit_id=2 AND tick BETWEEN 36 AND 38 ORDER BY tick,skill_slot
+  rows:
+  - [36, 2, 1]
+  - [37, 2, 1]
+  - [38, 2, 1]
+- sql: |-
+    SELECT tick, type, object__id, reason, source__id, source_team_id, new_team_id
+    FROM events WHERE type IN ('unit_died', 'unit_team_changed') ORDER BY tick, ordinal
+  rows:
+  - [37, unit_team_changed, 2, null, null, null, 0]
+  - [37, unit_died, 3, 2, 2, 1, null]
+  - [37, unit_died, 4, 2, 2, 1, null]
+  - [37, unit_died, 5, 2, 2, 1, null]
+  - [37, unit_died, 6, 2, 2, 1, null]
+ticks: 38
+hash: 29:512871aded294ddcd476c741ff08a73828541a26daa23797af2202ab89d35167

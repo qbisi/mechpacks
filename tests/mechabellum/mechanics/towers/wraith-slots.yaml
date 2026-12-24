@@ -1,0 +1,30 @@
+# Both fight skills on a blue Wraith, against two Marksmen and a Fang. The
+# recording writes the +15 of range into each of the Wraith's four skill
+# slots, not only its main one, and +3 into its speed.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: wraith, index: 1, position: {x: 65, y: -145}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -60, y: -150}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -150}, source: joined}
+  - {name: fang, index: 2, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 200
+    units:
+    - {index: 1, exp: 216}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 150}
+    - {index: 1, exp: 450}
+ticks: 330
+hash: 29:db808e680eccb40804e8ff88063ebb9c7ae5f8a7bb01b3cf2168906655925c17

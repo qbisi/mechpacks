@@ -1,0 +1,31 @@
+# Anti-Aircraft Ammunition with Spider Mine: the mine's skill turns onto
+# aircraft too.
+#
+# The row's extraSkillEffect adds the same 1 to the Spider Mine skill's
+# air_attack_value, slot 1 of the recording. That skill, whose row attacks
+# neither domain, now attacks aircraft only, and every search it makes
+# takes the Overlord; the mines it lays still go off under the Arclight.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    tarantula: [anti_aircraft_ammunition, spider_mine]
+  units:
+  - {name: tarantula, index: 0, position: {x: 5, y: -105}, source: joined}
+red:
+  units:
+  - {name: overlord, index: 0, position: {x: -35, y: -75}, source: joined}
+  - {name: arclight, index: 1, position: {x: 30, y: -80}, source: joined}
+outcome:
+  blue: {core_damage: 500}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 306}
+    - {index: 1, exp: 118}
+ticks: 264
+hash: 29:cdf2ad9882952bf96a01a7cf914323d941e097aec4631b225fc1c1f9c6b68881

@@ -1,0 +1,24 @@
+# A summon that flies in.
+#
+# Blue releases Mobilize Battleship. The Overlord is made on tick 28, 70
+# metres over the release point, joins on tick 48 without dealing any damage,
+# and moves from tick 56.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -100, y: -150}, source: joined}
+  battle_skills:
+  - {name: mobilize_battleship, positions: [{x: 0, y: -60}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue: {core_damage: 0}
+  red: {core_damage: 200}
+ticks: 161
+hash: 29:1e6c9b8e6ccf9a411618c874761fdd2ad3d81d19a3fec84020b2fa69ed9826c2

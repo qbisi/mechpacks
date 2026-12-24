@@ -1,0 +1,28 @@
+# What does a unit's level do to its numbers?
+#
+# The pinned `../marksman/vs-arclight.yaml` fight with
+# blue's Marksman at level 2 and nothing else changed. The Arclight has 4813
+# of life: a level-1 Marksman needs three shots, a doubled one two, so the
+# fight is shorter and the Marksman takes fewer hits, and what the recording
+# holds of it on its first tick, its life and its damage, is the level and
+# nothing else.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, level: 2, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 100}
+ticks: 83
+hash: 29:511405b16e407df6a9f5d9b5db2b4c19e12810775b83e095cc4fde46a636b695

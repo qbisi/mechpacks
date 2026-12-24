@@ -1,0 +1,24 @@
+# M1: the mirror. One formation each, 200 m apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: -5, y: -100}, source: joined}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: -5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 40
+    units:
+    - {index: 0, exp: 320}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+ticks: 1130
+hash: 29:bad65cc88165994cfc7d5a244023e4776d51de66520888dc616e482e5a262cf5

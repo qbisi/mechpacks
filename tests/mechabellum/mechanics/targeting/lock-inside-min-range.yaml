@@ -1,0 +1,39 @@
+# A Stormcaller whose live lock walks inside its minimum range searches on
+# where every candidate stands now, not on the tick's start.
+#
+# Blue's Rhino runs at three red Stormcallers, whose minimum range is 70 m,
+# with blue's interceptor behind it as the only other target. At tick 13 the
+# Rhino, which blue moved first, stands inside unit 11's minimum range, where
+# the tick began with it outside; the game's unit 11 takes the interceptor
+# (building 3) that tick and goes on attacking, and unit 12 does the same at
+# tick 16. Scoring the tick's start answers the Rhino again, fails the check,
+# and leaves the unit idle for a tick before it takes the interceptor.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 5, y: -145}}
+red:
+  units:
+  - {name: stormcaller, index: 0, position: {x: -55, y: -40}, source: joined}
+  - {name: stormcaller, index: 1, position: {x: 5, y: -40}, source: joined}
+  - {name: stormcaller, index: 2, position: {x: 65, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1150}
+    interceptors:
+    - {index: 0, retained: false}
+  red:
+    core_damage: 200
+    units:
+    - {index: 2, exp: 200}
+ticks: 689
+hash: 29:601a416684f7d94376fc8bd078ad3e6a6f465ae3f4f9017bf804fc9c3a6f723d

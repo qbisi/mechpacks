@@ -1,0 +1,33 @@
+# A missile's projectile flying into a shield.
+#
+# Blue's missile fires on tick 1 at red's Rhino, which stands under red's
+# shield. The projectile is taken where it crosses the shield's surface on
+# tick 13: the shield loses the missile's 5000, the Rhino takes nothing and
+# no slow, and the removal names the shield.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 1, y: -11}}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}, source: joined}
+  contraptions:
+  - {name: shield, index: 1, position: {x: 1, y: -81}}
+outcome:
+  blue:
+    core_damage: 200
+    missiles:
+    - {index: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 213
+hash: 29:572e6a592016d5b8eb569a7ccf27c5ed6e2b326c859105a132e9e54e9a08a8b3

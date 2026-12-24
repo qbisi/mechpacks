@@ -1,0 +1,35 @@
+# Kinetic Charge on two squads of Steel Balls that stop to fight Crawlers.
+#
+# Each Steel Ball's stack grows while it rolls, 10 to 12 by the time it
+# stops near t110, and holds while it stands and fights.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    steel_ball: [kinetic_charge]
+  units:
+  - {name: steel_ball, index: 0, position: {x: 5, y: -170}, source: joined}
+  - {name: steel_ball, index: 1, position: {x: 65, y: -170}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -60}, source: joined}
+  - {name: crawler, index: 1, position: {x: 65, y: -60}, source: joined}
+  - {name: fortress, index: 2, position: {x: 40, y: -200}, source: joined}
+outcome:
+  blue:
+    core_damage: 406
+    units:
+    - {index: 0, exp: 114}
+    - {index: 1, exp: 158}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 233}
+    - {index: 1, exp: 450}
+    - {index: 2, exp: 133}
+ticks: 642
+hash: 29:fcded75b71109bf7d1f2f020545cf549a73b2799740caa3d8d6a6de5ccfcc89c

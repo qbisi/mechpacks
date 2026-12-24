@@ -1,0 +1,35 @@
+# Replicate: a Marksman killed under a Crawler's buff leaves Crawlers.
+#
+# The Crawlers' hits add buff 2010 to the Marksman, and the last adds it to
+# the Marksman it kills. As it dies at t293 the buff summons Crawlers of the
+# Crawler's side where it stood: max(1, (8 / 2) ^ 1.5), the whole part, is 7,
+# FPoint.Pow giving 7.99999998. They join at once, scattered within the
+# Marksman's 8 metres and numbered by position. All seven have the buff's
+# source, Crawler 24, as parent and no formation. They first move at t300.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    crawler: [replicate]
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -120}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -120}, source: joined}
+  - {name: fortress, index: 1, position: {x: 70, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 350
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 46}
+    - {index: 1, exp: 202}
+ticks: 492
+hash: 29:18bed6b7c3453555d6f99bfbaf5e319bca0073bb63e2daaffcb50cce2b61db4a

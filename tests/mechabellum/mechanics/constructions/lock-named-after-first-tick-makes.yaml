@@ -1,0 +1,41 @@
+# Blue's Rapid-Fire Turret locks red's Fortress as tick 1 begins, before
+# Fang Production makes its eight Fangs. The Fortress keeps deployment ID 2
+# in the turret's lock and in the first snapshot. The Fangs join on that
+# tick as units 3 through 10, with the Fortress as parent and no formation.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -250}, source: joined}
+  constructions:
+  - {name: rapid_fire_turret, index: 1, position: {x: -140, y: -100}}
+red:
+  techs:
+    fortress: [fang_production]
+  units:
+  - {name: fortress, index: 0, position: {x: 80, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 354
+    units:
+    - {index: 0, exp: 48}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 520}
+asserts:
+- sql: |
+    SELECT b.skill__lock_target__id, u.unit_type_id
+    FROM buildings b
+    JOIN units u ON u.unit_id = b.skill__lock_target__id AND u.tick = b.tick
+    WHERE
+      b.has_skill
+      AND b.tick = 1;
+  rows:
+  - [2, 1]
+ticks: 475
+hash: 29:d742339c8e5e9613c584cb4d040c51f52cec23e63f1d1896381f870949c88b3d

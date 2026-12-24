@@ -1,0 +1,29 @@
+# Sledgehammer Production on red's War Factory: as
+# `steel-ball-production.yaml`, a Sledgehammer every 6.6 seconds, on the side
+# that faces the other way, so each offset is turned half a circle.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+red:
+  techs:
+    war_factory: [sledgehammer_production]
+  units:
+  - {name: war_factory, index: 0, position: {x: 5, y: -145}, source: joined}
+outcome:
+  blue:
+    core_damage: 520
+    units:
+    - {index: 1, exp: 80}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+ticks: 349
+hash: 29:7ec6eb83a70c2705a15ef90f34321ce78dc544905ecc35c88dff8a10cdf44764

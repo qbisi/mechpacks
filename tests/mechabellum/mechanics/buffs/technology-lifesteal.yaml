@@ -1,0 +1,29 @@
+# Energy Absorption on blue's Steel Ball, against the Rhino of
+# `../steel_ball/m2-rhino-4242.yaml`. The technology writes +0.4 of
+# life, and each beam hands the Steel Ball back 0.8 of the life it took: a
+# beam of 148 gives back 118, the whole part of 118.4.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    steel_ball: [energy_absorption]
+  units:
+  - {name: steel_ball, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red:
+    core_damage: 150
+    units:
+    - {index: 0, exp: 100}
+ticks: 179
+hash: 29:fe61807c74943aa960ff75669afc485e4377ff97c08d4bea07f8094da140f6f4

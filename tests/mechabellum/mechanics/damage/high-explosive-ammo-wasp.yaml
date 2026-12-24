@@ -1,0 +1,26 @@
+# High-Explosive Ammo on blue's Wasp against two Crawler formations: 7 metres
+# of splash on its skill, which reads 7 where it read 0, and 30% off its
+# damage. A shot that struck one Crawler strikes those around it, up to 8 on one tick.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    wasp: [high_explosive_ammo]
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -70}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 384}
+  red: {core_damage: 204}
+ticks: 404
+hash: 29:dc1764d9ac211e23ed534abb81822cf4c7133b82c5798c9384d383928bc20057

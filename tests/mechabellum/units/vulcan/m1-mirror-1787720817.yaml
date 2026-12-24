@@ -1,0 +1,21 @@
+# M1: the mirror. One formation each, 200 m apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: vulcan, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: vulcan, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue: {core_damage: 0}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 800}
+ticks: 956
+hash: 29:6586fc1235e508734cbfffbb4787088ddc4fc2398121d36486e2766c1afccbf2

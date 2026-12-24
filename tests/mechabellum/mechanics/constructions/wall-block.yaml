@@ -1,0 +1,70 @@
+# Does a Defensive Wall stop the other side?
+#
+# `wall-passage.yaml` asks the same question of the side that placed it. This
+# is the other half: red's Crawlers start at world `(-145, 20)` and blue's
+# Marksman stands at world `(-140, -100)`, directly behind the middle block of
+# blue's wall, so the shortest path between them runs through the wall and a
+# Crawler that goes around it went around it on purpose.
+#
+# Nothing else is within reach of either.
+#
+# Twenty-four Crawlers pushed along the wall as they strike it change blocks
+# between blows, go straight on when a block they had not yet struck falls,
+# and take four of the five before the fight ends.
+#
+# Its assert: Crawler 2, pushed along the wall while striking block 4, reads
+# idle with no lock on tick 96 as its swing ends, and has block 3 on 97;
+# Crawlers 7 and 23, closing on block 4 without having struck it when another
+# fells it, are moving on the Marksman on 119.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -140, y: -100}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 145, y: -20}, source: joined}
+outcome:
+  blue:
+    core_damage: 84
+    units:
+    - {index: 0, exp: 24}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 248}
+asserts:
+- sql: |
+    SELECT
+      u.tick,
+      u.unit_id,
+      u.motion_state,
+      u.mech_lock_target__kind,
+      u.mech_lock_target__id,
+      k.enabled__state,
+      k.enabled__attack_target__kind,
+      k.enabled__attack_target__id
+    FROM units u
+    JOIN units__skills k
+      ON k.tick = u.tick
+      AND k.unit_id = u.unit_id
+      AND k.skill_slot = 0
+    WHERE
+      (u.unit_id = 2 AND u.tick IN (96, 97))
+      OR (u.unit_id IN (7, 23) AND u.tick = 119)
+    ORDER BY
+      u.tick,
+      u.unit_id;
+  rows:
+  - [96, 2, idle, null, null, idle, null, null]
+  - [97, 2, attacking, unit, 1, idle, building, 3]
+  - [119, 7, moving, unit, 1, idle, unit, 1]
+  - [119, 23, moving, unit, 1, idle, unit, 1]
+ticks: 209
+hash: 29:de37c5764eca8fc90a2cec9cd010cbc67963a06929335000be4f309ffbb43b65

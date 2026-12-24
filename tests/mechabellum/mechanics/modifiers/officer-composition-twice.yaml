@@ -1,0 +1,25 @@
+# Two copies of the same officer, which a side may hold: `layout.md` keeps
+# `officers` a multiset for exactly this. The two enhancements sum, 2329 x
+# 1.6; multiplied they would make it 1.69 times the description, which one
+# recording tells apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [advanced_offensive_tactics, advanced_offensive_tactics]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 120
+hash: 29:ff2813fd4ebdce7850fb79508e395e90e9c11ab48f5aca09c98980acb708ca5a

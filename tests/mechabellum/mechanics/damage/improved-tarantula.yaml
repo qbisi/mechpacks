@@ -1,0 +1,24 @@
+# Improved Tarantula, an officer writing 4 metres of splash value onto the
+# Tarantula, on one blue Tarantula against a Crawler formation. Its splash
+# widens by the officer's 4: a shot strikes up to ten Crawlers.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [improved_tarantula]
+  units:
+  - {name: tarantula, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 192}
+  red: {core_damage: 200}
+ticks: 151
+hash: 29:7e4aa8dc8bbeb82b7edd1760d759e1d17c1bc7af7bb72bba61d19bc6c8a33670

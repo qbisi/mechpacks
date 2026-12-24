@@ -1,0 +1,29 @@
+# Energy Shield, the technology, on blue's Wasp, against the Marksman of
+# `../wasp/m4-marksman-4242.yaml`. The Wasp opens with a shield of
+# 311, its whole maximum life, as an item's of rate 1 would give it: a
+# technology's shield always holds the whole of it.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    wasp: [energy_shield]
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 187
+    units:
+    - {index: 0, exp: 34}
+ticks: 194
+hash: 29:412fa2bcd4938dba93906d1a0d68e19dab162f071172e158b82cd2c8b437b522

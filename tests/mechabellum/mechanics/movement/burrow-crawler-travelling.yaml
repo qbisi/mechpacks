@@ -1,0 +1,32 @@
+# Subterranean Blitz on blue's Crawlers travelling in from the left flank in
+# round 2. While they travel no update measures them, and on tick 161, as
+# they land, none yet holds an attack target its update searched: they
+# burrow from tick 162.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  techs:
+    crawler: [subterranean_blitz]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: crawler, index: 1, position: {x: -330, y: 45}, travelling: true, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: marksman, index: 1, position: {x: -60, y: -150}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 400}
+  red:
+    core_damage: 84
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 24}
+ticks: 763
+hash: 29:c27cb7574cd1cb72d0bf3cec06534341851a566461fab15361e6239895f49ce0

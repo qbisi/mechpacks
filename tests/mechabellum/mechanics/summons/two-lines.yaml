@@ -1,0 +1,33 @@
+# Phoenix Production on blue's War Factory and Crawler Production on red's
+# Melting Point: each side's line makes a unit on the first tick. Blue's
+# Phoenix waits out its `productTime` before it joins. The build creates it
+# before red's Crawlers, which join at once. After the deployed units, the
+# recording numbers the Crawlers visible on tick 1 and then the Phoenix.
+# Neither production line adds a formation.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    war_factory: [phoenix_production]
+  units:
+  - {name: war_factory, index: 0, position: {x: 5, y: -145}, source: joined}
+red:
+  techs:
+    melting_point: [crawler_production]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 848}
+  red:
+    core_damage: 525
+    units:
+    - {index: 0, exp: 200}
+ticks: 396
+hash: 29:cf35d492cbd79106df9ffd701259912cc0a92463cec16cb7d768a1fc07a064ec

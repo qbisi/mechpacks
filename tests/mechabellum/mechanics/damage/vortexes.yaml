@@ -1,0 +1,46 @@
+# Grid Integration on five Vortexes side by side, charged by five Rhinos.
+#
+# The Vortexes stand within 35 metres of one another and form one group,
+# whose count the technology takes no further than four: each main skill
+# deals 3347, 1633 with 105% more. As they fall and move apart the four left
+# form two pairs, each 2204 with 35% more (t233), and the last two stand
+# apart, ungrouped, at 1633 (t237).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    vortex: [grid_integration]
+  units:
+  - {name: vortex, index: 0, position: {x: -60, y: -100}, source: joined}
+  - {name: vortex, index: 1, position: {x: -30, y: -100}, source: joined}
+  - {name: vortex, index: 2, position: {x: 0, y: -100}, source: joined}
+  - {name: vortex, index: 3, position: {x: 30, y: -100}, source: joined}
+  - {name: vortex, index: 4, position: {x: 60, y: -100}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -85, y: -105}, source: joined}
+  - {name: rhino, index: 1, position: {x: -45, y: -105}, source: joined}
+  - {name: rhino, index: 2, position: {x: 5, y: -105}, source: joined}
+  - {name: rhino, index: 3, position: {x: 45, y: -105}, source: joined}
+  - {name: rhino, index: 4, position: {x: 85, y: -105}, source: joined}
+outcome:
+  blue:
+    core_damage: 600
+    units:
+    - {index: 0, exp: 50}
+    - {index: 1, exp: 300}
+    - {index: 2, exp: 100}
+    - {index: 3, exp: 300}
+    - {index: 4, exp: 50}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 333}
+    - {index: 2, exp: 333}
+    - {index: 4, exp: 333}
+ticks: 296
+hash: 29:69d25b841df0e9ffeb247673e770d8a87fae21eb703bc719f5ed39fd4a377fd2

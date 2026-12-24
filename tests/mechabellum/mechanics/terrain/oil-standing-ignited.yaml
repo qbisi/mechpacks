@@ -1,0 +1,37 @@
+# Blue's standing oil, its fourth point gone, and red's Incendiary Bomb down
+# the right of it in round two.
+#
+# Red's fire at (60, -100) on tick 75 reaches the oils at 40 and 60 and the
+# line burns down from there for red: 40, then -20, -60, -40, then 20, then
+# 60, each a red fire of the oil's 30 metres.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -150}}
+  - {name: marksman, index: 1, position: {x: 20, y: -150}}
+  battle_skills:
+  - {name: sticky_oil_bomb, standing: {control_points: [{x: -60, y: -40}, {x: 60, y: -40}], grid_rows: {0: [], 1: [], 2: [], 4: [], 5: [], 6: []}}}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: 5, y: -60}}
+  - {name: crawler, index: 1, position: {x: 5, y: -110}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: -60, y: 160}, {x: -60, y: 40}]}
+outcome:
+  blue:
+    core_damage: 120
+    units:
+    - {index: 0, exp: 212}
+    - {index: 1, exp: 140}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    - {index: 1, exp: 100}
+ticks: 242
+hash: 29:adf75260acd57fe52f31f354cba79293539fc5ceced2c5194e7aabd232be2d36

@@ -1,0 +1,26 @@
+# High-Explosive Ammo on blue's War Factory against two Crawler formations: 7 metres
+# of splash on its skill, which reads 11.5 where it read 4.5, and 40% off its
+# damage. Each of its four skills reads it; they strike up to 8 Crawlers on one tick.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    war_factory: [high_explosive_ammo]
+  units:
+  - {name: war_factory, index: 0, position: {x: 5, y: -105}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -70}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 384}
+  red: {core_damage: 500}
+ticks: 189
+hash: 29:ec372df0177bc543d45d29c4dcecbf1d73187e789491ac57de9c863a977b5d12

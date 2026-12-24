@@ -1,0 +1,26 @@
+# An Electromagnetic Impact reaches the side that released it.
+#
+# Blue releases it between its own Rhino and red's. On tick 57 it writes its
+# buff on both, blue's first, and both run slowed with their technologies off.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: 0, y: 0}]}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 200}
+ticks: 149
+hash: 29:5329066b6051a7cf6d41b83230697f0cb50ba8995603f6c32e973ab1e87a4528

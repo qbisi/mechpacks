@@ -1,0 +1,61 @@
+# Twenty-four Crawlers charging one Marksman, with nothing between them. A
+# Crawler's reach, range 6 and radius 2, exactly cancels a Marksman's radius
+# of 8, which puts every Crawler on the edge of the comparison that decides
+# whether it is sent to the Marksman's centre or to a computed point: the eight
+# in front go to the centre and the sixteen behind do not.
+#
+# Its assert: the Marksman's shot kills Crawler 8 on tick 136 before its
+# attack is over, and the Crawler the selector answers, 4, is out of its
+# attack angle; so from 137 to 140 it reads idle with no lock and its weapon
+# on Crawler 4, on 141 the weapon clears, and on 142 it locks Crawler 7.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -140, y: -100}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 145, y: -20}, source: joined}
+outcome:
+  blue:
+    core_damage: 84
+    units:
+    - {index: 0, exp: 24}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+asserts:
+- sql: |
+    SELECT
+      u.tick,
+      u.unit_id,
+      u.motion_state,
+      u.mech_lock_target__kind,
+      u.mech_lock_target__id,
+      k.skill_slot,
+      k.enabled__attack_target__kind,
+      k.enabled__attack_target__id
+    FROM units u
+    JOIN units__skills k
+      ON k.tick = u.tick
+      AND k.unit_id = u.unit_id
+      AND k.skill_slot = 0
+    WHERE
+      u.unit_id = 1
+      AND u.tick BETWEEN 137 AND 142
+    ORDER BY
+      u.tick;
+  rows:
+  - [137, 1, idle, null, null, 0, unit, 4]
+  - [138, 1, idle, null, null, 0, unit, 4]
+  - [139, 1, idle, null, null, 0, unit, 4]
+  - [140, 1, idle, null, null, 0, unit, 4]
+  - [141, 1, idle, null, null, 0, null, null]
+  - [142, 1, attacking, unit, 7, 0, unit, 7]
+ticks: 161
+hash: 29:ba8b79ad3eefb6da5ec3e63ae8b5324317f6b1f003e7146366bd1a7f52c0cee9

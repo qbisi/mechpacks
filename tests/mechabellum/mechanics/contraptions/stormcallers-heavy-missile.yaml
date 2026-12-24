@@ -1,0 +1,33 @@
+# `stormcallers.yaml` with Heavy Missile on blue's Stormcaller: its
+# `projectile_life_rate` of +2 is the skill's `ProjectileLifeRate`, and
+# `FightProjectileSkill.GetMaxLife` multiplies the row's 42000 by 1 + 2.
+#
+# Blue's rockets leave with 126000 of life and red's with 42000, from the
+# first volley at t20. Fought without the rate, the simulator parts from the
+# game at t20 on the rockets' life. Blue wins at t238.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    stormcaller: [heavy_missile]
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -40}, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 5, y: -85}}
+red:
+  units:
+  - {name: stormcaller, index: 0, position: {x: 5, y: -40}, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 5, y: -85}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 200}
+ticks: 238
+hash: 29:6d68fb7a425da65396e67570d37a07058fbb24addb1996b73b179d278c2c4060

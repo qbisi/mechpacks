@@ -1,0 +1,30 @@
+# Summon Hounds on blue's Centurion: a technology's production line that
+# makes two Hounds at the Centurion's level, 20 metres right and left of it
+# and 25 ahead, turned by its facing, at t1 and once.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    centurion: [summon_hounds]
+  units:
+  - {name: centurion, index: 0, position: {x: 5, y: -145}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 60, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 250
+    units:
+    - {index: 0, exp: 50}
+    - {index: 1, exp: 30}
+ticks: 345
+hash: 29:2a8220300b9cb9627e1eef06d28b7ac6e9dc0993fedfc66bbc1b328c65033520

@@ -1,0 +1,42 @@
+# A production line on a unit travelling in from a flank makes nothing on
+# the way. Blue's Raiden carries a Tank Production Line onto the left flank
+# beside a Marksman, as in arrives.yaml, which this fight takes as its
+# control. Its effects were switched off as it was placed, the line with
+# them, and it makes its first two Tanks on tick 161, as it arrives, where a
+# Raiden on the ground makes them on tick 1; its next batches follow every
+# 260 ticks from there, at 421 and 681.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: raiden, index: 1, position: {x: -330, y: 40}, equipments: [tank_production_line], travelling: true, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: marksman, index: 1, position: {x: -60, y: -150}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 400}
+  red:
+    core_damage: 400
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 280}
+asserts:
+- sql: |
+    SELECT tick, count(*), source__kind, source__id FROM ev_unit_created
+    WHERE tick <= 700 GROUP BY tick, source__kind, source__id
+    ORDER BY tick, source__kind, source__id;
+  rows:
+  - [161, 2, unit, 2]
+  - [421, 2, unit, 2]
+  - [681, 2, unit, 2]
+ticks: 930
+hash: 29:8aa0e3b29d85c968b0a3f22e159044ddbeed50a9957220f998a857702bead2af

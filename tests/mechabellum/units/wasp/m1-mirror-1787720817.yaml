@@ -1,0 +1,24 @@
+# M1: the mirror. One formation each, 200 m apart, outside every reference unit's range.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 51
+    units:
+    - {index: 0, exp: 306}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 408}
+ticks: 219
+hash: 29:66c8c1484f36416c224087467c38f61e2af2037eb1f09c67a45a4b652a954ed3

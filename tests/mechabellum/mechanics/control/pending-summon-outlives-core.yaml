@@ -1,0 +1,59 @@
+# Dominion Core's Marksman dies on tick 35, destroying the active Fortress.
+# Mobilize Battleship created its Overlord on tick 28; it is still appearing
+# and survives. Units wait while it is pending, including its join tick 48,
+# then resume; the Overlord kills red's Marksman on tick 121 and blue wins.
+# Control: core-falls.yaml destroys active mates without a pending summon.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -80}, equipments: [dominion_core], source: joined}
+  - {name: fortress, index: 1, position: {x: 0, y: -250}, source: joined}
+  battle_skills:
+  - {name: mobilize_battleship, positions: [{x: 100, y: -60}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -80}, level: 3, source: joined}
+outcome:
+  blue: {core_damage: 0}
+  red:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 200}
+asserts:
+- sql: |
+    SELECT tick, type, object__id, source__kind, source__id, amount, team_id, reason
+    FROM events
+    WHERE
+      type IN ('unit_created', 'unit_died')
+    ORDER BY
+      tick,
+      ordinal;
+  rows:
+  - [28, unit_created, 4, battle_skill, 1, null, 0, null]
+  - [35, unit_died, 2, unit, 3, null, null, 0]
+  - [35, unit_died, 1, unit, 2, null, null, 2]
+  - [121, unit_died, 3, unit, 4, null, null, 0]
+- sql: |
+    SELECT unit_id, min(tick) AS first_tick, max(tick) AS last_tick
+    FROM units
+    GROUP BY
+      unit_id
+    ORDER BY
+      unit_id;
+  rows:
+  - [1, 1, 34]
+  - [2, 1, 34]
+  - [3, 1, 120]
+  - [4, 48, 135]
+- sql: |
+    SELECT team_id, score, core_damage FROM settlement_teams ORDER BY team_id;
+  rows:
+  - [0, 100, 0]
+  - [1, 0, 100]
+ticks: 135
+hash: 29:a4bc5975f244e69763ad48b3e600e4aedcf00e63dfd44464694d6505b6116917

@@ -1,0 +1,33 @@
+# One copy of Advanced Power System on red, `speed_value` of `+3` over every
+# unit. A plain integer rather than an `FPoint`, which is the build saying it
+# lives in `DataSet.intDatas` — a `DataIntGroup`, summed, with a clamp of the
+# whole `Int32` range that never binds.
+#
+# It is on red so only the Rhino moves differently. The Rhino walks 105 m to
+# reach the Marksman, which is the whole clock of this fight: a faster Rhino
+# arrives sooner and the Marksman gets fewer shots, so the Rhino's remaining
+# life goes up rather than down.
+#
+# 16 m/s becomes 19. The life left is the control's, because the Marksman
+# lands two shots either way; the reading is the tick the fight ends at.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  officers: [advanced_power_system]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 104
+hash: 29:e00430a4ca0fee0f3c1c275ca2034124ce1b57a7974266492cb59ba9c439497c

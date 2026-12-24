@@ -1,0 +1,27 @@
+# Burst Mode on a Farseer: ten more projectiles an attack, twelve in all,
+# 0.1 seconds apart as its row's 0.2 less the technology's 0.1 puts them
+# (ticks 44 to 66, and 164 to 180 before the Rhino dies), each within its
+# row's 5 metres and the technology's 13 of its target, and two more to its
+# attack interval rate.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    farseer: [burst_mode]
+  units:
+  - {name: farseer, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 250}
+ticks: 185
+hash: 29:e8c42824b64a280de1d02d8b2103319dd673a423aee1146055261f7aa268d8cc

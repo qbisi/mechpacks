@@ -1,0 +1,30 @@
+# Where does an equipment's value land?
+#
+# The pinned fight with Laser Sights on blue's Marksman: +20 of attack range
+# in the number's own units, for ranged units only (`mechType` 4). An
+# officer's range value lands in the skill's overlay as `attack_range_value`;
+# the prediction is the same entry and a range of 160 metres, so the Marksman
+# has the longer reach; the far pair tests when that changes the fight.
+#
+# Laser Sights: +20 m of range. The target starts in reach, so the fight is
+# the control's in motion, and only the unit's range tells them apart.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, equipments: [laser_sights], source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue: {core_damage: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 91
+hash: 29:1af91e623216157b4f970313fe9954c7b78a18fb947c10db0df7fbcad86821d7

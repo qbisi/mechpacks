@@ -1,0 +1,28 @@
+# Aerial Specialization: a search counts 30 metres off an aircraft's distance.
+#
+# At the Marksman's first search the Overlord stands 156.9 metres off, edge
+# to edge, and the Mountain 145.6; the search scores the Overlord at 126.9
+# and takes it. The same fight without the technology takes the Mountain.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    marksman: [aerial_specialization]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+red:
+  units:
+  - {name: overlord, index: 0, position: {x: -35, y: -75}, source: joined}
+  - {name: mountain, index: 1, position: {x: 35, y: -85}, source: joined}
+outcome:
+  blue: {core_damage: 900}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 119
+hash: 29:fcc5dacbcd3261aa1291ecca1dc40778c914729064f2fc814edde2eb0fc495bc

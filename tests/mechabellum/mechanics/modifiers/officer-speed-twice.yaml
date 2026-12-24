@@ -1,0 +1,34 @@
+# Advanced Power System and Speed Specialist on red, a `speed_value` of `+3`
+# each over every unit: the plain integer `officer-speed-once.yaml` puts in
+# `DataSet.intDatas`.
+#
+# Two different officers rather than two of one, because the question is what
+# the list does with two entries and not what one officer does twice.
+#
+# This is the fixture that says which `DataInt` this is. Summed, the Rhino
+# moves at 16 + 6; if the build had used `DataIntSingleMax` for a unit's
+# integers, two entries of 3 would answer 3 and this fight would be identical
+# to `officer-speed-once.yaml`.
+#
+# 16 m/s becomes 22: the two entries sum.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  officers: [advanced_power_system, speed_specialist]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 92
+hash: 29:7a34cc932a791f7c8d5b2362381504af6e43c22ef1b3592ca48b3e8528df2a68

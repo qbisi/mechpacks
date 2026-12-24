@@ -1,0 +1,34 @@
+# Maintenance Array on blue's two level-4 Typhoons. Each counts from the
+# fight's start and repairs every 61 ticks, the 3 seconds of
+# FightUtility.DeltaTime falling short of 60: on ticks 61 and 122 nothing
+# is hurt, and on ticks 183 and 244 each Typhoon hands the hurt one 2000,
+# its level's life.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    typhoon: [maintenance_array]
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -100}, level: 4, source: joined}
+  - {name: rhino, index: 1, position: {x: -55, y: -95}, level: 4, source: joined}
+  - {name: rhino, index: 2, position: {x: 65, y: -95}, level: 4, source: joined}
+  - {name: wasp, index: 3, position: {x: 5, y: -130}, source: joined}
+red:
+  units:
+  - {name: fortress, index: 0, position: {x: 0, y: -150}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 273}
+    - {index: 1, exp: 517}
+    - {index: 2, exp: 100}
+    - {index: 3, exp: 101}
+  red: {core_damage: 854}
+ticks: 283
+hash: 29:d8cbfa9881a95e25e8937e318d939bd438bea0d42ff68684d6aa60d52695f185

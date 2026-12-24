@@ -1,0 +1,28 @@
+# Grenade Launcher: a Fang's shell flies at its row's speed less 140.
+#
+# The one shell a Fang fires at the Arclights before they kill the squad
+# moves 7 metres a tick, 140 metres a second of its row's 280.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    fang: [grenade_launcher]
+  units:
+  - {name: fang, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: -30, y: -80}, source: joined}
+  - {name: arclight, index: 1, position: {x: 30, y: -80}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 132}
+    - {index: 1, exp: 84}
+ticks: 192
+hash: 29:80f38ea6f7155b32d5e4a566514b57b70dcfa1812173c05c835651ef62730e62

@@ -1,0 +1,26 @@
+# Doubleshot on a Sabertooth, whose row's interval between two projectiles
+# is zero: `OnStartFirstPerform` takes `PROJECTILE_INTERVAL`'s 0.2 seconds
+# for one of zero or less, so the two leave at ticks 81 and 85. Its main
+# skill has two weapons, and with no random range both leave weapon 0.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sabertooth: [doubleshot]
+  units:
+  - {name: sabertooth, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 200}
+ticks: 158
+hash: 29:b3bb87703fc82a48ca6a0c744dd2547f256910973c46b792b48d429aca4aa5e9

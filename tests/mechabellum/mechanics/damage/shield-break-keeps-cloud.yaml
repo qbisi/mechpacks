@@ -1,0 +1,52 @@
+# A shield-absorbed main hit still runs its secondary range effect.
+# At tick 713 the Vortex depletes shield 1, then applies Cloud to unit 31.
+# Control: electromagnetic-cloud.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1027005302
+round: 4
+blue:
+  officers: [advanced_offensive_tactics, advanced_targeting_system, typhoon_specialist]
+  techs:
+    vortex: [grid_integration, field_maintenance, electromagnetic_cloud, machine_learning, range_enhancement, electromagnetic_twin, mobile_power_station, accumulator_shield, emergency_armor]
+  blueprints: [attack_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [1, 2]
+  units:
+  - {name: typhoon, index: 0, position: {x: -90, y: -100}, source: delivered}
+  - {name: vortex, index: 1, position: {x: 110, y: -210}, level: 4, equipments: [basic_heavy_armor], source: joined}
+  - {name: war_factory, index: 2, position: {x: 175, y: -255}, level: 2, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: -140, y: -100}}
+  battle_skills:
+  - {name: wasp_swarm, positions: [{x: -125, y: -205}]}
+red:
+  officers: [advanced_shield_device, advanced_defensive_tactics, speed_specialist]
+  techs:
+    mustang: [armor_piercing_bullets]
+  blueprints: [defense_enhancement]
+  units:
+  - {name: mustang, index: 0, position: {x: -270, y: -95}, level: 3, rotated: true, equipments: [heavy_armor]}
+  - {name: vortex, index: 1, position: {x: -90, y: -240}, level: 2, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 100, y: -110}}
+  battle_skills:
+  - {name: vulcans_descent, positions: [{x: -35, y: -270}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1000}
+    - {index: 1, exp: 3300}
+    - {index: 2, exp: 1190}
+  red:
+    core_damage: 923
+    units:
+    - {index: 0, exp: 12}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+ticks: 731
+hash: 29:1bf45f492394e2be573c5f44148864b060f019803315bc1c3baa2146bb09b2b1

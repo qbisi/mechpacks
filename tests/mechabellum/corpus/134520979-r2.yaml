@@ -1,0 +1,68 @@
+# Projected round 2 of corpus match sample 20261016--134520979-r2. The native
+# game fights the projected layout; splash targets retain prepared
+# actor/quadtree order.
+
+kind: fight
+source: game
+map_id: 1011
+seed: 743403817
+round: 2
+blue:
+  officers: [aerial_specialist]
+  units:
+  - {name: marksman, index: 0, position: {x: 120, y: -190}, exp: 650/650}
+  - {name: marksman, index: 1, position: {x: -160, y: -190}, exp: 400/650}
+  - {name: marksman, index: 2, position: {x: 170, y: -170}, exp: 425/650}
+  - {name: sledgehammer, index: 3, position: {x: -170, y: -135}, rotated: true}
+  - {name: sledgehammer, index: 4, position: {x: 120, y: -135}, exp: 292/1300, rotated: true}
+  - {name: arclight, index: 5, position: {x: 100, y: -170}, exp: 124/750}
+  - {name: arclight, index: 6, position: {x: 150, y: -150}, exp: 107/750}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: 140, y: -100}}
+red:
+  officers: [fortified_specialist]
+  units:
+  - {name: marksman, index: 0, position: {x: -120, y: -190}, exp: 106/650}
+  - {name: marksman, index: 1, position: {x: 0, y: -190}, exp: 253/650}
+  - {name: marksman, index: 2, position: {x: 120, y: -190}, exp: 145/650}
+  - {name: tarantula, index: 3, position: {x: 115, y: -145}, exp: 145/1500}
+  - {name: tarantula, index: 4, position: {x: -115, y: -145}, exp: 86/1500}
+  - {name: void_eye, index: 5, position: {x: -110, y: -170}, exp: 73/650}
+  - {name: void_eye, index: 6, position: {x: 110, y: -170}, exp: 569/650}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: 140, y: -100}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 650}
+    - {index: 2, exp: 650}
+    - {index: 3, exp: 100}
+    - {index: 4, exp: 418}
+    - {index: 5, exp: 338}
+    - {index: 6, exp: 473}
+  red:
+    core_damage: 200
+    units:
+    - {index: 0, exp: 279}
+    - {index: 1, exp: 306}
+    - {index: 2, exp: 650}
+    - {index: 3, exp: 282}
+    - {index: 4, exp: 159}
+    - {index: 5, exp: 173}
+    - {index: 6, exp: 650}
+asserts:
+- sql: |
+    SELECT target__id
+    FROM events
+    WHERE tick = 323
+      AND type = 'damage'
+      AND object__id = 42
+    ORDER BY ordinal;
+  rows:
+  - [11]
+  - [4]
+ticks: 1301
+hash: 29:5ec4b4afbddd510a8064ed585d12a956ccf747a0e479aa27f5746e4675322826

@@ -1,0 +1,104 @@
+# Replay 2324_20260925--201371791, round 5, map 1021. Red's Hounds with
+# Incendiary Bomb: unit 230's bomb skill, its target inside the skill's 40
+# metre minimum range, takes unit 4 on that update (t410), and unit 223's,
+# its target dead, searches nine units and no tower, and takes unit 117 where
+# its main skill takes blue's tower (t528).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 802997336
+round: 5
+blue:
+  officers: [sabertooth_specialist]
+  techs:
+    sabertooth: [field_maintenance]
+    hound: [range_enhancement, mechanical_rage]
+  blueprints: [attack_enhancement, defense_enhancement_ii]
+  units:
+  - {name: fang, index: 0, position: {x: 160, y: -175}, exp: 435/600, rotated: true}
+  - {name: fang, index: 1, position: {x: -140, y: -225}, exp: 96/600, rotated: true}
+  - {name: fang, index: 2, position: {x: -160, y: -35}, exp: 316/600, rotated: true}
+  - {name: sabertooth, index: 3, position: {x: -165, y: -75}, level: 2, exp: 2026/2929}
+  - {name: sabertooth, index: 4, position: {x: -75, y: -75}, exp: 700/1300}
+  - {name: hound, index: 5, position: {x: -120, y: -80}, level: 2, exp: 1627/1690}
+  - {name: hound, index: 6, position: {x: -210, y: -80}, level: 2, exp: 648/1690}
+  - {name: hound, index: 7, position: {x: 130, y: -150}, level: 2}
+  - {name: hound, index: 8, position: {x: -270, y: -90}, level: 2, exp: 757/1690}
+  - {name: hound, index: 9, position: {x: -30, y: -80}, exp: 250/750}
+  - {name: sabertooth, index: 10, position: {x: -265, y: -45}, exp: 1196/1300}
+  - {name: centurion, index: 11, position: {x: -125, y: -115}, exp: 1888/2250}
+  - {name: crawler, index: 12, position: {x: -135, y: -190}, exp: 83/450}
+  - {name: crawler, index: 13, position: {x: -170, y: -115}, exp: 67/450, rotated: true}
+  - {name: hound, index: 14, position: {x: 70, y: -120}, exp: 64/750}
+  - {name: sabertooth, index: 15, position: {x: 25, y: -95}, exp: 8/1300}
+  - {name: hound, index: 17, position: {x: 210, y: -150}, source: joined}
+  - {name: hound, index: 18, position: {x: 270, y: -150}, source: joined}
+  - {name: crawler, index: 19, position: {x: 250, y: -285}, rotated: true, source: joined}
+red:
+  officers: [training_specialist]
+  techs:
+    hound: [incendiary_bomb]
+    centurion: [range_enhancement]
+  tower_strengthen_levels: [0, 1]
+  units:
+  - {name: void_eye, index: 0, position: {x: 110, y: -170}, level: 2, exp: 104/1465}
+  - {name: void_eye, index: 1, position: {x: -110, y: -170}, exp: 650/650}
+  - {name: void_eye, index: 2, position: {x: 0, y: -170}, exp: 650/650}
+  - {name: mustang, index: 3, position: {x: 95, y: -280}, level: 2, exp: 107/2704}
+  - {name: mustang, index: 4, position: {x: -65, y: -280}, level: 2, exp: 1587/2704}
+  - {name: crawler, index: 5, position: {x: 120, y: -225}, exp: 136/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: -120, y: -225}, exp: 311/450, rotated: true}
+  - {name: crawler, index: 7, position: {x: 290, y: -285}, exp: 63/450, rotated: true}
+  - {name: sledgehammer, index: 8, position: {x: 140, y: -135}, exp: 458/1300, rotated: true}
+  - {name: centurion, index: 9, position: {x: -55, y: -165}, level: 2, exp: 2165/5070}
+  - {name: hound, index: 10, position: {x: -120, y: -190}, exp: 368/750}
+  - {name: hound, index: 11, position: {x: 120, y: -190}, exp: 129/750}
+  - {name: centurion, index: 12, position: {x: 55, y: -165}, level: 2}
+  - {name: hound, index: 13, position: {x: 160, y: -20}, exp: 137/750}
+  - {name: stormcaller, index: 14, position: {x: -5, y: -110}, level: 3, source: joined}
+  - {name: centurion, index: 15, position: {x: -105, y: -115}, level: 2, source: joined}
+  - {name: crawler, index: 16, position: {x: 310, y: 285}, level: 2, travelling: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+outcome:
+  blue:
+    core_damage: 1146
+    units:
+    - {index: 0, exp: 516}
+    - {index: 1, exp: 456}
+    - {index: 2, exp: 346}
+    - {index: 3, exp: 2554}
+    - {index: 4, exp: 725}
+    - {index: 5, exp: 1690}
+    - {index: 6, exp: 1690}
+    - {index: 7, exp: 18}
+    - {index: 8, exp: 1397}
+    - {index: 9, exp: 265}
+    - {index: 10, exp: 1300}
+    - {index: 11, exp: 2250}
+    - {index: 12, exp: 231}
+    - {index: 15, exp: 24}
+    - {index: 17, exp: 212}
+    - {index: 18, exp: 152}
+    - {index: 19, exp: 18}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 305}
+    - {index: 3, exp: 349}
+    - {index: 4, exp: 2050}
+    - {index: 5, exp: 194}
+    - {index: 6, exp: 344}
+    - {index: 7, exp: 450}
+    - {index: 8, exp: 496}
+    - {index: 9, exp: 2880}
+    - {index: 10, exp: 539}
+    - {index: 11, exp: 161}
+    - {index: 12, exp: 2047}
+    - {index: 13, exp: 249}
+    - {index: 14, exp: 1517}
+    - {index: 15, exp: 1090}
+    - {index: 16, exp: 581}
+ticks: 809
+hash: 29:a23bfa51b104f648cc4f9eaf0f542c7cf5f613b994e75741c64b190ef1818771

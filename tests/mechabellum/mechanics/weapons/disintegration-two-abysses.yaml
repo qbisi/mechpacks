@@ -1,0 +1,52 @@
+# Both Abysses reach Crawler 18 at tick 112. The two hits take 50 and
+# 40 life. The second application's source is 2. The running buff and
+# both hits keep source 1. Rhino 15 shows the reverse order across ticks
+# 92 and 112. The buff deals damage before the second wave resets it.
+# The waves strike the ground alone. The Wasp is never struck.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    abyss: [disintegration]
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -95}, source: joined}
+  - {name: abyss, index: 1, position: {x: 85, y: -125}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: wasp, index: 1, position: {x: 65, y: -40}, source: joined}
+  - {name: crawler, index: 2, position: {x: -55, y: -100}, source: joined}
+  - {name: rhino, index: 3, position: {x: 105, y: -85}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 802}
+    - {index: 1, exp: 598}
+  red:
+    core_damage: 1000
+    units:
+    - {index: 3, exp: 200}
+asserts:
+- sql: |-
+    SELECT e.tick, e.target__id, e.type, e.amount, e.source__id AS event_source, b.source__id AS buff_source
+    FROM events AS e
+    JOIN units__buffs AS b ON b.tick = e.tick AND b.unit_id = e.target__id AND b.data__id = 4029
+    WHERE e.tick IN (92,112) AND e.target__kind = 'unit' AND e.target__id IN (15,18)
+      AND (e.type = 'damage' OR (e.type = 'buff_applied' AND e.buff_id = 4029))
+    ORDER BY e.tick, e.ordinal
+  rows:
+  - [92, 15, damage, 1544, 2, 2]
+  - [92, 15, buff_applied, null, 2, 2]
+  - [112, 15, damage, 1236, 2, 2]
+  - [112, 15, buff_applied, null, 1, 2]
+  - [112, 18, damage, 50, 1, 1]
+  - [112, 18, buff_applied, null, 1, 1]
+  - [112, 18, damage, 40, 1, 1]
+  - [112, 18, buff_applied, null, 2, 1]
+ticks: 545
+hash: 29:c0c4d8324f886b83e027b8073efee7912a7ec8a956c09f99d0d7c66d594873cc

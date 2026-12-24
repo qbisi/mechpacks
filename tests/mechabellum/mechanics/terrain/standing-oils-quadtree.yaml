@@ -1,0 +1,43 @@
+# Blue's 28 standing oils of four Sticky Oil Bomb lines in round two, two
+# lines either side of x = 0, and red's Incendiary Bomb down x = 0. The oil
+# controller's quadtree split at its twentieth oil. On tick 67 the second
+# fire lands among the oils nearest the middle, and `CheckInteractableItems`
+# takes the oils it reaches as the oils' quadtree answers its circle
+# (`RangeItemController.GetItems`): the root's, then each quadrant's in
+# order. All 28 burn that tick, chain by chain, and the fires they leave
+# take their identities in that order. Taking the oils in the order they
+# were added, the simulator parts from the game at t67.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -150}}
+  - {name: marksman, index: 1, position: {x: 20, y: -150}}
+  battle_skills:
+  - {name: sticky_oil_bomb, standing: {control_points: [{x: -130, y: -90}, {x: -10, y: -90}]}}
+  - {name: sticky_oil_bomb, standing: {control_points: [{x: -130, y: -40}, {x: -10, y: -40}]}}
+  - {name: sticky_oil_bomb, standing: {control_points: [{x: 10, y: -90}, {x: 130, y: -90}]}}
+  - {name: sticky_oil_bomb, standing: {control_points: [{x: 10, y: -40}, {x: 130, y: -40}]}}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: 5, y: -60}}
+  - {name: crawler, index: 1, position: {x: 5, y: -110}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 0, y: 160}, {x: 0, y: 40}]}
+outcome:
+  blue:
+    core_damage: 140
+    units:
+    - {index: 0, exp: 156}
+    - {index: 1, exp: 156}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 200}
+ticks: 183
+hash: 29:2eecebe43cbf13671e9f5fa436fa7d9af82a703eb7716ec2beffc010848ac044

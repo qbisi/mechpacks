@@ -1,0 +1,21 @@
+# M4: a ground unit that shoots air, against wasps.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: centurion, index: 0, position: {x: -5, y: -105}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 408}
+  red: {core_damage: 250}
+ticks: 301
+hash: 29:22a8a4fefc7547ca3173ab6260097fc035703ba5a39f1275ae19c8f850d2a2b5

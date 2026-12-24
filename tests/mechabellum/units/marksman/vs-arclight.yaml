@@ -1,0 +1,32 @@
+# One Marksman against one Arclight. The control equipment/, level/,
+# lifesteal/, repair/, energy_shield/, equipment_buff/ and construction/
+# change one thing about. Its assert: the fight ends with no unit holding a
+# lock. Map 1021, seed 1787720817.
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue: {core_damage: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+asserts:
+- sql: |
+    SELECT count(*)
+    FROM units
+    WHERE
+      tick = (SELECT max(tick) FROM units)
+      AND has_mech_lock_target;
+  rows:
+  - [0]
+ticks: 91
+hash: 29:17d92605608ac7ff2dd0ac633423204c36d62f666b6aa6e57985ec8a6258c417

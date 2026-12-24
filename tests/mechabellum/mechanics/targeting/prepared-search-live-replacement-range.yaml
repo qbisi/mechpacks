@@ -1,0 +1,58 @@
+# Complete generated layout: prepared scoring keeps the old range, while
+# the visible replacement check reads the range after Sandstorm applies.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 867297200
+round: 4
+blue:
+  officers: [advanced_missile_device, advanced_power_system, rhino_specialist]
+  techs:
+    wasp: [range_enhancement]
+  blueprints: [defense_enhancement]
+  units:
+  - {name: wasp, index: 0, position: {x: 35, y: -20}, level: 8, exp: 3027/6055, equipments: [portable_shield]}
+  - {name: rhino, index: 1, position: {x: 125, y: -125}, level: 2, source: delivered}
+  - {name: sledgehammer, index: 2, position: {x: 65, y: -160}, level: 9, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: -105, y: -150}}
+  battle_skills:
+  - {name: nuke, positions: [{x: -50, y: 95}]}
+red:
+  officers: [advanced_targeting_system, cost_control_specialist]
+  techs:
+    sandworm: [burrow_maintenance, armor_enhancement, anti_aerial, replicate, sandstorm, strike, mechanical_rage, mechanical_division]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: sandworm, index: 0, position: {x: -220, y: -190}, level: 4, exp: 8981/8981, equipments: [mustang_production_line]}
+  - {name: centurion, index: 1, position: {x: -15, y: -215}, level: 7, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 60, y: -10}}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: -45, y: 225}, {x: 2, y: 30}, {x: -124, y: -124}]}
+outcome:
+  blue:
+    core_damage: 652
+    units:
+    - {index: 0, exp: 3180}
+    - {index: 2, exp: 700}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 4165}
+    missiles:
+    - {index: 0, retained: false}
+asserts:
+- sql: |
+    SELECT tick, enabled__attack_range, enabled__lock_target__id
+    FROM units__skills WHERE unit_id = 4 AND skill_slot = 0
+    AND tick BETWEEN 305 AND 307 ORDER BY tick;
+  rows:
+  - [305, 408021893120, 19]
+  - [306, 204010946560, 19]
+  - [307, 204010946560, 19]
+ticks: 515
+hash: 29:bc8f45b25eccebaf7f86021ead49d0a9ee3e7f555f91cf83a95da74515e94521

@@ -1,0 +1,87 @@
+# Rapid-Fire Turret 3 only spends Fang 5's personal shield. Its life
+# remains 818. A Hacker converts it and the loss of the new side's last
+# Dominion Core destroys it. The death identifies the core, while the
+# damage rows identify the turret. Converted Fang 7's unit recorder
+# returns to its original side.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1814282236
+round: 2
+blue:
+  officers: [advanced_missile_device, advanced_targeting_system, speed_specialist, fortified_hacker]
+  techs:
+    hacker: [multi_control]
+  blueprints: [attack_enhancement]
+  tower_strengthen_levels: [1, 4]
+  units:
+  - {name: hacker, index: 0, position: {x: -165, y: -135}, level: 7, rotated: true, equipments: [dominion_core], source: joined}
+  - {name: phantom_ray, index: 1, position: {x: 225, y: -240}, level: 6, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: -140, y: -100}}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 50, y: -110}}
+  battle_skills:
+  - {name: photon_emission, positions: [{x: 0, y: 235}]}
+red:
+  officers: [advanced_shield_device]
+  techs:
+    fang: [portable_shield]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [enhanced_range]
+  tower_strengthen_levels: [2, 3]
+  units:
+  - {name: fang, index: 0, position: {x: 80, y: -45}, level: 4, exp: 1347/2694, rotated: true, equipments: [absorption_module]}
+  - {name: mountain, index: 1, position: {x: 155, y: -85}, level: 2, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 175, y: -170}}
+  battle_skills:
+  - {name: nuke, positions: [{x: -240, y: 10}]}
+outcome:
+  blue:
+    core_damage: 578
+    units:
+    - {index: 0, exp: 420}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 2694}
+    - {index: 1, exp: 2600}
+asserts:
+- sql: |
+    SELECT tick, life__current FROM units
+    WHERE unit_id = 5 AND tick IN (38, 39, 92, 93)
+    ORDER BY tick;
+  rows:
+  - [38, 818]
+  - [39, 818]
+  - [92, 818]
+  - [93, 818]
+- sql: |
+    SELECT tick, source__kind, source__id, amount FROM ev_damage
+    WHERE target__kind = 'unit' AND target__id = 5 AND tick IN (39, 92)
+    ORDER BY tick, ordinal;
+  rows:
+  - [39, building, 3, 82]
+  - [92, building, 3, 80]
+- sql: |
+    SELECT tick, object__id, reason, source__kind, source__id, source_team_id FROM ev_unit_died
+    WHERE tick = 173 AND object__id IN (5, 7, 8)
+    ORDER BY tick, ordinal;
+  rows:
+  - [173, 5, dominion_core, unit, 4, 0]
+  - [173, 8, dominion_core, unit, 4, 0]
+  - [173, 7, dominion_core, unit, 4, 0]
+- sql: |
+    SELECT tick, team_id, recorder_id FROM statistics
+    WHERE recorder = 'unit' AND recorder_id IN (5, 7, 8)
+      AND tick IN (172, 173, 179)
+    ORDER BY tick, recorder_id;
+  rows:
+  - [172, 0, 7]
+  - [173, 1, 7]
+  - [179, 1, 7]
+ticks: 179
+hash: 29:51d3245c0322b56e50370ce6191c7d19f0a47c4954cbca6e95b986eb0a5dc269

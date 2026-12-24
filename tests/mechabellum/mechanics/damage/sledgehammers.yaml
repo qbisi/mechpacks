@@ -1,0 +1,35 @@
+# Damage Sharing on three Sledgehammer squads side by side, shot by three
+# Marksmen.
+#
+# Their fifteen tanks, each 7651 with the technology's 120% more life, stand
+# within 25 metres of one another and form one group. Each Marksman's 2329
+# is shared: every tank takes 155, its whole part, in the group's order, the
+# tanks chained by nearest ends squad by squad (t91 on).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    sledgehammer: [damage_sharing]
+  units:
+  - {name: sledgehammer, index: 0, position: {x: -45, y: -100}, source: joined}
+  - {name: sledgehammer, index: 1, position: {x: 5, y: -100}, source: joined}
+  - {name: sledgehammer, index: 2, position: {x: 55, y: -100}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -20, y: -100}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -100}, source: joined}
+  - {name: marksman, index: 2, position: {x: 20, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 150}
+    - {index: 1, exp: 300}
+    - {index: 2, exp: 150}
+  red: {core_damage: 600}
+ticks: 239
+hash: 29:9ab7b93e13d68db88ff563df1f1d5d1e1f8cc4376ee42eb4e97714d3dcc21a33

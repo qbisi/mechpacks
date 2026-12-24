@@ -1,0 +1,36 @@
+# Wreckage Detonation on blue's level-1 Typhoons against red's Wasps, blue's
+# Crawlers running beneath them. A Wasp a rocket kills explodes for 115
+# among the aerial units alone: on tick 98 one dies 12.05 metres from a blue
+# Crawler, inside the explosion's 12 and the Crawler's 2, which takes
+# nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    typhoon: [wreckage_detonation]
+  units:
+  - {name: typhoon, index: 0, position: {x: 0, y: -100}, source: joined}
+  - {name: crawler, index: 1, position: {x: 5, y: -60}, source: joined}
+  - {name: crawler, index: 2, position: {x: -55, y: -60}, source: joined}
+red:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -60}, source: joined}
+  - {name: wasp, index: 1, position: {x: -55, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 648}
+    - {index: 1, exp: 138}
+    - {index: 2, exp: 28}
+  red:
+    core_damage: 366
+    units:
+    - {index: 0, exp: 72}
+    - {index: 1, exp: 80}
+ticks: 215
+hash: 29:ac924e999348cb73f9516bce88455c1e618e8229e37d459af0dbb9cf28929d01

@@ -1,0 +1,39 @@
+# Electromagnetic Barrage on a Centurion with Homing Missile behind a Rhino
+# the Melting Point's beam takes.
+#
+# The barrage's buff reaches the Centurion at t57, the tick its missile skill
+# releases the first of a burst: the burst's other three missiles still leave
+# (t62 to t72), a blow under way running out. Disabled, the skill starts no
+# attack when its next falls due, and fires again two ticks after the buff
+# runs out (t225, t227). A second buff at t329 reaches it mid-burst as well,
+# and that burst runs out too.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    melting_point: [electromagnetic_barrage]
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -150}, level: 6, source: joined}
+  - {name: rhino, index: 1, position: {x: 65, y: -145}, level: 9, source: joined}
+red:
+  techs:
+    centurion: [homing_missile]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -35}, level: 9, source: joined}
+  - {name: centurion, index: 1, position: {x: 5, y: -75}, level: 9, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 8118}
+    - {index: 1, exp: 5100}
+  red:
+    core_damage: 350
+    units:
+    - {index: 1, exp: 6800}
+ticks: 357
+hash: 29:f843b0d90a2eef5e3a55e8983db237ffa5c1abb1f64de9359513fc67163b8ef4

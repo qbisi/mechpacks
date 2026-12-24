@@ -1,0 +1,30 @@
+# The Arclight of `arrives.yaml` with Quick Teleport on its side, whose
+# -0.5 halves the travel time: it arrives on tick 81 after four heals of
+# 721, a quarter of 0.6 of its life each.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  officers: [quick_teleport]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: arclight, index: 1, position: {x: -310, y: 20}, travelling: true, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: marksman, index: 1, position: {x: -60, y: -150}}
+outcome:
+  blue:
+    core_damage: 100
+    units:
+    - {index: 1, exp: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 600}
+ticks: 1198
+hash: 29:474431729f0ec0e1617a7f64e948ab11fd5589392583b3028bb74c1a6ea28350

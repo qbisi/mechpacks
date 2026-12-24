@@ -1,0 +1,36 @@
+# Settled formations on all four flanks, in round 3. Each side stands a
+# five-member Hound on its local left flank and an Arclight on its local
+# right. Every member starts where the grid and its jitter, turned a quarter
+# turn to face the middle, put it: +x on the world's left flank, -x on its
+# right. Unturned, the Arclight's jitter of (-0.4, +0.5) would have stood it
+# at (329.6, 100.5), not the recorded (329.5, 99.6).
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 3
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: hound, index: 1, position: {x: -330, y: 60}}
+  - {name: arclight, index: 2, position: {x: 330, y: 100}}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: hound, index: 1, position: {x: -330, y: 200}}
+  - {name: arclight, index: 2, position: {x: 330, y: 250}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 400}
+    - {index: 2, exp: 400}
+  red:
+    core_damage: 140
+    units:
+    - {index: 0, exp: 200}
+    - {index: 1, exp: 200}
+    - {index: 2, exp: 320}
+ticks: 1250
+hash: 29:7bd68d6c8e6997841aa878cee5dde735a9969ec3f774bdd6658d3f1467d864e5

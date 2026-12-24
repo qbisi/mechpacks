@@ -1,0 +1,49 @@
+# The terrain sub-effect meets the enemy shield while still falling.
+# Its inherited InterruptEffect runs PerformHitEffect and writes the skill's
+# buff on the blue Melting Point outside its own shields, without creating
+# any terrain there. oil-interrupted-buff.yaml controls the other buff terrain;
+# tests/terrain/acid.yaml controls sub-effects that land.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: melting_point, index: 0, position: {x: 0, y: -30}, source: joined}
+  battle_skills:
+  - {name: acid_blast, positions: [{x: 0, y: 30}, {x: 150, y: 200}]}
+red:
+  units:
+  - {name: fang, index: 0, position: {x: -5, y: -20}, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 0, y: -80}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 216}
+  red:
+    core_damage: 350
+    shields:
+    - {source: contraption, index: 0, retained: false}
+asserts:
+- sql: |
+    SELECT b.tick, b.target__id, b.buff_id, b.duration, b.source__kind, b.source__id,
+           r.sub_index, r.interrupted_by__kind, r.interrupted_by__id
+    FROM ev_buff_applied b
+    LEFT JOIN ev_battle_skill_resolved r
+      ON r.tick = b.tick AND b.source__kind = 'battle_skill' AND b.source__id = r.object__id
+    WHERE b.tick = 61 ORDER BY b.ordinal, r.ordinal;
+  rows:
+  - [61, 7, 500001, 20, battle_skill, 1, 0, shield, 1]
+- sql: |
+    SELECT (SELECT count(*) FROM terrains WHERE tick = 61) AS terrains,
+           (SELECT min(tick) FROM terrains) AS first_terrain,
+           tick, amount, source__kind, source__id
+    FROM ev_damage WHERE tick = 70 AND target__kind = 'unit' AND target__id = 7;
+  rows:
+  - [0, 75, 70, 2, battle_skill, 1]
+ticks: 552
+hash: 29:8fcd3d5ba47a0cd17f50618c4ba0291910290b8f2a30edd66e407b026a7ca6c7

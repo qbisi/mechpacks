@@ -1,0 +1,47 @@
+# Mustang Production Line reaches its 20-child cap at tick 961.
+# Child 15 dies at 1117, after the support update still reads the full cap.
+# The clock stays zero on 1117, resumes at 1118 and makes its next batch
+# at 1337. Moving the Vortex ten metres left preserves this ordering
+# after its damage adjustment.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1020628181
+round: 3
+blue:
+  officers: [advanced_defensive_tactics, advanced_power_system, fire_badger_specialist, fortified_hacker]
+  techs:
+    hacker: [barrier, enhanced_control, electromagnetic_interference, range_enhancement, multi_control]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  units:
+  - {name: hacker, index: 0, position: {x: -135, y: -25}, level: 9, exp: 3767/3767, equipments: [enhancement_module]}
+  - {name: fire_badger, index: 1, position: {x: -5, y: -70}, source: delivered}
+  - {name: vortex, index: 2, position: {x: -30, y: -240}, level: 5, source: joined}
+  battle_skills:
+  - {name: electromagnetic_blast, positions: [{x: 15, y: -75}]}
+red:
+  officers: [quick_teleport, advanced_targeting_system, fortified_specialist, mass_produced_melting_point]
+  techs:
+    melting_point: [electromagnetic_barrage]
+  blueprints: [attack_enhancement]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: melting_point, index: 0, position: {x: -330, y: 170}, level: 7, equipments: [mustang_production_line], travelling: true, source: joined}
+  - {name: farseer, index: 1, position: {x: 95, y: -295}, level: 2, source: joined}
+  battle_skills:
+  - {name: vulcans_descent, positions: [{x: -135, y: -75}]}
+outcome:
+  blue:
+    core_damage: 354
+    units:
+    - {index: 1, exp: 50}
+    - {index: 2, exp: 3092}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 8815}
+    - {index: 1, exp: 134}
+ticks: 1776
+hash: 29:0048a2f4bfe7d40517fc0be038bd4e52e65808bc2b2f2c26bc6078d1afb38e26

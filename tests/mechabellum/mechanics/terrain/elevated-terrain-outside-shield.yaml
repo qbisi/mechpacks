@@ -1,0 +1,67 @@
+# An elevated projectile leaves terrain whose horizontal centre is inside
+# a shield, but whose full 3D centre is outside it. The oil created at t670
+# keeps only grid cells outside the shield; treating its height as zero
+# incorrectly keeps the entire circle. Fire terrain uses the same grid layer.
+# Control: the generated case with the unrelated red Marksman and Vortex
+# removed, preserving the elevated projectile effects and a full native match.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 653811911
+round: 2
+blue:
+  officers: [advanced_shield_device, marksman_specialist, extended_range_arclight]
+  blueprints: [attack_enhancement_ii]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: arclight, index: 0, position: {x: -110, y: -60}, level: 7, exp: 2361/4722, equipments: [explosive_ammo]}
+  - {name: marksman, index: 1, position: {x: -270, y: -150}, level: 3, source: delivered}
+  - {name: tarantula, index: 2, position: {x: 205, y: -255}, level: 8, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 55, y: -95}}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: 115, y: 240}, {x: -61, y: 145}, {x: -250, y: 130}]}
+red:
+  officers: [advanced_shield_device, advanced_power_system, assault_vulcan]
+  techs:
+    vulcan: [incendiary_bomb, best_partner, armor_enhancement, range_enhancement, scorching_fire, sticky_oil_bomb, ignite]
+  blueprints: [defense_enhancement]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: vulcan, index: 0, position: {x: 50, y: -50}, level: 6, exp: 7016/14033, rotated: true, equipments: [heavy_armor]}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  - {name: anti_armor_turret, index: 1, position: {x: 140, y: -100}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 65, y: -190}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 145, y: 70}, {x: 135, y: -155}]}
+outcome:
+  blue:
+    core_damage: 375
+    units:
+    - {index: 2, exp: 248}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 12916}
+asserts:
+- sql: |
+    SELECT terrain_type, position__y FROM terrains
+    WHERE tick = 670 AND terrain_id = 38;
+  rows:
+  - [oil, 169985978803]
+- sql: |
+    SELECT value FROM terrains__grid__rows
+    WHERE tick = 670 AND terrain_id = 38 ORDER BY ordinal;
+  rows:
+  - [16]
+  - [96]
+  - [64]
+  - [64]
+  - [0]
+  - [0]
+  - [0]
+ticks: 1402
+hash: 29:cd8b42f81b17649382576707905fe2ce95eaec1f6149151b0996ce2805f82576

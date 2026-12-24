@@ -1,0 +1,33 @@
+# Enhanced Control: a Crawler the Hacker turns is brought up to its whole
+# life as it turns.
+#
+# The Fang has left Crawlers 21 and 25 at 171; each turns, on t151 and t183,
+# at 250 and records a healing of 79. Crawlers 22 and 20 turn whole and gain
+# nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    hacker: [enhanced_control]
+  units:
+  - {name: hacker, index: 0, position: {x: -5, y: -125}, source: joined}
+  - {name: fang, index: 1, position: {x: 45, y: -120}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 60}
+    - {index: 1, exp: 132}
+  red:
+    core_damage: 308
+    units:
+    - {index: 0, exp: 32}
+ticks: 333
+hash: 29:ae732f8dfddbb2b4b9170d10a76c23d5a82ee3dd0fda9ca387d63c89577c74dc

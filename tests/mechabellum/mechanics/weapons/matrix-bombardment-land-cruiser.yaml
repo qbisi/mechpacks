@@ -1,0 +1,34 @@
+# High-Explosive Ammo's splash and Land Cruiser's interval with Matrix
+# Bombardment: `matrix-bombardment-rhino.yaml` with both technologies. The
+# row's skills are slots of the main skill's group
+# (`FightSkillFactory.PrepareGroupedSkill`) and attack on its numbers, the
+# technologies' splash and interval among them.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    wraith: [high_explosive_ammo, land_cruiser, floating_artillery_array]
+  units:
+  - {name: wraith, index: 0, position: {x: 5, y: -255}, source: joined}
+  - {name: wraith, index: 1, position: {x: 5, y: -215}, source: joined}
+  - {name: wraith, index: 2, position: {x: 5, y: -175}, source: joined}
+  - {name: wraith, index: 3, position: {x: 5, y: -135}, source: joined}
+  - {name: wraith, index: 4, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 50}
+    - {index: 2, exp: 50}
+    - {index: 3, exp: 250}
+    - {index: 4, exp: 50}
+  red: {core_damage: 1250}
+ticks: 210
+hash: 29:bf5a9e22b6f991ee0994d05df0b50993bc46d7716b6e32471252a50648719c5e

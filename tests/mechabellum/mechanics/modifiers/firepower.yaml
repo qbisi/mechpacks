@@ -1,0 +1,28 @@
+# Where does an equipment's damage rate land?
+#
+# The pinned fight with the Improved Firepower Control System on blue's
+# Marksman: +0.65 of damage rate. An officer's damage rate lands in the
+# skill's overlay as `damage_rate`; the prediction is the same entry and a
+# shot of 2329 × 1.65 = 3842, truncated toward zero.
+#
+# Improved Firepower Control System: +0.65 of damage in the skill channel, 3842.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, equipments: [improved_firepower_control_system], source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 100}
+ticks: 83
+hash: 29:6c5ed26c1a3ea7bb13b4d10110e2feaff15f78cdc5f40ffb8714bda403116dd1

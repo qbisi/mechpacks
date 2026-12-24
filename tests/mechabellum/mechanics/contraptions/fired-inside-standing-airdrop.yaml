@@ -1,0 +1,34 @@
+# A missile fired from inside a Shield Airdrop an earlier round left standing.
+#
+# Red's Shield Airdrop stands over blue's missile from the first tick of
+# round 2, and the missile fires on tick 1 from inside it without being
+# taken. It lands on tick 22 on the Rhino, which has walked inside its own
+# shield: a splash landing inside a shield reaches the units inside, so the
+# Rhino takes 5000 and the shield nothing.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 1, y: -11}}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}}
+  battle_skills:
+  - {name: shield_airdrop, standing: {position: {x: -1, y: 11}}}
+outcome:
+  blue:
+    core_damage: 200
+    missiles:
+    - {index: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 415
+hash: 29:47026533d91b6e75064369cea9aaeb9784f25e19006e6aaad0b36f2c4b71557c

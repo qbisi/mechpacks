@@ -1,0 +1,41 @@
+# A Wraith with Land Cruiser stands on the ground, and a Marksman, whose skill
+# reaches the ground alone, strikes it: its first round lands on tick 79 for
+# 2329. A projectile reaches its target in the domain the target stands in
+# (`FightMech.IsFly`), not its type's. A fight drawn by hand, recorded with
+# the game.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1
+round: 1
+blue:
+  techs:
+    wraith: [land_cruiser]
+  units:
+  - {name: wraith, index: 0, position: {x: 5, y: -105}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 250}
+asserts:
+- sql: |
+    SELECT tick, amount
+    FROM events
+    WHERE
+      type = 'damage'
+      AND target__kind = 'unit'
+      AND target__id = 1
+    ORDER BY
+      tick,
+      ordinal
+    LIMIT 1;
+  rows:
+  - [79, 2329]
+ticks: 192
+hash: 29:6314952034bb5fe68e56956e213559d6ce9fc8e1a18738c8056a3893fd322913

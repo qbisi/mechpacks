@@ -1,0 +1,30 @@
+# Sledgehammer Production on a level-4 War Factory: as
+# `phoenix-production-level-4.yaml`, each Sledgehammer made at the War
+# Factory's own level, four times a first-level one's life. Red's last unit
+# dies at tick 287 with a Rhino's shot still in flight, so the won fight runs
+# on to 290: the War Factory walks on to the tower its own search took and
+# turns its turret to it, 1.5 degrees an update, from tick 288, while its
+# skills leave the fight.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    war_factory: [sledgehammer_production]
+  units:
+  - {name: war_factory, index: 0, position: {x: 5, y: -145}, level: 4, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 530}
+ticks: 290
+hash: 29:1ab3357cfb7db5a6621913acb2f01e56b841f0174352c49e85c136362c3f190e

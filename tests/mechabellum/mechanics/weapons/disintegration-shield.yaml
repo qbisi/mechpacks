@@ -1,0 +1,39 @@
+# Disintegration against a Marksman under red's shield.
+#
+# An Abyss with Disintegration sweeps red's Rhinos, beside which a Marksman
+# stands under a shield. Each wave reaches the Marksman (t122 to
+# t162, t422 to t462, t712 to t742), and the shield, which does not hold
+# where the wave started, takes it out of every firing: it is not counted
+# struck, so each later firing reaches it again, and it never takes the buff.
+# The shield takes every firing for nothing, which records nothing. The
+# Abyss's sweep breaks it at t742.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    abyss: [disintegration]
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -45}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -35, y: -25}, source: joined}
+  - {name: rhino, index: 1, position: {x: -75, y: -25}, source: joined}
+  - {name: marksman, index: 2, position: {x: 120, y: -80}, source: joined}
+  - {name: crawler, index: 3, position: {x: -45, y: -110}, source: joined}
+  contraptions:
+  - {name: shield, index: 4, position: {x: 125, y: -85}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 1192}
+  red:
+    core_damage: 500
+    shields:
+    - {source: contraption, index: 4, retained: false}
+ticks: 747
+hash: 29:1d7abd7109fbea3c03f8e3084e3099b37ad56834157dee9de903226c5dad0e88

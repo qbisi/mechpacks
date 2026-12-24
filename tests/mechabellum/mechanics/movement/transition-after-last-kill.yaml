@@ -1,0 +1,79 @@
+# A decided fight still runs a Sandworm's inactive-manager transition.
+# Its queued move enters at 438, and its next surfacing creates a Larva
+# at 439. Holding-fire skills keep counting; inactive skills keep their
+# frozen clocks, rather than being made ready or stopped early.
+# Control: larva-pending-attack-transition.yaml. Two native recordings
+# agree for every tick and settlement.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1939902493
+round: 2
+blue:
+  officers: [advanced_missile_device, advanced_defensive_tactics, marksman_specialist]
+  techs:
+    sandworm: [burrow_maintenance, armor_enhancement, anti_aerial, replicate, sandstorm, strike, mechanical_rage, mechanical_division]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: sandworm, index: 0, position: {x: 30, y: -180}, exp: 1000/2000, equipments: [barrier]}
+  - {name: marksman, index: 1, position: {x: 240, y: -150}, level: 3, source: delivered}
+  - {name: sandworm, index: 2, position: {x: -140, y: -140}, level: 5, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 225, y: -300}}
+  battle_skills:
+  - {name: rhino_assault, positions: [{x: 100, y: -170}]}
+red:
+  officers: [advanced_shield_device, advanced_power_system, marksman_specialist]
+  techs:
+    hacker: [enhanced_control]
+  blueprints: [defense_enhancement_ii]
+  energy_tower_skills: [enhanced_range, high_mobility]
+  units:
+  - {name: hacker, index: 0, position: {x: 45, y: -175}, level: 4, exp: 2515/2515, rotated: true, equipments: [basic_amplifying_core]}
+  - {name: marksman, index: 1, position: {x: -100, y: -270}, level: 3, source: delivered}
+  - {name: wasp, index: 2, position: {x: -85, y: -70}, level: 9, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  contraptions:
+  - {name: shield, index: 0, position: {x: -20, y: -200}}
+  battle_skills:
+  - {name: incendiary_bomb, positions: [{x: 285, y: 250}, {x: 95, y: -70}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 2000}
+    - {index: 1, exp: 1457}
+    - {index: 2, exp: 3000}
+  red: {core_damage: 910}
+asserts:
+- sql: |-
+    SELECT u.tick,u.unit_id,u.motion_state,k.enabled__attack_time,k.enabled__current_attack_interval,k.enabled__attack_target__kind,k.enabled__attack_target__id FROM units u JOIN units__skills k USING(tick,unit_id) WHERE k.skill_slot=0 AND ((u.unit_id=3 AND u.tick IN (430,431,437,438,439,459)) OR (u.unit_id IN (1,20,21) AND u.tick IN(430,431,432))) ORDER BY u.tick,u.unit_id
+  rows:
+  - [430, 1, moving, 144, 34, unit, 17]
+  - [430, 3, transitioning, 36, 34, unit, 17]
+  - [430, 20, moving, 158, 40, building, 8]
+  - [430, 21, moving, 24, 40, building, 8]
+  - [431, 1, transitioning, 145, 34, null, null]
+  - [431, 3, transitioning, 36, 34, unit, 17]
+  - [431, 20, transitioning, 159, 40, null, null]
+  - [431, 21, transitioning, 25, 40, null, null]
+  - [432, 1, transitioning, 145, 34, null, null]
+  - [432, 20, transitioning, 159, 40, null, null]
+  - [432, 21, transitioning, 25, 40, null, null]
+  - [437, 3, transitioning, 36, 34, unit, 17]
+  - [438, 3, moving, 36, 34, unit, 17]
+  - [439, 3, transitioning, 37, 34, null, null]
+  - [459, 3, idle, 34, 34, null, null]
+- sql: |-
+    SELECT e.tick, e.type, e.object__id, e.unit_type_id, i.cause, i.parent_unit_id, i.formation_id
+    FROM events e JOIN identities_units i ON i.unit_id = e.object__id
+    WHERE e.type = 'unit_created' AND e.tick >= 430 ORDER BY e.tick, e.ordinal
+  rows:
+  - [431, unit_created, 22, 1001, production, 1, null]
+  - [439, unit_created, 23, 1001, production, 3, null]
+ticks: 459
+hash: 29:440a1269924dfd3e1112352058256dddacc90930f55b1f1932fe5167666ca6d2

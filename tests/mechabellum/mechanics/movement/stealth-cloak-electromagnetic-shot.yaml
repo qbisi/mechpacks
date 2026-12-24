@@ -1,0 +1,29 @@
+# Stealth Cloak against Electromagnetic Shots: the Phantom Rays cloak from the
+# first tick, show themselves as the Marksmen come within reach (t155 to
+# t163), and the shot that disables unit 1's technologies at t173 finds it
+# seen already.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    phantom_ray: [stealth_cloak]
+  units:
+  - {name: phantom_ray, index: 0, position: {x: 5, y: -170}, source: joined}
+red:
+  techs:
+    marksman: [electromagnetic_shot]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -60}, source: joined}
+  - {name: marksman, index: 1, position: {x: 40, y: -60}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 201}
+ticks: 220
+hash: 29:f540458894b866add2c4b27702053b6a5eb97ee19718744f47594f03d024edb2

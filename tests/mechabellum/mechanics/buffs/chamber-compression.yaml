@@ -1,0 +1,28 @@
+# Chamber Compression: a Hound's stack of damage resets as its shot lands.
+#
+# Buff 8028 adds a stack every 0.1 s, 6.5% more damage each, with no bound.
+# A projectile dealing positive damage resets the stack. The next step
+# keeps its schedule. A shot that deals no damage keeps the stack in
+# ../corpus/201477097-r9.yaml.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    hound: [chamber_compression]
+  units:
+  - {name: hound, index: 0, position: {x: 0, y: -150}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 200}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+ticks: 323
+hash: 29:0bd903ecad4195cf232d9a87cae0fdebe8d53cc5d1c061131cdd899336291f38

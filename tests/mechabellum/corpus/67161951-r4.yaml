@@ -1,0 +1,87 @@
+# Replay 2324_20260925--67161951, round 4. Blue's Abyss with Disintegration
+# among Hounds, Mustangs, Crawlers and a Tarantula, against red's Vortexes,
+# Sledgehammers, Crawlers, Fire Badger, Centurion, Marksmen and Fangs. The
+# Fang Disintegration winds up on dies at t21, and the skill names it until
+# its blow (t62): a skill that splashes about itself checks nothing as it
+# winds up. Its two waves strike from t112 and from t402, each unit once a
+# wave, the Centurion for 7020 of its life and then 5616.
+
+kind: fight
+source: game
+map_id: 1011
+seed: 167380757
+round: 4
+blue:
+  officers: [giant_specialist]
+  techs:
+    abyss: [disintegration]
+  tower_strengthen_levels: [1, 0]
+  units:
+  - {name: hound, index: 0, position: {x: 140, y: -60}, exp: 56/750, rotated: true}
+  - {name: hound, index: 1, position: {x: -180, y: -170}, exp: 200/750}
+  - {name: hound, index: 2, position: {x: 220, y: -60}, exp: 197/750, rotated: true}
+  - {name: mustang, index: 3, position: {x: 255, y: -100}, exp: 308/1200}
+  - {name: mustang, index: 4, position: {x: 50, y: -115}, exp: 364/1200, rotated: true}
+  - {name: crawler, index: 5, position: {x: 275, y: -20}, exp: 80/450}
+  - {name: crawler, index: 6, position: {x: 145, y: -190}, exp: 109/450}
+  - {name: crawler, index: 8, position: {x: 290, y: -285}, exp: 10/450, rotated: true}
+  - {name: crawler, index: 9, position: {x: 95, y: -20}, exp: 98/450}
+  - {name: tarantula, index: 10, position: {x: 25, y: -25}, level: 3, equipments: [anti_interference_module], source: joined}
+  - {name: abyss, index: 11, position: {x: 95, y: -85}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+red:
+  officers: [fortified_specialist]
+  tower_strengthen_levels: [0, 1]
+  units:
+  - {name: vortex, index: 0, position: {x: -240, y: -70}, level: 2}
+  - {name: vortex, index: 1, position: {x: -80, y: -90}, exp: 318/750}
+  - {name: vortex, index: 2, position: {x: -140, y: -70}, exp: 718/750}
+  - {name: sledgehammer, index: 3, position: {x: -85, y: -70}, exp: 770/1300}
+  - {name: sledgehammer, index: 4, position: {x: -195, y: -70}, exp: 872/1300}
+  - {name: crawler, index: 5, position: {x: -120, y: -175}, exp: 400/450, rotated: true}
+  - {name: crawler, index: 6, position: {x: -190, y: -105}, exp: 124/450, rotated: true}
+  - {name: fire_badger, index: 7, position: {x: -265, y: -90}, exp: 974/1400}
+  - {name: crawler, index: 8, position: {x: -210, y: -255}, exp: 450/450, rotated: true}
+  - {name: centurion, index: 9, position: {x: -165, y: -95}, level: 2, exp: 2620/5070}
+  - {name: marksman, index: 10, position: {x: -230, y: -100}, level: 3, source: joined}
+  - {name: marksman, index: 11, position: {x: -40, y: -110}, level: 3, source: joined}
+  - {name: fang, index: 12, position: {x: -70, y: -35}, rotated: true, source: joined}
+  - {name: fang, index: 13, position: {x: 140, y: -205}, rotated: true, source: joined}
+  - {name: crawler, index: 14, position: {x: -290, y: -205}, rotated: true, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+outcome:
+  blue:
+    core_damage: 892
+    units:
+    - {index: 0, exp: 94}
+    - {index: 1, exp: 416}
+    - {index: 2, exp: 258}
+    - {index: 3, exp: 361}
+    - {index: 4, exp: 664}
+    - {index: 5, exp: 85}
+    - {index: 6, exp: 212}
+    - {index: 8, exp: 34}
+    - {index: 9, exp: 134}
+    - {index: 10, exp: 522}
+    - {index: 11, exp: 812}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 307}
+    - {index: 1, exp: 333}
+    - {index: 2, exp: 750}
+    - {index: 3, exp: 953}
+    - {index: 4, exp: 1152}
+    - {index: 5, exp: 409}
+    - {index: 6, exp: 239}
+    - {index: 7, exp: 1400}
+    - {index: 9, exp: 3345}
+    - {index: 10, exp: 506}
+    - {index: 11, exp: 2315}
+    - {index: 12, exp: 66}
+    - {index: 13, exp: 40}
+    - {index: 14, exp: 98}
+ticks: 882
+hash: 29:b163472d26b376f01820d0d18d2146211b4aa8250ab5a5c40e5d1dbee49e5780

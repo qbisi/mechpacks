@@ -1,0 +1,31 @@
+# Wreckage Recycling on two Abysses against two squads of Mustangs and an
+# Arclight far off.
+#
+# Each Abyss heals for the Mustangs its own shells struck as they fall,
+# each by 343 or what it lacks, and nothing while at its whole life.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    abyss: [wreckage_recycling]
+  units:
+  - {name: abyss, index: 0, position: {x: -45, y: -55}, source: joined}
+  - {name: abyss, index: 1, position: {x: 45, y: -55}, source: joined}
+red:
+  units:
+  - {name: mustang, index: 0, position: {x: -45, y: -20}, source: joined}
+  - {name: mustang, index: 1, position: {x: 45, y: -20}, source: joined}
+  - {name: arclight, index: 2, position: {x: 280, y: -300}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 782}
+    - {index: 1, exp: 633}
+  red: {core_damage: 1000}
+ticks: 528
+hash: 29:0fef6d80a85f76e7e750d375512c4077290c751f9f2c69fe182f7f076dab9c23

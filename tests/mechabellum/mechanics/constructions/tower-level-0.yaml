@@ -1,0 +1,28 @@
+# `tests/tower/tower-level-0.yaml` on Desert, map 1001, which names
+# map_1V1Desert_default: 884 ticks, where the Training Ground's is 870.
+# Nothing but the map differs, so what parts the two is the map's crystals of
+# collider priority 3, immovable agents on the RVO tree that stand only on
+# blue's half.
+
+kind: fight
+source: game
+map_id: 1001
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fang, index: 0, position: {x: 145, y: -300}, source: joined}
+red:
+  units:
+  - {name: steel_ball, index: 0, position: {x: 145, y: -20}, source: joined}
+outcome:
+  blue:
+    core_damage: 150
+    units:
+    - {index: 0, exp: 100}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 416}
+ticks: 854
+hash: 29:115342a99738ffcace4ee2477a637313b47b3a1942dc0dcff686b26d7c876d81

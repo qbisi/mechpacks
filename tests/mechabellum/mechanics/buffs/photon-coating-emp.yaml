@@ -1,0 +1,28 @@
+# Photon Coating on the Rhino of `../battle_skill/rhino-slowed.yaml`,
+# where red's Electromagnetic Impact lands on tick 57 and writes buff 200001,
+# a debuff that slows the Rhino and disables its technologies. Under buff
+# 4000 the Rhino is invincible, and the debuff does not reach it at all: no
+# buff_applied, no slow, no technology_disabled. The Rhino wins on tick 216
+# where it won on 309.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}, equipments: [photon_coating], source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+  battle_skills:
+  - {name: electromagnetic_impact, positions: [{x: -5, y: 45}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 200}
+ticks: 216
+hash: 29:0e17f1ccab357761bf0329152718afef91e389b68381fb664766ba6b91fc4a18

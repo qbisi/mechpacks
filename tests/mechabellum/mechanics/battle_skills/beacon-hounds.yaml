@@ -1,0 +1,32 @@
+# A Mobile Beacon under five Hounds, each keeping its offset from the first
+# position along a path up blue's left side. They turn onto the second segment
+# 20 m past the first one's end, and are left to their own behaviour at the
+# last.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: hound, index: 0, position: {x: -150, y: -200}}
+  - {name: marksman, index: 1, position: {x: 100, y: -150}}
+  battle_skills:
+  - {name: mobile_beacon, positions: [{x: -150, y: -200}, {x: -250, y: -100}, {x: -250, y: 50}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}}
+  - {name: marksman, index: 1, position: {x: -60, y: -150}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 400}
+    - {index: 1, exp: 200}
+ticks: 1392
+hash: 29:73bd2b64a378635d233310bb35c04c575425ec892e94e6b9d0ba31b7fcb41db0

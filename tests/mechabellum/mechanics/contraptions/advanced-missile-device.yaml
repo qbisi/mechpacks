@@ -1,0 +1,37 @@
+# Blue has Advanced Missile Device. The catalog entry
+# `officers.advanced_missile_device.effect` gives a `land_mine_rate` of +2.
+# Everything else is `rhino-slowed.yaml`, with a squad of Crawlers beside
+# the Rhino.
+#
+# The missile's hit takes 15000 off the Rhino rather than 5000, three times
+# its row's damage; the Crawlers its splash reaches die as they do without
+# the officer, each taking its whole 250.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [advanced_missile_device]
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -150}, source: joined}
+  contraptions:
+  - {name: missile, index: 0, position: {x: 1, y: -11}}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -45}, source: joined}
+  - {name: crawler, index: 1, position: {x: 45, y: -40}, source: joined}
+outcome:
+  blue:
+    core_damage: 224
+    units:
+    - {index: 0, exp: 144}
+    missiles:
+    - {index: 0, retained: false}
+  red:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 200}
+ticks: 259
+hash: 29:1aeae9f2473b035f63bdc64ee0c44602646267256e9fe952444cce7ae7afd8a0

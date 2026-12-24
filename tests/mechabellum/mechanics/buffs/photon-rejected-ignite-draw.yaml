@@ -1,0 +1,63 @@
+# An Ignite attempt against photon protection rolls before being rejected.
+# Fire Badger 19 keeps only its photon buff. The consumed red
+# random draw is observed in the following Mustang attack interval.
+# Acid Blast is removed from the generated layout to isolate this question.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 470004233
+round: 3
+blue:
+  officers: [advanced_defensive_tactics, aerial_specialist]
+  techs:
+    fire_badger: [napalm, field_maintenance, range_enhancement, scorching_fire, scorching_charge, ignite, counter_fire]
+  blueprints: [defense_enhancement]
+  tower_strengthen_levels: [4, 2]
+  units:
+  - {name: fire_badger, index: 0, position: {x: -215, y: -250}, level: 9, exp: 9418/9418, equipments: [improved_firepower_control_system]}
+  - {name: wasp, index: 1, position: {x: 225, y: -40}, level: 6, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: -140, y: -55}}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 195, y: -235}}
+  battle_skills:
+  - {name: rhino_assault, positions: [{x: -10, y: 280}]}
+red:
+  officers: [advanced_offensive_tactics, advanced_power_system, fire_badger_specialist, mass_produced_overlord]
+  techs:
+    overlord: [high_explosive_ammo, field_maintenance, overlord_artillery, mothership, jump_drive, armor_enhancement, range_enhancement, launcher_overload, photon_emission]
+  blueprints: [attack_enhancement]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [4, 4]
+  units:
+  - {name: overlord, index: 0, position: {x: 125, y: -55}, level: 4, exp: 3929/7858, equipments: [mustang_production_line]}
+  - {name: fire_badger, index: 1, position: {x: 245, y: -70}, source: delivered}
+  - {name: tarantula, index: 2, position: {x: 25, y: -45}, level: 3, source: joined}
+  contraptions:
+  - {name: interceptor, index: 0, position: {x: 275, y: -295}}
+outcome:
+  blue:
+    core_damage: 464
+    units:
+    - {index: 1, exp: 404}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 7858}
+    - {index: 2, exp: 622}
+asserts:
+- sql: |-
+    SELECT i.unit_type_id, b.data__id
+    FROM units__buffs b JOIN identities_units i USING (unit_id)
+    WHERE b.tick = 243 AND b.unit_id = 19 ORDER BY b.ordinal
+  rows:
+  - [20, 40000]
+- sql: |-
+    SELECT tick,enabled__current_attack_interval FROM units__skills WHERE unit_id=33 AND skill_slot=0 AND tick IN (243,244,245) ORDER BY tick
+  rows:
+  - [243, 8]
+  - [244, 6]
+  - [245, 6]
+ticks: 765
+hash: 29:3531a43115271f15d8318468da19df0dd262edd32dd5c52ed0ea8f00e67062d0

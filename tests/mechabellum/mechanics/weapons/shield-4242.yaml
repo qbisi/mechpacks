@@ -1,0 +1,26 @@
+# A sweep at a Marksman inside red's battlefield shield.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: abyss, index: 0, position: {x: 5, y: -155}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -80}, source: joined}
+  contraptions:
+  - {name: shield, index: 1, position: {x: 1, y: -81}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 500
+    shields:
+    - {source: contraption, index: 1, retained: false}
+ticks: 191
+hash: 29:3902e3056ee2aa8cfbf57165818f227242ae6a0a56fe4f8d87ea59c1badce67e

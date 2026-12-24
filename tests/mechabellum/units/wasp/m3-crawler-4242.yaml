@@ -1,0 +1,25 @@
+# M3: a swarm of ground targets, which cannot hit back.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -180}, source: joined}
+  - {name: wasp, index: 1, position: {x: 5, y: -140}, source: joined}
+  - {name: wasp, index: 2, position: {x: 5, y: -100}, source: joined}
+red:
+  units:
+  - {name: crawler, index: 0, position: {x: 5, y: -100}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 42}
+    - {index: 1, exp: 78}
+    - {index: 2, exp: 70}
+  red: {core_damage: 612}
+ticks: 397
+hash: 29:782e7fb83883ff6769c6999d23634fa458391edb7d7b4702267fd50fff53e98c

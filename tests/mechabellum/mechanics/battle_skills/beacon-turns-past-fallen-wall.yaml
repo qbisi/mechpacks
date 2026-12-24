@@ -1,0 +1,73 @@
+# A Rhino on a placement-limited Mobile Beacon destroys wall block 7 at
+# tick 256 and turns towards its live lock through the remaining swing.
+# The rotation assertion brackets the killing strike.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1126431403
+round: 4
+blue:
+  officers: [advanced_shield_device, rhino_specialist]
+  techs:
+    fire_badger: [field_maintenance]
+  blueprints: [defense_enhancement]
+  tower_strengthen_levels: [4, 2]
+  units:
+  - {name: fire_badger, index: 0, position: {x: -250, y: -165}, level: 9, exp: 9418/9418, rotated: true, equipments: [haste_module]}
+  - {name: rhino, index: 1, position: {x: -275, y: -95}, level: 2, source: delivered}
+  - {name: phoenix, index: 2, position: {x: -220, y: -180}, level: 5, source: joined}
+  contraptions:
+  - {name: shield, index: 0, position: {x: 110, y: -115}}
+  battle_skills:
+  - {name: mobile_beacon_card, positions: [{x: -290, y: -130}, {x: -145, y: 8}, {x: 50, y: 51}]}
+red:
+  officers: [advanced_power_system, advanced_targeting_system, fortified_specialist, improved_steel_ball]
+  techs:
+    steel_ball: [fortified_target_lock]
+  blueprints: [attack_enhancement_ii]
+  energy_tower_skills: [high_mobility]
+  tower_strengthen_levels: [3, 4]
+  units:
+  - {name: steel_ball, index: 0, position: {x: -205, y: -180}, level: 7, exp: 3148/6296, equipments: [super_heavy_armor]}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 140, y: -55}}
+  - {name: rapid_fire_turret, index: 1, position: {x: -140, y: -100}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 1, exp: 33}
+    - {index: 2, exp: 5421}
+    shields:
+    - {source: contraption, index: 0, retained: false}
+  red:
+    core_damage: 200
+    units:
+    - {index: 0, exp: 6296}
+asserts:
+- sql: |
+    SELECT tick, body_rotation
+    FROM units
+    WHERE
+      unit_id = 6
+      AND tick BETWEEN 255 AND 257
+    ORDER BY
+      tick;
+  rows:
+  - [255, 1494447363857]
+  - [256, 1515922200257]
+  - [257, 1537397036657]
+- sql: |
+    SELECT tick, type, source__id, target__id, object__id
+    FROM events
+    WHERE
+      tick = 256
+      AND (type = 'building_destroyed' OR type = 'damage')
+    ORDER BY
+      ordinal;
+  rows:
+  - [256, damage, 6, 7, null]
+  - [256, building_destroyed, 6, null, 7]
+ticks: 1679
+hash: 29:9554496f9c446277131450ad14ab79c675483eb9cb848e8a7929cca9dbd77865

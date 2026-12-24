@@ -1,0 +1,33 @@
+# A standing Shield Airdrop among its side's other shields.
+#
+# Red holds a contraption's shield and a Shield Airdrop an earlier round left
+# standing. Both stand full from the first tick, in the order their centres'
+# x sorts them, the contraption's first; blue's Fortress breaks the
+# contraption's shield on tick 430 and leaves the Airdrop alone.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 2
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: 60, y: -150}}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -80}}
+  contraptions:
+  - {name: shield, index: 1, position: {x: 1, y: -81}}
+  battle_skills:
+  - {name: shield_airdrop, standing: {position: {x: -60, y: -120}}}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red:
+    core_damage: 350
+    shields:
+    - {source: contraption, index: 1, retained: false}
+ticks: 504
+hash: 29:cc3d0fcc6049d8c7726830622e6636464f18b8177a5fbf294e09db0317a81bee

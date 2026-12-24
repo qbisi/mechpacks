@@ -1,0 +1,26 @@
+# Absorption Module on blue's Marksman, against the Arclight of
+# `../marksman/vs-arclight.yaml`, which the Arclight
+# wins. The item writes +0.3 of life, and each hit hands the Marksman back
+# 0.9 of the life it took, as far as its maximum: two shots of 2329 give back
+# 365 and 1095, what the Marksman was short of, and a shot of 155 gives back
+# 139, the whole part of 139.5. The Marksman wins.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 1787720817
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -50}, equipments: [absorption_module], source: joined}
+red:
+  units:
+  - {name: arclight, index: 0, position: {x: 0, y: -50}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+  red: {core_damage: 100}
+ticks: 139
+hash: 29:5a30c7b01573e220cb3d8e7a7eeec8e454c88b8c718de9ce0a1c6d636a949a24

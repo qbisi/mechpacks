@@ -1,0 +1,31 @@
+# Loose Formation on the Crawlers blue's Steel Ball summons as it dies
+# (Mechanical Division). As made ones, the summoned Crawlers' agents join
+# their type's team.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    steel_ball: [mechanical_division]
+    crawler: [loose_formation]
+  units:
+  - {name: steel_ball, index: 0, position: {x: 5, y: -140}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -55}, source: joined}
+  - {name: marksman, index: 1, position: {x: 0, y: -150}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 600}
+  red:
+    core_damage: 105
+    units:
+    - {index: 0, exp: 132}
+    - {index: 1, exp: 108}
+ticks: 372
+hash: 29:304b726cb493b9dde993e3760bf7b16978a7536aa80930a27c1359cd96073492

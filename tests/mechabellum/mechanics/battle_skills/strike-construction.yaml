@@ -1,0 +1,51 @@
+# A Missile Strike on a turret and a wall.
+#
+# Blue's Missile Strike lands on tick 63 between red's Anti-Armor Cannon and
+# its Defensive Wall. Its 3000 strikes the turret and then four of the
+# wall's five blocks, which fall for their 1112 each, in the order red's
+# target tree holds them: a battle skill strikes a construction as any hit
+# does. Red's towers stand out of reach.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -250}, source: joined}
+  battle_skills:
+  - {name: missile_strike, positions: [{x: -25, y: 100}]}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 150, y: -230}, source: joined}
+  constructions:
+  - {name: defensive_wall, index: 0, position: {x: 0, y: -105}}
+  - {name: anti_armor_turret, index: 1, position: {x: 50, y: -100}}
+outcome:
+  blue:
+    core_damage: 100
+    units:
+    - {index: 0, exp: 48}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 200}
+asserts:
+- sql: |
+    SELECT tick, target__kind, target__id, amount, source__id, source_team_id
+    FROM events
+    WHERE
+      type = 'damage'
+      AND source__kind = 'battle_skill'
+      AND tick = 63
+    ORDER BY
+      ordinal;
+  rows:
+  - [63, building, 5, 3000, 1, 0]
+  - [63, building, 6, 1112, 1, 0]
+  - [63, building, 7, 1112, 1, 0]
+  - [63, building, 8, 1112, 1, 0]
+  - [63, building, 9, 1112, 1, 0]
+ticks: 514
+hash: 29:09dd55b345795e61d4b383a4fc03007a97a1d60f70f3d8f6858233c96b38fce0

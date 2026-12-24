@@ -1,0 +1,40 @@
+# Blue's Orbital Bombardment and Ion Blast, and red's Orbital Bombardment on
+# blue's Fortresses.
+#
+# Each side's random circle draws from its own stream, and blue's line draws
+# nothing, so blue's bombardment lands where it lands in
+# `orbital-bombardment.yaml` and the two skills' sub-effects interleave by
+# tick. Red's sub-effects are drawn about its release turned to the world, and
+# three of them strike a Fortress.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  units:
+  - {name: fortress, index: 0, position: {x: -60, y: -160}, source: joined}
+  - {name: fortress, index: 1, position: {x: 60, y: -160}, source: joined}
+  battle_skills:
+  - {name: orbital_bombardment, positions: [{x: 0, y: 30}]}
+  - {name: ion_blast, positions: [{x: -90, y: 40}, {x: 90, y: 40}]}
+red:
+  units:
+  - {name: sledgehammer, index: 0, position: {x: -45, y: -60}, source: joined}
+  - {name: sledgehammer, index: 1, position: {x: 5, y: -60}, source: joined}
+  - {name: sledgehammer, index: 2, position: {x: 55, y: -60}, source: joined}
+  - {name: crawler, index: 3, position: {x: 5, y: -110}, source: joined}
+  - {name: crawler, index: 4, position: {x: -55, y: -110}, source: joined}
+  - {name: crawler, index: 5, position: {x: 65, y: -110}, source: joined}
+  battle_skills:
+  - {name: orbital_bombardment, positions: [{x: 0, y: -160}]}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 728}
+    - {index: 1, exp: 1048}
+  red: {core_damage: 700}
+ticks: 579
+hash: 29:fe5f5d394f96ecc68dc9ee5aeedc12c5f452c6cffec7e048b9cf7747cbe10872

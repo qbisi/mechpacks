@@ -1,0 +1,32 @@
+# Two damage rates reaching Whirlwind: an enhancement and an impairment.
+#
+# `whirlwind-rhinos.yaml` with Attack Enhancement II, +0.36, and Cost Control
+# Specialist, -0.11 of damage. Both reach the Whirlwind as they reach the main
+# skill, and compose there as there: the main skill strikes for 4309 and the
+# Whirlwind for 6031, 4983 times 1.36 and 0.89, truncated once.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  officers: [cost_control_specialist]
+  techs:
+    rhino: [whirlwind]
+  blueprints: [attack_enhancement_ii]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+red:
+  units:
+  - {name: rhino, index: 0, position: {x: -25, y: -95}, source: joined}
+  - {name: rhino, index: 1, position: {x: 35, y: -95}, source: joined}
+outcome:
+  blue: {core_damage: 400}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 300}
+    - {index: 1, exp: 100}
+ticks: 158
+hash: 29:8100fd99f32d16241eefd57cb453623bb9743dbb137cd9bd249fa167617e92a1

@@ -1,0 +1,30 @@
+# Suppression Shots on a Rhino: a melee unit takes the buff too.
+#
+# The source names no targets, domains or distance type the hit reads: every
+# hit of the Void Eyes on the Rhino adds buff 10301 from t151, though its
+# melee reach of 6 metres takes no range correction.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    void_eye: [suppression_shots]
+  units:
+  - {name: void_eye, index: 0, position: {x: 0, y: -170}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: 0, y: -120}, source: joined}
+  - {name: rhino, index: 1, position: {x: -45, y: -105}, source: joined}
+  - {name: fortress, index: 2, position: {x: 70, y: -150}, source: joined}
+outcome:
+  blue: {core_damage: 650}
+  red:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 99}
+    - {index: 1, exp: 99}
+ticks: 299
+hash: 29:784dee80f245dc2320cbac92ba702211500fd958846a4786c6ad2dcedc689c5b

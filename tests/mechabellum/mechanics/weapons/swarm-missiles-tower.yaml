@@ -1,0 +1,29 @@
+# Swarm Missiles at a tower: a lone Abyss on blue's right against a Marksman
+# in red's far left corner, which the Abyss passes by for red's tower. The
+# burst takes the other sides' units and towers within its reach
+# (`RangeTargetCalculator.CalculateRangeTargets`, with no construction): the
+# tower alone, whose shuffle draws once from blue's stream before the offsets,
+# and each missile is aimed at the tower with its offset. Without the tower in
+# the list the first two missiles part.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    abyss: [swarm_missiles]
+  units:
+  - {name: abyss, index: 0, position: {x: 245, y: -165}, source: joined}
+red:
+  units:
+  - {name: marksman, index: 0, position: {x: -290, y: -300}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red: {core_damage: 500}
+ticks: 454
+hash: 29:79d516ece2d670641d24b4206bf86047853a80437513cb3d0509942e138424ad

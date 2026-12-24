@@ -1,0 +1,35 @@
+# Ignite by chance: a Wasp's hits burn a Rhino 35% of the time.
+#
+# Wasp's Ignite adds the Vulcan's buff with a probability of 0.35, which the
+# build truncates to 349 thousandths. Each hit draws once from the Rhino's
+# side's stream. Of the 131 hits on the Rhino, 67 add the buff, and Field
+# Maintenance repairs between burns (189 healings). The Wasp wins at t917.
+# Drawn from the Wasp's side instead, the simulator parts from this recording
+# at t103.
+
+kind: fight
+source: game
+map_id: 1021
+seed: 4242
+round: 1
+blue:
+  techs:
+    wasp: [ignite]
+  units:
+  - {name: wasp, index: 0, position: {x: 5, y: -100}, source: joined}
+red:
+  techs:
+    rhino: [field_maintenance]
+  units:
+  - {name: rhino, index: 0, position: {x: 5, y: -95}, source: joined}
+outcome:
+  blue:
+    core_damage: 0
+    units:
+    - {index: 0, exp: 400}
+  red:
+    core_damage: 204
+    units:
+    - {index: 0, exp: 400}
+ticks: 917
+hash: 29:56b447a380197b629430404341fdd9ae2708bc2e247a38587b6c4e7a78e6aa29
