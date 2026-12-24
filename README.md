@@ -63,7 +63,7 @@ mechcore --pack mechabellum --overlay my-local-assets rpc
   ```sh
   MECHCORE=/path/to/mechcore scripts/verify-conformance.sh
   ```
-- **PR / push CI (`ci.yml`)**: validates all packs, fixtures, media hygiene, `index.json` fingerprint parity, and runs all 1,378 conformance fixtures against the pinned `qbisi/mechcore` commit in [`MECHCORE_REV`](MECHCORE_REV).
+- **PR / push CI (`ci.yml`)**: validates all packs, fixtures, media hygiene, `index.json` fingerprint parity, and runs all 1,384 conformance fixtures against the pinned `qbisi/mechcore` commit in [`MECHCORE_REV`](MECHCORE_REV).
 - **Mechcore Nightly CI (`nightly.yml`)**: runs daily at `20:00 UTC` (and on demand via `workflow_dispatch` or `repository_dispatch` `mechcore-conformance`) against floating `qbisi/mechcore@master` to catch upstream engine regressions early.
 
 ## Notice
