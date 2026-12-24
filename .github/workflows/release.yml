@@ -93,11 +93,9 @@ jobs:
           tag="${{ steps.meta.outputs.tag }}"
           fp=$(python3 -c "import json; print(json.load(open('dist/bundle-report.json')).get('fingerprint') or '-')")
           sha=$(python3 -c "import json; print(json.load(open('dist/bundle-report.json'))['sha256'])")
+          notes=$(printf 'Deterministic `.mpack` release for `%s@%s`.\n\n- Rule fingerprint (`blake3`): `%s`\n- Archive `sha256`: `%s`\n' "$pack_id" "$version" "$fp" "$sha")
           gh release create "$tag" \
             "dist/${pack_id}-${version}.mpack" \
             "dist/SHA256SUMS" \
             --title "${pack_id} ${version}" \
-            --notes "Deterministic \`.mpack\` release for \`${pack_id}@${version}\`.
-
-- Rule fingerprint (\`blake3\`): \`${fp}\`
-- Archive \`sha256\`: \`${sha}\`"
+            --notes "$notes"
