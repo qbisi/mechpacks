@@ -25,7 +25,7 @@ mechpacks/
 ```
 
 - **Horizontal layout**: separate base packs and rule overlays live in `packs/<id>/`, with their conformance fixtures in `tests/<id>/`.
-- **Vertical versioning**: `main` tracks the latest revision of each pack for clean line-by-line Git diffs; every historical version is preserved as an immutable Git tag (`<id>-v<version>`), a GitHub Release `.mpack` archive with `SHA256SUMS`, and a cumulative entry in `index.json`.
+- **Vertical versioning**: `master` tracks the latest revision of each pack for clean line-by-line Git diffs; every historical version is preserved as an immutable Git tag (`<id>-v<version>`), a GitHub Release `.mpack` archive with `SHA256SUMS`, and a cumulative entry in `index.json`.
 - **Data-only policy**: this repository distributes pure rule data, compatibility tables, and declarative YAML fixtures only—never client artwork, icons, 3D models, fonts, audio, or game binaries. Visual assets belong in local asset-only overlays (`kind: "overlay"`), which do not change rule `fingerprint` values.
 
 ## Usage with `mechcore`
@@ -34,7 +34,7 @@ mechpacks/
 
 ```sh
 mechcore pack source add mechpacks \
-  https://raw.githubusercontent.com/qbisi/mechpacks/main/index.json
+  https://raw.githubusercontent.com/qbisi/mechpacks/master/index.json
 ```
 
 2. Browse available packs and install a version (verified automatically by both archive `sha256` and compiled `blake3` rule `fingerprint`):
